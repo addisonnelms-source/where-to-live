@@ -1,0 +1,223 @@
+"""Shared data, scoring, and styling for the Where to Live website.
+
+Everything the pages need lives here, so the numbers on the ranking page, the
+compare page, the charts, and the methodology page all come from one function
+(compute) and cannot disagree with each other.
+"""
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import streamlit as st
+
+DATA_DIR = Path(__file__).parent / "data"  # relative to this file, never a laptop path
+MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
+
+# Fixed colour per factor (validated categorical order), so a factor keeps its colour on every chart.
+COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+
+ANSWERS = {0: "Doesn't matter", 1: "Slightly", 2: "Moderately", 3: "Very much", 4: "Essential"}
+
+# One entry per factor. "col" is the column of the computed table that holds the factor's value.
+FACTORS = [
+    dict(key="real_salary", label="Real salary", col="real_salary", direction="higher",
+         unit="$ per year", axis="Real salary ($ per year)",
+         what="The state salary figure in the county table divided by the state cost-of-living index (100 = no adjustment).",
+         source="Course county table (state-level salary and cost-of-living index, course database)",
+         date="pulled Oct 22, 2026", origin="County table",
+         question="How much does your paycheck's real purchasing power matter?"),
+    dict(key="price_to_income", label="Home price vs. salary", col="price_to_income", direction="lower",
+         unit="x salary", axis="Home price ÷ salary (ratio)",
+         what="Typical county home value divided by the state salary figure: how many years of salary a home costs.",
+         source="Course county table: Zillow Home Value Index, Dec 2025, divided by salary",
+         date="Dec 2025 home values", origin="County table",
+         question="How much does it matter that homes are cheap compared with pay?"),
+    dict(key="cost_of_living", label="Cost of living", col="cost_of_living", direction="lower",
+         unit="index", axis="Cost of living (index, higher = pricier)",
+         what="State cost-of-living index; a higher number means everyday life costs more.",
+         source="Course county table (state-level cost-of-living index, course database)",
+         date="pulled Oct 22, 2026", origin="County table",
+         question="How much does a low everyday cost of living matter?"),
+    dict(key="rent", label="Rent", col="rent", direction="lower",
+         unit="$ per month", axis="Typical rent ($ per month)",
+         what="Zillow Observed Rent Index: typical monthly rent in the county in September 2026.",
+         source="Zillow Research, Observed Rent Index (ZORI), county level",
+         date="September 2026", origin="New source (joined by county code)",
+         question="How much does low rent matter?"),
+    dict(key="job_outlook", label="Job outlook", col="job_outlook", direction="higher",
+         unit="% change", axis="Employed residents, change 2018 to 2023 (%)",
+         what="Percent change in the number of employed residents between 2018 and 2023.",
+         source="USDA Economic Research Service, Unemployment and Median Household Income file (BLS LAUS data)",
+         date="2018 to 2023, file as of Jan 31, 2025", origin="New source (joined by county code)",
+         question="How much does a growing job market matter?"),
+    dict(key="weather", label="Comfortable weather", col="comfy_months", direction="higher",
+         unit="months of 12", axis="Comfortable months (out of 12)",
+         what="Number of calendar months whose average temperature falls inside your comfortable range.",
+         source="NOAA NCEI, nClimDiv monthly county average temperature",
+         date="2015 to 2024 (file version 2026-12-07)", origin="New source (joined by county code)",
+         question="How much does comfortable weather matter?"),
+    dict(key="family", label="Close to family", col="family_miles", direction="lower",
+         unit="miles", axis="Distance to your family (miles)",
+         what="Straight-line distance from the county centre to the county where your family lives.",
+         source="U.S. Census Bureau, 2025 Gazetteer of counties (centre points)",
+         date="2025", origin="New source (joined by county code)",
+         question="How much does living near your family matter?"),
+    dict(key="disasters", label="Low disaster risk", col="disasters", direction="lower",
+         unit="declarations", axis="Federal disaster declarations since 2015 (count)",
+         what="Number of FEMA disaster declarations covering the county since Jan 2015 (COVID-19 excluded).",
+         source="FEMA, OpenFEMA Disaster Declarations Summaries",
+         date="Jan 2015 to Oct 2026", origin="New source (joined by county code)",
+         question="How much does a low risk of federal disasters matter?"),
+]
+for i, f in enumerate(FACTORS):
+    f["color"] = COLORS[i]
+FKEYS = [f["key"] for f in FACTORS]
+FBY = {f["key"]: f for f in FACTORS}
+DEFAULT_POINTS = {k: 2 for k in FKEYS} | {"family": 0}  # family needs a county, so it starts at 0
+
+
+@st.cache_data(show_spinner=False)
+def load_data():
+    """County factors plus the ten-year average temperature of each calendar month."""
+    d = pd.read_csv(DATA_DIR / "county_factors.csv", dtype={"fips": str})
+    t = pd.read_csv(DATA_DIR / "county_monthly_temp.csv", dtype={"fips": str})
+    return d.merge(t, on="fips", how="left")
+
+
+def haversine_miles(lat1, lon1, lat2, lon2):
+    """Straight-line (great-circle) distance in miles."""
+    p1, p2 = np.radians(lat1), np.radians(lat2)
+    a = np.sin((p2 - p1) / 2) ** 2 + np.cos(p1) * np.cos(p2) * np.sin(np.radians(lon2 - lon1) / 2) ** 2
+    return 3958.8 * 2 * np.arcsin(np.sqrt(a))
+
+
+def init_state():
+    ss = st.session_state
+    ss.setdefault("points", dict(DEFAULT_POINTS))
+    ss.setdefault("quiz_ans", dict(DEFAULT_POINTS))  # form defaults, quiz uses 0 to 4
+    ss.setdefault("slider_pts", {k: (0 if k == "family" else 5) for k in FKEYS})  # sliders use 0 to 10
+    ss.setdefault("t_low", 55)
+    ss.setdefault("t_high", 80)
+    ss.setdefault("family_fips", None)
+    ss.setdefault("answered", False)
+
+
+def weights_from_points(points):
+    """Weight = a factor's points divided by the total points. Weights add up to 100%."""
+    total = sum(points.values())
+    return {k: points[k] / total for k in points}
+
+
+def percentile_scores(values, direction):
+    """0 to 100 per county; the best county scores 100 and the worst 0. Ties share the average rank."""
+    goodness = values if direction == "higher" else -values
+    n = int(goodness.notna().sum())
+    return (goodness.rank(method="average") - 1) / (n - 1) * 100
+
+
+@st.cache_data(show_spinner=False)
+def _compute(points_t, t_low, t_high, family_fips):
+    points = dict(points_t)
+    df = load_data().copy()
+    months = df[MONTHS]
+    df["comfy_months"] = ((months >= t_low) & (months <= t_high)).sum(axis=1).where(months.notna().all(axis=1))
+    if family_fips:
+        fam = df.loc[df.fips == family_fips].iloc[0]
+        df["family_miles"] = haversine_miles(fam.lat, fam.lon, df.lat, df.lon).round(0)
+        df.loc[df.fips == family_fips, "family_miles"] = 0.0
+    else:
+        df["family_miles"] = np.nan
+    weights = weights_from_points(points)
+    active = [k for k in FKEYS if points[k] > 0]
+    for f in FACTORS:
+        df["score_" + f["key"]] = percentile_scores(df[f["col"]], f["direction"])
+    df["eligible"] = df[[FBY[k]["col"] for k in active]].notna().all(axis=1)
+    for k in FKEYS:
+        df["part_" + k] = df["score_" + k] * weights[k]  # points this factor adds to the fit score
+    df["fit"] = df[["part_" + k for k in active]].sum(axis=1).where(df.eligible)
+    df = df.sort_values(["fit", "label"], ascending=[False, True], na_position="last").reset_index(drop=True)
+    df["rank"] = np.where(df.eligible, np.arange(1, len(df) + 1), np.nan)
+    return df
+
+
+def compute():
+    """Score every county with the visitor's current answers (stored in session_state)."""
+    ss = st.session_state
+    return _compute(tuple(sorted(ss.points.items())), ss.t_low, ss.t_high, ss.family_fips)
+
+
+def fmt_value(key, v):
+    if v is None or pd.isna(v):
+        return "blank"
+    return {
+        "real_salary": f"${v:,.0f}", "price_to_income": f"{v:.1f}x", "cost_of_living": f"{v:.0f}",
+        "rent": f"${v:,.0f}", "job_outlook": f"{v:+.1f}%", "weather": f"{v:.0f} of 12",
+        "family": f"{v:,.0f} mi", "disasters": f"{v:.0f}",
+    }[key]
+
+
+def missing_reason(row):
+    """Names the factors (with weight above 0) that are blank for a county."""
+    pts = st.session_state.points
+    return [FBY[k]["label"] for k in FKEYS if pts[k] > 0 and pd.isna(row[FBY[k]["col"]])]
+
+
+def plot_layout(fig, height=420, legend=False):
+    fig.update_layout(
+        height=height, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", color="#191919", size=13),
+        title=dict(font=dict(family="Fraunces, serif", size=18)), showlegend=legend,
+        hoverlabel=dict(font_size=13),
+    )
+    fig.update_xaxes(gridcolor="#e6e6e6", zeroline=False)
+    fig.update_yaxes(gridcolor="#e6e6e6", zeroline=False)
+    return fig
+
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+html, body, .stApp, .stApp :is(p, li, label, div, a, button, input, textarea, td, th, span):not([data-testid="stIconMaterial"]):not([class*="material"]) { font-family: 'Inter', sans-serif; }
+h1, h2, h3, .hero-title, .pick-name { font-family: 'Fraunces', serif !important; letter-spacing: -0.01em; }
+.block-container { padding-top: 2rem; max-width: 1150px; }
+.hero { background: linear-gradient(120deg, #0e3d7e 0%, #1757ac 55%, #338ced 100%); color: #fff;
+  border-radius: 18px; padding: 2rem 2.2rem; margin-bottom: 1.4rem; animation: rise .7s ease both;
+  position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+  border-radius: 50%; background: rgba(255,255,255,.08); animation: float 7s ease-in-out infinite; }
+.hero-title { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .5rem 0; }
+.hero p { font-size: 1.05rem; margin: 0; max-width: 46rem; opacity: .95; }
+.pick { border: 1px solid #cce3fd; background: #f2f7fe; border-radius: 16px; padding: 1.1rem 1.3rem;
+  animation: pop .6s ease both; transition: transform .2s, box-shadow .2s; height: 100%; }
+.pick:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(23,87,172,.18); }
+.pick .rank { color: #1757ac; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.pick-name { font-size: 1.35rem; font-weight: 700; margin: .15rem 0; }
+.pick .meta { color: #555; font-size: .9rem; }
+.pick .score { font-size: 2.1rem; font-weight: 600; color: #1757ac; font-family: 'Fraunces', serif; }
+.pick:nth-child(2) { animation-delay: .12s; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
+.wrow { display: flex; align-items: center; gap: .5rem; font-size: .85rem; margin: .2rem 0; }
+.wrow .name { width: 7.6rem; } .wrow .bar { flex: 1; background: #e8eef7; border-radius: 4px; height: 8px; }
+.wrow .fill { height: 8px; border-radius: 4px; } .wrow .pct { width: 3.2rem; text-align: right; font-weight: 600; }
+</style>
+"""
+
+
+def inject_css():
+    st.markdown(CSS, unsafe_allow_html=True)
+
+
+def sidebar_weights():
+    """Show the weight each factor currently has, on every page."""
+    pts = st.session_state.points
+    w = weights_from_points(pts)
+    rows = "".join(
+        f'<div class="wrow"><span class="name">{f["label"]}</span><span class="bar"><div class="fill" '
+        f'style="width:{w[f["key"]] * 100:.0f}%;background:{f["color"]}"></div></span>'
+        f'<span class="pct">{w[f["key"]] * 100:.1f}%</span></div>' for f in FACTORS)
+    note = "" if st.session_state.answered else "<p style='font-size:.8rem;color:#666'>Default weights. Answer the quiz to set your own.</p>"
+    st.sidebar.markdown("<b>Your weights</b>" + rows + note, unsafe_allow_html=True)
+    st.sidebar.caption("Weights add up to 100%. Change them on the first page.")

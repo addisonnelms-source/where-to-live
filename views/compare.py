@@ -1,0 +1,83 @@
+"""Page 3: two counties side by side."""
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+
+import core
+from core import FACTORS, FBY, FKEYS
+
+A_COLOR, B_COLOR = "#257de0", "#f47230"
+
+
+def render():
+    ss = st.session_state
+    res = core.compute().set_index("fips", drop=False)
+    st.title("Compare two counties")
+    st.write("Pick two counties to see every factor side by side. The better value in each row is marked with a check.")
+
+    options = res.sort_values("label").fips.tolist()
+    ranked = res[res.eligible]
+    d1, d2 = (ranked.fips.iloc[0], ranked.fips.iloc[1]) if len(ranked) > 1 else (options[0], options[1])
+    c1, c2 = st.columns(2)
+    a = c1.selectbox("County A", options, index=options.index(d1), format_func=lambda x: res.loc[x, "label"], key="cmp_a")
+    b = c2.selectbox("County B", options, index=options.index(d2), format_func=lambda x: res.loc[x, "label"], key="cmp_b")
+    if a == b:
+        st.warning("Pick two different counties to compare.")
+        return
+    ra, rb = res.loc[a], res.loc[b]
+    na, nb = f"{ra['county']}, {ra['state']}", f"{rb['county']}, {rb['state']}"
+
+    # --- headline numbers ------------------------------------------------------------------
+    def headline(r):
+        if r.eligible:
+            return f"{r['fit']:.1f}", f"Rank {int(r['rank'])} of {int(res.eligible.sum())}"
+        return "Not ranked", "blank: " + ", ".join(core.missing_reason(r))
+    m1, m2 = st.columns(2)
+    for col, name, r in ((m1, na, ra), (m2, nb, rb)):
+        v, sub = headline(r)
+        col.metric(f"{name}: fit score (0-100)", v, sub, delta_color="off", delta_arrow="off")
+
+    # --- table ------------------------------------------------------------------------------
+    rows = []
+    for f in FACTORS:
+        va, vb = ra[f["col"]], rb[f["col"]]
+        mark_a = mark_b = ""
+        if pd.notna(va) and pd.notna(vb) and va != vb:
+            a_better = (va > vb) if f["direction"] == "higher" else (va < vb)
+            mark_a, mark_b = (" ✓", "") if a_better else ("", " ✓")
+        shown = lambda v: core.fmt_value(f["key"], v) if pd.notna(v) else (
+            "pick a family county on the first page" if f["key"] == "family" else "blank")
+        rows.append({"Factor (unit)": f["axis"], "Better when": "higher" if f["direction"] == "higher" else "lower",
+                     na: shown(va) + mark_a, nb: shown(vb) + mark_b,
+                     "Weight (%)": round(core.weights_from_points(ss.points)[f["key"]] * 100, 1)})
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+    st.caption("A check mark shows the better value. 'Weight' is the share of your fit score the factor controls; "
+               "a weight of 0 means you told us it does not matter, but the values are still shown.")
+
+    # --- chart: percentile scores -------------------------------------------------------------
+    labels = [FBY[k]["label"] for k in FKEYS]
+    fig = go.Figure()
+    for name, r, color in ((na, ra, A_COLOR), (nb, rb, B_COLOR)):
+        fig.add_bar(y=labels, x=[r["score_" + k] for k in FKEYS], name=name, orientation="h", marker_color=color,
+                    text=[("" if pd.isna(r["score_" + k]) else f"{r['score_' + k]:.0f}") for k in FKEYS],
+                    textposition="outside", cliponaxis=False,
+                    hovertemplate="%{y}<br>" + name + ": percentile score %{x:.0f} of 100<extra></extra>")
+    fig.update_layout(barmode="group", bargap=0.35, bargroupgap=0.1, title="Percentile score on each factor (100 = best of all counties)")
+    fig.update_xaxes(title="Percentile score (0 = worst county, 100 = best county)", range=[0, 112])
+    fig.update_yaxes(autorange="reversed")
+    core.plot_layout(fig, 520, legend=True).update_layout(legend=dict(orientation="h", y=-0.18))
+    st.plotly_chart(fig, width="stretch")
+
+    # --- chart: contributions to the fit score ---------------------------------------------------
+    w = core.weights_from_points(ss.points)
+    active = [k for k in FKEYS if ss.points[k] > 0]
+    fig2 = go.Figure()
+    for k in active:
+        fig2.add_bar(y=[na, nb], x=[ra["part_" + k], rb["part_" + k]], orientation="h", name=FBY[k]["label"],
+                     marker_color=FBY[k]["color"], marker_line=dict(color="#ffffff", width=2),
+                     hovertemplate=FBY[k]["label"] + ": %{x:.1f} points<extra></extra>")
+    fig2.update_layout(barmode="stack", title="What builds each county's fit score (points from each factor)")
+    fig2.update_xaxes(title="Fit score points (sum of percentile score x weight)")
+    core.plot_layout(fig2, 300, legend=True).update_layout(legend=dict(orientation="h", y=-0.35))
+    st.plotly_chart(fig2, width="stretch")
+    st.caption("A county missing a value for a factor you weighted is not ranked, so its bar above is incomplete.")

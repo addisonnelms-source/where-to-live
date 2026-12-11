@@ -1,0 +1,13 @@
+data_raw/
+notes/
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+.DS_Store
+.Rhistory
+.claude/
+output/
+CLAUDE.md
+sources.md

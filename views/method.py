@@ -1,0 +1,92 @@
+"""Page 6: How this works (data, sources, weights, fit score, caveats)."""
+import pandas as pd
+import streamlit as st
+
+import core
+from core import ANSWERS, FACTORS, FBY, FKEYS
+
+
+def render():
+    ss = st.session_state
+    res = core.compute()
+    ranked = res[res.eligible]
+    w = core.weights_from_points(ss.points)
+    st.title("How this works")
+    st.write("This page explains the data, where each number comes from, how your answers become weights, "
+             "how the fit score is computed, and what the score cannot tell you.")
+
+    # ---- 1. data and sources ---------------------------------------------------------------------
+    st.header("1. The data and its sources")
+    st.write(f"The website covers the **{len(res)} US counties** in the course county table (one row per county, "
+             "joined to every other source by the five-digit county code, which is kept as text so codes such as 05007 keep their leading zero). "
+             "Each factor is one column. Three come from the county table itself and five come from new sources "
+             "downloaded and joined by county code.")
+    src = pd.DataFrame([{
+        "Factor": f["label"], "What it measures": f["what"], "Unit": f["unit"],
+        "Better when": {"higher": "higher", "lower": "lower"}[f["direction"]] if f["key"] != "weather" else "more months fall in your range",
+        "Source": f["source"], "Date": f["date"], "Origin": f["origin"]} for f in FACTORS])
+    st.table(src.set_index("Factor"))
+    st.caption("Every raw file was saved unedited with its pull date; the processed table the website reads is data/county_factors.csv.")
+
+    # ---- 2. answers -> weights --------------------------------------------------------------------
+    st.header("2. How your answers become weights")
+    st.markdown(
+        "- **Quiz:** each answer is worth points: " + ", ".join(f"{ANSWERS[a]} = {a}" for a in ANSWERS) + ".\n"
+        "- **Sliders:** you give each factor 0 to 10 points directly.\n"
+        "- **Weight = a factor's points ÷ the total points of all factors.** The eight weights always add up to 100%. "
+        "A factor with 0 points has weight 0 and does not affect the ranking at all.")
+    wt = pd.DataFrame({"Factor": [FBY[k]["label"] for k in FKEYS], "Your points": [ss.points[k] for k in FKEYS],
+                       "Weight (%)": [round(w[k] * 100, 1) for k in FKEYS]})
+    wt.loc[len(wt)] = ["Total", sum(ss.points.values()), round(sum(w.values()) * 100, 1)]
+    st.dataframe(wt, hide_index=True, width="stretch")
+    st.caption("These are the weights from your current answers"
+               + ("" if ss.answered else " (you have not answered yet, so these are the defaults: equal weights, family distance 0)")
+               + ". They match the bars on the first page.")
+
+    # ---- 3. fit score ------------------------------------------------------------------------------
+    st.header("3. How the fit score is computed")
+    st.markdown(
+        "1. **Percentile score for each factor, 0 to 100.** Counties are lined up from worst to best on the factor "
+        "(for 'lower is better' factors such as rent, the cheapest county is best). The best county scores 100, the worst 0, and the rest are spread "
+        "evenly by rank: score = (rank from the bottom − 1) ÷ (number of counties with a value − 1) × 100. Tied counties share the average rank.\n"
+        "2. **Weighted average.** Fit score = Σ (weight × percentile score) over the factors with weight above 0. "
+        "Because the weights add up to 100%, the fit score is also between 0 and 100.\n"
+        "3. **Ranking.** Counties are sorted by fit score from highest to lowest; ties are broken alphabetically.\n\n"
+        "Two factors depend on your answers: **comfortable weather** counts the calendar months whose ten-year average temperature falls between "
+        f"your two temperatures (now {ss.t_low} to {ss.t_high} °F), and **close to family** is the straight-line distance (great-circle, in miles) "
+        "between the centre points of the county and your family's county.")
+    if len(ranked):
+        top = ranked.iloc[0]
+        ex = pd.DataFrame([{"Factor": FBY[k]["label"], "Value": core.fmt_value(k, top[FBY[k]["col"]]),
+                            "Percentile score": round(top["score_" + k], 1), "Weight (%)": round(w[k] * 100, 1),
+                            "Weight x score": round(top["part_" + k], 2)} for k in FKEYS if ss.points[k] > 0])
+        st.markdown(f"**Worked example: {top['county']}, {top['state']}** (rank 1). The last column adds up to its fit score of **{top['fit']:.2f}**.")
+        st.dataframe(ex, hide_index=True, width="stretch")
+        st.caption(f"Check: {' + '.join(f'{v:.2f}' for v in ex['Weight x score'])} = {ex['Weight x score'].sum():.2f}.")
+
+    # ---- 4. caveats ----------------------------------------------------------------------------------
+    st.header("4. Caveats")
+    left = res[~res.eligible]
+    st.markdown(
+        f"- **Counties left out ({len(left)} of {len(res)} right now).** A county is ranked only if it has a value for every factor "
+        "you gave a weight above 0. A blank value would otherwise be treated as 'best' or 'worst' by accident, so the county is left out instead. "
+        "The list below changes when your weights change.\n"
+        "- **Salary and cost of living are state-level.** Every county in a state shares the same salary and cost-of-living index, so those factors "
+        "separate states, not counties inside a state. Real salary already contains the cost-of-living index, so weighting both counts cost of living twice.\n"
+        "- **Percentiles are relative.** A score of 80 means better than about 80% of the counties in this table, not that the county is good in absolute terms. "
+        f"The table holds {len(res)} counties, not all 3,000+ US counties.\n"
+        "- **Rent** is the typical rent over all rental homes in the county, not for a particular apartment. Seven counties have no rent estimate.\n"
+        "- **Job outlook** is the change in the number of employed residents from 2018 to 2023. It includes the pandemic years and says nothing about finance jobs in particular.\n"
+        "- **Weather** uses average monthly temperature only. It ignores humidity, rain, snow, and extreme heat or cold. "
+        "Washington, DC has no NOAA county record.\n"
+        "- **Family distance** is a straight line between county centres, not a drive time. The 2025 gazetteer replaced Connecticut's eight counties with "
+        "nine planning regions, so Connecticut cannot be given a distance and is left out whenever family closeness counts.\n"
+        "- **Disaster risk** counts federal declarations since 2015. A declaration means a disaster was declared, not how bad it was. "
+        "COVID-19 declarations are excluded because they covered every county.\n"
+        "- **This is a screening tool, not financial advice.** It ranks places on the factors listed; it does not know your job offer, your taste, or your budget.")
+    with st.expander(f"Counties left out of the ranking right now ({len(left)})"):
+        if left.empty:
+            st.write("None. Every county has a value for every factor you weighted.")
+        else:
+            lo = pd.DataFrame({"County": left["label"], "Blank for": [", ".join(core.missing_reason(r)) for _, r in left.iterrows()]})
+            st.dataframe(lo, hide_index=True, width="stretch")

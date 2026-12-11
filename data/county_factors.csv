@@ -1,0 +1,796 @@
+fips,county,state,metro,label,real_salary,price_to_income,cost_of_living,home_value,salary,years_to_buy,rent,job_outlook,disasters,lat,lon
+06037,Los Angeles County,CA,"Los Angeles-Long Beach-Anaheim, CA","Los Angeles County, CA - Los Angeles-Long Beach-Anaheim, CA",93750.0,8.51,112,893332.0,105000,9.53,2806.0,-2.43,31,34.196398,-118.261862
+48201,Harris County,TX,"Houston-The Woodlands-Sugar Land, TX","Harris County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,3.08,97,283814.0,92000,2.99,1583.0,6.61,12,29.857273,-95.393037
+06073,San Diego County,CA,"San Diego-Chula Vista-Carlsbad, CA","San Diego County, CA - San Diego-Chula Vista-Carlsbad, CA",93750.0,8.96,112,940494.0,105000,10.03,2967.0,0.51,10,33.023604,-116.776117
+06059,Orange County,CA,"Los Angeles-Long Beach-Anaheim, CA","Orange County, CA - Los Angeles-Long Beach-Anaheim, CA",93750.0,11.21,112,1177161.0,105000,12.56,3251.0,-2.29,12,33.675687,-117.777207
+36047,Kings County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Kings County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,7.63,108,915342.0,120000,8.24,3858.0,-3.72,4,40.635045,-73.95064
+12086,Miami-Dade County,FL,"Miami-Fort Lauderdale-Pompano Beach, FL","Miami-Dade County, FL - Miami-Fort Lauderdale-Pompano Beach, FL",82353.0,6.21,102,521433.0,84000,6.33,2789.0,3.71,13,25.616009,-80.50375
+48113,Dallas County,TX,"Dallas-Fort Worth-Arlington, TX","Dallas County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,3.42,97,314413.0,92000,3.32,1653.0,10.14,7,32.766987,-96.778424
+06065,Riverside County,CA,"Riverside-San Bernardino-Ontario, CA","Riverside County, CA - Riverside-San Bernardino-Ontario, CA",93750.0,5.8,112,608601.0,105000,6.49,2585.0,5.82,17,33.729828,-116.002239
+36081,Queens County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Queens County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,6.02,108,722457.0,120000,6.5,3273.0,-4.35,4,40.654658,-73.841209
+32003,Clark County,NV,"Las Vegas-Henderson-Paradise, NV","Clark County, NV - Las Vegas-Henderson-Paradise, NV",80808.0,5.41,99,432937.0,80000,5.36,1732.0,7.37,0,36.21413,-115.014398
+06071,San Bernardino County,CA,"Riverside-San Bernardino-Ontario, CA","San Bernardino County, CA - Riverside-San Bernardino-Ontario, CA",93750.0,5.24,112,550585.0,105000,5.87,2479.0,5.53,14,34.856661,-116.181571
+48439,Tarrant County,TX,"Dallas-Fort Worth-Arlington, TX","Tarrant County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,3.54,97,326066.0,92000,3.44,1605.0,11.08,5,32.772119,-97.291224
+48029,Bexar County,TX,"San Antonio-New Braunfels, TX","Bexar County, TX - San Antonio-New Braunfels, TX",94845.0,2.82,97,259085.0,92000,2.73,1393.0,7.66,7,29.448671,-98.520147
+06085,Santa Clara County,CA,"San Jose-Sunnyvale-Santa Clara, CA","Santa Clara County, CA - San Jose-Sunnyvale-Santa Clara, CA",93750.0,16.11,112,1692032.0,105000,18.05,3817.0,-1.22,8,37.221614,-121.68954
+12011,Broward County,FL,"Miami-Fort Lauderdale-Pompano Beach, FL","Broward County, FL - Miami-Fort Lauderdale-Pompano Beach, FL",82353.0,5.05,102,424346.0,84000,5.15,2457.0,6.47,14,26.193535,-80.476683
+26163,Wayne County,MI,"Detroit-Warren-Dearborn, MI","Wayne County, MI - Detroit-Warren-Dearborn, MI",87234.0,2.16,94,177382.0,82000,2.03,1402.0,1.47,2,42.284664,-83.261953
+06001,Alameda County,CA,"San Francisco-Oakland-Berkeley, CA","Alameda County, CA - San Francisco-Oakland-Berkeley, CA",93750.0,10.4,112,1091623.0,105000,11.64,2956.0,-2.87,6,37.647139,-121.912488
+36061,New York County,NY,"New York-Newark-Jersey City, NY-NJ-PA","New York County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,10.01,108,1200763.0,120000,10.81,4779.0,-3.05,3,40.776642,-73.970187
+25017,Middlesex County,MA,"Boston-Cambridge-Newton, MA-NH","Middlesex County, MA - Boston-Cambridge-Newton, MA-NH",96330.0,7.82,109,821463.0,105000,8.53,3069.0,-1.32,3,42.481721,-71.394916
+42101,Philadelphia County,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Philadelphia County, PA - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",91837.0,2.59,98,233408.0,90000,2.54,1757.0,4.93,2,40.009376,-75.133346
+06067,Sacramento County,CA,"Sacramento-Roseville-Folsom, CA","Sacramento County, CA - Sacramento-Roseville-Folsom, CA",93750.0,5.07,112,532249.0,105000,5.68,2170.0,3.19,7,38.450136,-121.344329
+36103,Suffolk County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Suffolk County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,5.77,108,692006.0,120000,6.23,3352.0,2.43,8,40.943554,-72.692218
+12099,Palm Beach County,FL,"Miami-Fort Lauderdale-Pompano Beach, FL","Palm Beach County, FL - Miami-Fort Lauderdale-Pompano Beach, FL",82353.0,5.52,102,463658.0,84000,5.63,2673.0,8.59,13,26.649126,-80.448354
+36005,Bronx County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Bronx County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,3.96,108,475333.0,120000,4.28,2823.0,-4.21,3,40.848711,-73.852939
+12057,Hillsborough County,FL,"Tampa-St. Petersburg-Clearwater, FL","Hillsborough County, FL - Tampa-St. Petersburg-Clearwater, FL",82353.0,4.5,102,378117.0,84000,4.59,1978.0,13.3,19,27.893154,-82.379991
+12095,Orange County,FL,"Orlando-Kissimmee-Sanford, FL","Orange County, FL - Orlando-Kissimmee-Sanford, FL",82353.0,4.81,102,404285.0,84000,4.91,1933.0,11.16,16,28.514391,-81.323284
+36059,Nassau County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Nassau County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,6.81,108,817225.0,120000,7.36,3646.0,2.46,5,40.729612,-73.589414
+39049,Franklin County,OH,"Columbus, OH","Franklin County, OH - Columbus, OH",92308.0,3.54,91,297222.0,84000,3.22,1511.0,3.73,1,39.969875,-83.009086
+26125,Oakland County,MI,"Detroit-Warren-Dearborn, MI","Oakland County, MI - Detroit-Warren-Dearborn, MI",87234.0,4.47,94,366522.0,82000,4.2,1726.0,1.15,2,42.660452,-83.38421
+27053,Hennepin County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Hennepin County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.34,98,390195.0,90000,4.25,1784.0,0.62,1,45.006121,-93.475228
+39035,Cuyahoga County,OH,"Cleveland-Elyria, OH","Cuyahoga County, OH - Cleveland-Elyria, OH",92308.0,2.57,91,216096.0,84000,2.34,1413.0,-1.9,0,41.555037,-81.604957
+42003,Allegheny County,PA,"Pittsburgh, PA","Allegheny County, PA - Pittsburgh, PA",91837.0,2.68,98,241300.0,90000,2.63,1504.0,-2.26,0,40.469757,-79.980451
+49035,Salt Lake County,UT,"Salt Lake City, UT","Salt Lake County, UT - Salt Lake City, UT",85714.0,6.88,98,577898.0,84000,6.74,1644.0,11.16,3,40.667883,-111.92424
+06013,Contra Costa County,CA,"San Francisco-Oakland-Berkeley, CA","Contra Costa County, CA - San Francisco-Oakland-Berkeley, CA",93750.0,7.54,112,792048.0,105000,8.45,2902.0,-2.67,5,37.919479,-121.951543
+51059,Fairfax County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fairfax County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,8.14,102,781292.0,96000,8.3,2507.0,4.27,3,38.82952,-77.273252
+37183,Wake County,NC,"Raleigh-Cary, NC","Wake County, NC - Raleigh-Cary, NC",94737.0,5.39,95,484748.0,90000,5.12,1659.0,13.02,9,35.789846,-78.650624
+37119,Mecklenburg County,NC,"Charlotte-Concord-Gastonia, NC-SC","Mecklenburg County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,4.71,95,424075.0,90000,4.48,1732.0,11.13,8,35.246862,-80.833832
+24031,Montgomery County,MD,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Montgomery County, MD - Washington-Arlington-Alexandria, DC-VA-MD-WV",92453.0,6.4,106,626767.0,98000,6.78,2283.0,-1.89,2,39.137381,-77.203063
+48085,Collin County,TX,"Dallas-Fort Worth-Arlington, TX","Collin County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,5.47,97,503648.0,92000,5.31,1716.0,17.61,3,33.194482,-96.579428
+04019,Pima County,AZ,"Tucson, AZ","Pima County, AZ - Tucson, AZ",84314.0,3.99,102,343047.0,86000,4.07,1488.0,5.74,1,32.128038,-111.783657
+15003,Honolulu County,HI,"Urban Honolulu, HI","Honolulu County, HI - Urban Honolulu, HI",70796.0,10.58,113,846506.0,80000,11.96,3015.0,-3.01,9,21.461365,-158.201974
+06019,Fresno County,CA,"Fresno, CA","Fresno County, CA - Fresno, CA",93750.0,3.87,112,406418.0,105000,4.34,2052.0,3.45,7,36.761006,-119.655019
+29189,Saint Louis County,MO,"St. Louis, MO-IL","Saint Louis County, MO - St. Louis, MO-IL",91111.0,3.48,90,284966.0,82000,3.13,1490.0,1.35,6,38.640438,-90.445497
+36119,Westchester County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Westchester County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,6.9,108,827943.0,120000,7.45,3097.0,2.96,5,41.152686,-73.745753
+12031,Duval County,FL,"Jacksonville, FL","Duval County, FL - Jacksonville, FL",82353.0,3.5,102,294185.0,84000,3.57,1603.0,8.88,19,30.335245,-81.648113
+18097,Marion County,IN,"Indianapolis-Carmel-Anderson, IN","Marion County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,2.97,91,231310.0,78000,2.7,1379.0,4.57,3,39.782976,-86.135794
+12103,Pinellas County,FL,"Tampa-St. Petersburg-Clearwater, FL","Pinellas County, FL - Tampa-St. Petersburg-Clearwater, FL",82353.0,4.35,102,365719.0,84000,4.44,2028.0,9.36,19,27.905342,-82.798066
+24033,Prince Georges County,MD,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Prince Georges County, MD - Washington-Arlington-Alexandria, DC-VA-MD-WV",92453.0,4.4,106,431099.0,98000,4.66,1957.0,-1.76,2,38.829278,-76.848188
+09001,Fairfield County,CT,"Bridgeport-Stamford-Norwalk, CT","Fairfield County, CT - Bridgeport-Stamford-Norwalk, CT",104762.0,6.06,105,666953.0,110000,6.37,2880.0,-1.07,7,,
+34003,Bergen County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Bergen County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,7.19,111,755310.0,105000,7.98,2895.0,3.6,5,40.959698,-74.074727
+36029,Erie County,NY,"Buffalo-Cheektowaga, NY","Erie County, NY - Buffalo-Cheektowaga, NY",111111.0,2.4,108,288577.0,120000,2.6,1480.0,0.15,4,42.752759,-78.778192
+13135,Gwinnett County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Gwinnett County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,4.6,95,414402.0,90000,4.37,1829.0,4.86,5,33.958756,-84.025735
+55079,Milwaukee County,WI,"Milwaukee-Waukesha, WI","Milwaukee County, WI - Milwaukee-Waukesha, WI",86316.0,3.46,95,283943.0,82000,3.29,1507.0,-0.8,3,42.912643,-87.862312
+17043,DuPage County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","DuPage County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,4.48,100,429785.0,96000,4.48,2105.0,-0.39,0,41.852058,-88.086039
+47157,Shelby County,TN,"Memphis, TN-MS-AR","Shelby County, TN - Memphis, TN-MS-AR",89130.0,2.69,92,220959.0,82000,2.48,1341.0,-2.52,10,35.184553,-89.894612
+53053,Pierce County,WA,"Seattle-Tacoma-Bellevue, WA","Pierce County, WA - Seattle-Tacoma-Bellevue, WA",94340.0,5.76,106,575502.0,100000,6.1,1955.0,6.88,3,47.051413,-122.15324
+06029,Kern County,CA,"Bakersfield, CA","Kern County, CA - Bakersfield, CA",93750.0,3.45,112,362230.0,105000,3.86,1822.0,1.81,9,35.346629,-118.729506
+09003,Hartford County,CT,"Hartford-East Hartford-Middletown, CT","Hartford County, CT - Hartford-East Hartford-Middletown, CT",104762.0,3.41,105,375397.0,110000,3.58,1969.0,-2.2,4,,
+48121,Denton County,TX,"Dallas-Fort Worth-Arlington, TX","Denton County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,4.91,97,451751.0,92000,4.76,1672.0,18.06,4,33.205132,-97.12114
+26099,Macomb County,MI,"Detroit-Warren-Dearborn, MI","Macomb County, MI - Detroit-Warren-Dearborn, MI",87234.0,3.28,94,268595.0,82000,3.08,1422.0,1.25,2,42.671553,-82.911456
+06075,San Francisco County,CA,"San Francisco-Oakland-Berkeley, CA","San Francisco County, CA - San Francisco-Oakland-Berkeley, CA",93750.0,12.56,112,1319078.0,105000,14.07,4784.0,-1.83,4,37.727239,-123.032229
+48215,Hidalgo County,TX,"McAllen-Edinburg-Mission, TX","Hidalgo County, TX - McAllen-Edinburg-Mission, TX",94845.0,2.08,97,191364.0,92000,2.02,1119.0,10.33,10,26.396384,-98.18099
+09009,New Haven County,CT,"New Haven-Milford, CT","New Haven County, CT - New Haven-Milford, CT",104762.0,3.6,105,395691.0,110000,3.78,2043.0,-0.17,9,,
+48141,El Paso County,TX,"El Paso, TX","El Paso County, TX - El Paso, TX",94845.0,2.48,97,228576.0,92000,2.41,1521.0,6.38,2,31.766456,-106.24152
+34023,Middlesex County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Middlesex County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,5.42,111,568826.0,105000,6.01,2554.0,4.03,3,40.439621,-74.40743
+25027,Worcester County,MA,"Worcester, MA-CT","Worcester County, MA - Worcester, MA-CT",96330.0,4.72,109,495561.0,105000,5.14,2119.0,-2.42,4,42.311693,-71.940282
+34013,Essex County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Essex County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,6.22,111,652916.0,105000,6.9,2273.0,4.06,5,40.7874,-74.246292
+42091,Montgomery County,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Montgomery County, PA - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",91837.0,5.41,98,487140.0,90000,5.3,2073.0,3.98,2,40.209999,-75.370201
+24005,Baltimore County,MD,"Baltimore-Columbia-Towson, MD","Baltimore County, MD - Baltimore-Columbia-Towson, MD",92453.0,3.68,106,360617.0,98000,3.9,1731.0,-1.18,3,39.443167,-76.616569
+06111,Ventura County,CA,"Oxnard-Thousand Oaks-Ventura, CA","Ventura County, CA - Oxnard-Thousand Oaks-Ventura, CA",93750.0,8.42,112,883839.0,105000,9.43,2955.0,-2.85,16,34.358748,-119.133145
+39061,Hamilton County,OH,"Cincinnati, OH-KY-IN","Hamilton County, OH - Cincinnati, OH-KY-IN",92308.0,3.2,91,269171.0,84000,2.92,1468.0,2.67,2,39.196927,-84.544187
+53061,Snohomish County,WA,"Seattle-Tacoma-Bellevue, WA","Snohomish County, WA - Seattle-Tacoma-Bellevue, WA",94340.0,7.74,106,774492.0,100000,8.21,2198.0,6.7,9,48.054913,-121.765038
+41051,Multnomah County,OR,"Portland-Vancouver-Hillsboro, OR-WA","Multnomah County, OR - Portland-Vancouver-Hillsboro, OR-WA",86275.0,5.81,102,511458.0,88000,5.93,1683.0,3.62,4,45.547711,-122.417363
+48157,Fort Bend County,TX,"Houston-The Woodlands-Sugar Land, TX","Fort Bend County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,4.19,97,385473.0,92000,4.06,1955.0,12.7,9,29.526602,-95.771015
+25009,Essex County,MA,"Boston-Cambridge-Newton, MA-NH","Essex County, MA - Boston-Cambridge-Newton, MA-NH",96330.0,6.87,109,721356.0,105000,7.49,2595.0,-1.68,4,42.642708,-70.864909
+25025,Suffolk County,MA,"Boston-Cambridge-Newton, MA-NH","Suffolk County, MA - Boston-Cambridge-Newton, MA-NH",96330.0,7.25,109,760982.0,105000,7.9,3190.0,-0.96,4,42.338551,-71.018253
+40109,Oklahoma County,OK,"Oklahoma City, OK","Oklahoma County, OK - Oklahoma City, OK",83333.0,2.99,90,224177.0,75000,2.69,1341.0,9.83,10,35.554611,-97.409401
+21111,Jefferson County,KY,"Louisville/Jefferson County, KY-IN","Jefferson County, KY - Louisville/Jefferson County, KY-IN",84270.0,3.54,89,265844.0,75000,3.15,1336.0,-2.47,9,38.189532,-85.657624
+06077,San Joaquin County,CA,"Stockton, CA","San Joaquin County, CA - Stockton, CA",93750.0,5.11,112,536285.0,105000,5.72,2431.0,6.84,5,37.934982,-121.272244
+13067,Cobb County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Cobb County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,4.8,95,431569.0,90000,4.56,1762.0,4.04,5,33.939926,-84.57411
+06081,San Mateo County,CA,"San Francisco-Oakland-Berkeley, CA","San Mateo County, CA - San Francisco-Oakland-Berkeley, CA",93750.0,15.12,112,1587448.0,105000,16.93,3993.0,-1.6,8,37.414672,-122.371546
+13089,Dekalb County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Dekalb County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.79,95,341096.0,90000,3.6,1764.0,3.97,5,33.770661,-84.226343
+36055,Monroe County,NY,"Rochester, NY","Monroe County, NY - Rochester, NY",111111.0,2.34,108,280488.0,120000,2.52,1515.0,-0.37,1,43.250347,-77.700518
+12071,Lee County,FL,"Cape Coral-Fort Myers, FL","Lee County, FL - Cape Coral-Fort Myers, FL",82353.0,4.09,102,343778.0,84000,4.17,1827.0,11.89,17,26.563273,-81.984182
+08041,El Paso County,CO,"Colorado Springs, CO","El Paso County, CO - Colorado Springs, CO",92233.0,4.86,103,461443.0,95000,5.0,1761.0,10.26,2,38.8311,-104.527681
+25021,Norfolk County,MA,"Boston-Cambridge-Newton, MA-NH","Norfolk County, MA - Boston-Cambridge-Newton, MA-NH",96330.0,7.36,109,772674.0,105000,8.02,2843.0,0.23,5,42.171741,-71.181111
+17097,Lake County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","Lake County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,3.98,100,382178.0,96000,3.98,2255.0,-3.77,0,42.185968,-87.805939
+29095,Jackson County,MO,"Kansas City, MO-KS","Jackson County, MO - Kansas City, MO-KS",91111.0,3.0,90,246328.0,82000,2.7,1446.0,2.19,2,39.005364,-94.343211
+12105,Polk County,FL,"Lakeland-Winter Haven, FL","Polk County, FL - Lakeland-Winter Haven, FL",82353.0,3.57,102,299661.0,84000,3.64,1814.0,16.7,15,27.954854,-81.694301
+34017,Hudson County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Hudson County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,6.01,111,630877.0,105000,6.67,3015.0,3.55,3,40.731375,-74.078601
+47037,Davidson County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Davidson County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,5.37,92,440153.0,82000,4.94,1820.0,6.44,13,36.169129,-86.78479
+08031,Denver County,CO,"Denver-Aurora-Lakewood, CO","Denver County, CO - Denver-Aurora-Lakewood, CO",92233.0,5.88,103,559045.0,95000,6.06,1867.0,7.66,1,39.76185,-104.881105
+17197,Will County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","Will County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,3.86,100,370463.0,96000,3.86,2374.0,0.44,1,41.448474,-87.978456
+11001,District of Columbia,DC,"Washington-Arlington-Alexandria, DC-VA-MD-WV","District of Columbia, DC - Washington-Arlington-Alexandria, DC-VA-MD-WV",104545.0,5.1,110,586471.0,115000,5.61,2484.0,1.48,3,38.904243,-77.016524
+35001,Bernalillo County,NM,"Albuquerque, NM","Bernalillo County, NM - Albuquerque, NM",80851.0,4.58,94,348058.0,76000,4.3,1452.0,5.46,1,35.053628,-106.66908
+01073,Jefferson County,AL,"Birmingham-Hoover, AL","Jefferson County, AL - Birmingham-Hoover, AL",88636.0,2.75,88,214156.0,78000,2.42,1339.0,3.29,6,33.553444,-86.896536
+40143,Tulsa County,OK,"Tulsa, OK","Tulsa County, OK - Tulsa, OK",83333.0,3.34,90,250775.0,75000,3.01,1362.0,6.54,7,36.120318,-95.941813
+44007,Providence County,RI,"Providence-Warwick, RI-MA","Providence County, RI - Providence-Warwick, RI-MA",90196.0,4.87,102,447857.0,92000,4.97,2053.0,1.46,6,41.869768,-71.578625
+26081,Kent County,MI,"Grand Rapids-Kentwood, MI","Kent County, MI - Grand Rapids-Kentwood, MI",87234.0,4.3,94,352286.0,82000,4.04,1602.0,3.74,1,43.032497,-85.547446
+08005,Arapahoe County,CO,"Denver-Aurora-Lakewood, CO","Arapahoe County, CO - Denver-Aurora-Lakewood, CO",92233.0,5.53,103,525816.0,95000,5.7,1798.0,5.89,1,39.644554,-104.331706
+49049,Utah County,UT,"Provo-Orem, UT","Utah County, UT - Provo-Orem, UT",85714.0,6.53,98,548592.0,84000,6.4,1773.0,17.1,5,40.120418,-111.668563
+42017,Bucks County,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Bucks County, PA - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",91837.0,5.74,98,517045.0,90000,5.63,2252.0,3.3,2,40.336887,-75.10706
+34029,Ocean County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Ocean County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,5.09,111,534617.0,105000,5.65,2588.0,7.3,5,39.865669,-74.258864
+48339,Montgomery County,TX,"Houston-The Woodlands-Sugar Land, TX","Montgomery County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,3.77,97,346827.0,92000,3.66,1744.0,12.02,11,30.298801,-95.50295
+20091,Johnson County,KS,"Kansas City, MO-KS","Johnson County, KS - Kansas City, MO-KS",86667.0,5.88,90,458754.0,78000,5.29,1760.0,4.61,2,38.883907,-94.82233
+12009,Brevard County,FL,"Palm Bay-Melbourne-Titusville, FL","Brevard County, FL - Palm Bay-Melbourne-Titusville, FL",82353.0,4.07,102,341764.0,84000,4.15,1887.0,11.9,17,28.298311,-80.700333
+41067,Washington County,OR,"Portland-Vancouver-Hillsboro, OR-WA","Washington County, OR - Portland-Vancouver-Hillsboro, OR-WA",86275.0,6.53,102,574941.0,88000,6.66,1906.0,4.08,6,45.553542,-123.097615
+24510,Baltimore City,MD,"Baltimore-Columbia-Towson, MD","Baltimore City, MD - Baltimore-Columbia-Towson, MD",92453.0,1.93,106,188737.0,98000,2.04,1764.0,-3.6,2,39.300032,-76.610476
+24003,Anne Arundel County,MD,"Baltimore-Columbia-Towson, MD","Anne Arundel County, MD - Baltimore-Columbia-Towson, MD",92453.0,5.18,106,507366.0,98000,5.49,2337.0,0.27,2,38.991617,-76.560894
+08059,Jefferson County,CO,"Denver-Aurora-Lakewood, CO","Jefferson County, CO - Denver-Aurora-Lakewood, CO",92233.0,6.74,103,640045.0,95000,6.94,1931.0,5.41,2,39.579511,-105.245462
+31055,Douglas County,NE,"Omaha-Council Bluffs, NE-IA","Douglas County, NE - Omaha-Council Bluffs, NE-IA",87912.0,3.69,91,295053.0,80000,3.36,1381.0,3.31,9,41.297091,-96.154066
+25005,Bristol County,MA,"Providence-Warwick, RI-MA","Bristol County, MA - Providence-Warwick, RI-MA",96330.0,5.13,109,539043.0,105000,5.6,2072.0,-1.86,5,41.748588,-71.088894
+42045,Delaware County,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Delaware County, PA - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",91837.0,4.04,98,363675.0,90000,3.96,1748.0,1.65,1,39.916685,-75.398818
+34039,Union County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Union County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,5.89,111,618569.0,105000,6.54,2529.0,3.4,3,40.659871,-74.308696
+10003,New Castle County,DE,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","New Castle County, DE - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",92000.0,3.96,100,364241.0,92000,3.96,1863.0,4.22,2,39.575915,-75.644132
+55025,Dane County,WI,"Madison, WI","Dane County, WI - Madison, WI",86316.0,5.69,95,466207.0,82000,5.4,1792.0,5.82,1,43.067468,-89.417852
+12101,Pasco County,FL,"Tampa-St. Petersburg-Clearwater, FL","Pasco County, FL - Tampa-St. Petersburg-Clearwater, FL",82353.0,3.95,102,331705.0,84000,4.03,1985.0,15.15,19,28.30474,-82.502367
+06099,Stanislaus County,CA,"Modesto, CA","Stanislaus County, CA - Modesto, CA",93750.0,4.45,112,467438.0,105000,4.99,2068.0,0.82,7,37.562316,-121.002831
+42071,Lancaster County,PA,"Lancaster, PA","Lancaster County, PA - Lancaster, PA",91837.0,4.23,98,380555.0,90000,4.14,1575.0,2.76,1,40.041992,-76.250198
+27123,Ramsey County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Ramsey County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,3.74,98,336595.0,90000,3.67,1543.0,-0.56,1,45.015204,-93.099965
+12127,Volusia County,FL,"Deltona-Daytona Beach-Ormond Beach, FL","Volusia County, FL - Deltona-Daytona Beach-Ormond Beach, FL",82353.0,3.84,102,322861.0,84000,3.92,1736.0,8.67,17,29.057769,-81.161792
+39153,Summit County,OH,"Akron, OH","Summit County, OH - Akron, OH",92308.0,2.64,91,221886.0,84000,2.4,1270.0,-0.83,0,41.121847,-81.534928
+37081,Guilford County,NC,"Greensboro-High Point, NC","Guilford County, NC - Greensboro-High Point, NC",94737.0,3.09,95,277825.0,90000,2.93,1429.0,1.05,10,36.079065,-79.788665
+39113,Montgomery County,OH,"Dayton-Kettering, OH","Montgomery County, OH - Dayton-Kettering, OH",92308.0,2.38,91,199794.0,84000,2.16,1284.0,-1.53,1,39.753736,-84.290591
+42029,Chester County,PA,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Chester County, PA - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",91837.0,6.36,98,572124.0,90000,6.23,2242.0,5.03,2,39.974029,-75.749751
+53063,Spokane County,WA,"Spokane-Spokane Valley, WA","Spokane County, WA - Spokane-Spokane Valley, WA",94340.0,4.27,106,427265.0,100000,4.53,1510.0,8.21,17,47.620375,-117.403371
+25023,Plymouth County,MA,"Boston-Cambridge-Newton, MA-NH","Plymouth County, MA - Boston-Cambridge-Newton, MA-NH",96330.0,6.09,109,639552.0,105000,6.64,2700.0,-0.23,4,41.987196,-70.741942
+34007,Camden County,NJ,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Camden County, NJ - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",94595.0,3.31,111,347105.0,105000,3.67,2013.0,6.25,4,39.802407,-74.961249
+34031,Passaic County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Passaic County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,5.52,111,579370.0,105000,6.12,2168.0,3.62,3,41.036655,-74.299408
+20173,Sedgwick County,KS,"Wichita, KS","Sedgwick County, KS - Wichita, KS",86667.0,2.83,90,220478.0,78000,2.54,1215.0,4.5,1,37.681045,-97.461054
+45045,Greenville County,SC,"Greenville-Anderson, SC","Greenville County, SC - Greenville-Anderson, SC",83333.0,4.18,96,334449.0,80000,4.01,1602.0,9.06,18,34.892645,-82.372077
+17089,Kane County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","Kane County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,3.88,100,372626.0,96000,3.88,2108.0,-3.2,0,41.939594,-88.42804
+08001,Adams County,CO,"Denver-Aurora-Lakewood, CO","Adams County, CO - Denver-Aurora-Lakewood, CO",92233.0,5.23,103,496618.0,95000,5.38,1841.0,6.41,1,39.874325,-104.331872
+34027,Morris County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Morris County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,6.62,111,694951.0,105000,7.35,2909.0,3.33,6,40.858896,-74.547292
+53011,Clark County,WA,"Portland-Vancouver-Hillsboro, OR-WA","Clark County, WA - Portland-Vancouver-Hillsboro, OR-WA",94340.0,5.54,106,554248.0,100000,5.88,1865.0,6.66,4,45.77173,-122.485953
+18089,Lake County,IN,"Chicago-Naperville-Elgin, IL-IN-WI","Lake County, IN - Chicago-Naperville-Elgin, IL-IN-WI",85714.0,3.18,91,247755.0,78000,2.89,1457.0,-1.62,5,41.472247,-87.374337
+36085,Richmond County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Richmond County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,5.92,108,709857.0,120000,6.39,2553.0,-2.2,4,40.561263,-74.1399
+06097,Sonoma County,CA,"Santa Rosa-Petaluma, CA","Sonoma County, CA - Santa Rosa-Petaluma, CA",93750.0,7.6,112,798307.0,105000,8.52,2666.0,-5.68,17,38.525182,-122.92611
+19153,Polk County,IA,"Des Moines-West Des Moines, IA","Polk County, IA - Des Moines-West Des Moines, IA",84444.0,3.69,90,280384.0,76000,3.32,1220.0,4.52,6,41.684816,-93.568971
+16001,Ada County,ID,"Boise City, ID","Ada County, ID - Boise City, ID",80851.0,6.98,94,530531.0,76000,6.56,1984.0,15.9,1,43.451476,-116.244376
+32031,Washoe County,NV,"Reno, NV","Washoe County, NV - Reno, NV",80808.0,7.09,99,566957.0,80000,7.02,2069.0,5.51,27,40.73132,-119.663269
+51153,Prince William County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Prince William County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,6.16,102,591280.0,96000,6.28,2267.0,5.98,3,38.701119,-77.479579
+47093,Knox County,TN,"Knoxville, TN","Knox County, TN - Knoxville, TN",89130.0,4.59,92,376358.0,82000,4.22,1729.0,5.31,8,35.992726,-83.937721
+36067,Onondaga County,NY,"Syracuse, NY","Onondaga County, NY - Syracuse, NY",111111.0,2.25,108,269784.0,120000,2.43,1673.0,0.2,1,43.006516,-76.196134
+06107,Tulare County,CA,"Visalia, CA","Tulare County, CA - Visalia, CA",93750.0,3.42,112,358746.0,105000,3.83,1734.0,4.83,8,36.228834,-118.781055
+12117,Seminole County,FL,"Orlando-Kissimmee-Sanford, FL","Seminole County, FL - Orlando-Kissimmee-Sanford, FL",82353.0,4.79,102,402518.0,84000,4.89,1856.0,10.68,17,28.690065,-81.131975
+25013,Hampden County,MA,"Springfield, MA","Hampden County, MA - Springfield, MA",96330.0,3.27,109,342886.0,105000,3.56,1783.0,-4.74,1,42.136198,-72.635647
+34005,Burlington County,NJ,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Burlington County, NJ - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",94595.0,3.97,111,416711.0,105000,4.41,2264.0,6.66,6,39.875786,-74.663006
+51810,Virginia Beach City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Virginia Beach City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,4.4,102,422215.0,96000,4.49,2098.0,2.52,3,36.779525,-76.029142
+22033,East Baton Rouge Parish,LA,"Baton Rouge, LA","East Baton Rouge Parish, LA - Baton Rouge, LA",83516.0,3.04,91,231166.0,76000,2.77,1307.0,1.63,20,30.54393,-91.093131
+42133,York County,PA,"York-Hanover, PA","York County, PA - York-Hanover, PA",91837.0,3.38,98,304325.0,90000,3.31,1380.0,2.26,2,39.921751,-76.728889
+06095,Solano County,CA,"Vallejo, CA","Solano County, CA - Vallejo, CA",93750.0,5.52,112,579984.0,105000,6.19,2464.0,-3.58,10,38.267226,-121.939594
+06083,Santa Barbara County,CA,"Santa Maria-Santa Barbara, CA","Santa Barbara County, CA - Santa Maria-Santa Barbara, CA",93750.0,9.41,112,988402.0,105000,10.54,3279.0,1.24,14,34.536677,-120.038364
+22051,Jefferson Parish,LA,"New Orleans-Metairie, LA","Jefferson Parish, LA - New Orleans-Metairie, LA",83516.0,3.49,91,265171.0,76000,3.18,1470.0,-1.28,20,29.5033,-90.036231
+06053,Monterey County,CA,"Salinas, CA","Monterey County, CA - Salinas, CA",93750.0,8.14,112,854617.0,105000,9.12,2771.0,-2.56,12,36.240104,-121.315578
+27037,Dakota County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Dakota County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.41,98,396834.0,90000,4.32,1711.0,1.31,0,44.670893,-93.062481
+39095,Lucas County,OH,"Toledo, OH","Lucas County, OH - Toledo, OH",92308.0,2.04,91,171059.0,84000,1.85,1198.0,-1.49,0,41.682321,-83.468903
+12115,Sarasota County,FL,"North Port-Sarasota-Bradenton, FL","Sarasota County, FL - North Port-Sarasota-Bradenton, FL",82353.0,4.77,102,400723.0,84000,4.87,2168.0,9.46,18,27.223489,-82.424764
+42011,Berks County,PA,"Reading, PA","Berks County, PA - Reading, PA",91837.0,3.42,98,308227.0,90000,3.36,1551.0,0.61,1,40.413957,-75.92686
+04021,Pinal County,AZ,"Phoenix-Mesa-Chandler, AZ","Pinal County, AZ - Phoenix-Mesa-Chandler, AZ",84314.0,4.26,102,366422.0,86000,4.35,1799.0,17.99,7,32.918521,-111.366339
+33011,Hillsborough County,NH,"Manchester-Nashua, NH","Hillsborough County, NH - Manchester-Nashua, NH",85714.0,5.79,105,520664.0,90000,6.07,2165.0,-0.16,1,42.911532,-71.723055
+48061,Cameron County,TX,"Brownsville-Harlingen, TX","Cameron County, TX - Brownsville-Harlingen, TX",94845.0,2.2,97,202493.0,92000,2.13,1509.0,10.97,9,26.102923,-97.478958
+41005,Clackamas County,OR,"Portland-Vancouver-Hillsboro, OR-WA","Clackamas County, OR - Portland-Vancouver-Hillsboro, OR-WA",86275.0,7.06,102,621129.0,88000,7.2,1921.0,4.3,10,45.160493,-122.195127
+45079,Richland County,SC,"Columbia, SC","Richland County, SC - Columbia, SC",83333.0,3.03,96,242784.0,80000,2.91,1517.0,6.16,15,34.029095,-80.898037
+01097,Mobile County,AL,"Mobile, AL","Mobile County, AL - Mobile, AL",88636.0,2.49,88,194330.0,78000,2.19,1280.0,1.19,11,30.684572,-88.196568
+51107,Loudoun County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Loudoun County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,8.41,102,807361.0,96000,8.58,2826.0,8.38,3,39.0812,-77.638898
+26049,Genesee County,MI,"Flint, MI","Genesee County, MI - Flint, MI",87234.0,2.31,94,189664.0,82000,2.17,1041.0,1.56,1,43.021077,-83.706372
+55133,Waukesha County,WI,"Milwaukee-Waukesha, WI","Waukesha County, WI - Milwaukee-Waukesha, WI",86316.0,6.0,95,491958.0,82000,5.7,1871.0,0.32,2,43.018368,-88.30424
+45019,Charleston County,SC,"Charleston-North Charleston, SC","Charleston County, SC - Charleston-North Charleston, SC",83333.0,7.64,96,611147.0,80000,7.33,2150.0,12.3,16,32.800458,-79.94248
+29183,Saint Charles County,MO,"St. Louis, MO-IL","Saint Charles County, MO - St. Louis, MO-IL",91111.0,4.53,90,371447.0,82000,4.08,1664.0,3.4,4,38.781102,-90.674915
+06061,Placer County,CA,"Sacramento-Roseville-Folsom, CA","Placer County, CA - Sacramento-Roseville-Folsom, CA",93750.0,6.59,112,691429.0,105000,7.38,2565.0,4.33,8,39.062032,-120.722718
+36071,Orange County,NY,"Poughkeepsie-Newburgh-Middletown, NY","Orange County, NY - Poughkeepsie-Newburgh-Middletown, NY",111111.0,3.76,108,451242.0,120000,4.06,2301.0,3.68,5,41.40241,-74.306252
+05119,Pulaski County,AR,"Little Rock-North Little Rock-Conway, AR","Pulaski County, AR - Little Rock-North Little Rock-Conway, AR",80899.0,2.85,89,204854.0,72000,2.53,1185.0,3.31,8,34.770311,-92.312996
+12081,Manatee County,FL,"North Port-Sarasota-Bradenton, FL","Manatee County, FL - North Port-Sarasota-Bradenton, FL",82353.0,4.91,102,412122.0,84000,5.0,2031.0,9.85,20,27.475556,-82.393144
+39017,Butler County,OH,"Cincinnati, OH-KY-IN","Butler County, OH - Cincinnati, OH-KY-IN",92308.0,3.67,91,308602.0,84000,3.34,1566.0,3.47,0,39.439747,-84.565734
+34021,Mercer County,NJ,"Trenton-Princeton, NJ","Mercer County, NJ - Trenton-Princeton, NJ",94595.0,4.19,111,440293.0,105000,4.65,2523.0,5.49,3,40.282503,-74.703724
+22071,Orleans Parish,LA,"New Orleans-Metairie, LA","Orleans Parish, LA - New Orleans-Metairie, LA",83516.0,3.25,91,247050.0,76000,2.96,1633.0,-1.25,21,30.05342,-89.934502
+01089,Madison County,AL,"Huntsville, AL","Madison County, AL - Huntsville, AL",88636.0,3.99,88,311136.0,78000,3.51,1378.0,13.97,4,34.764238,-86.55108
+18003,Allen County,IN,"Fort Wayne, IN","Allen County, IN - Fort Wayne, IN",85714.0,3.23,91,251804.0,78000,2.94,1265.0,2.32,3,41.091909,-85.071791
+37067,Forsyth County,NC,"Winston-Salem, NC","Forsyth County, NC - Winston-Salem, NC",94737.0,3.17,95,285324.0,90000,3.01,1533.0,2.75,10,36.132466,-80.256961
+41039,Lane County,OR,"Eugene-Springfield, OR","Lane County, OR - Eugene-Springfield, OR",86275.0,5.2,102,457453.0,88000,5.3,1771.0,1.69,9,43.928334,-122.897581
+12097,Osceola County,FL,"Orlando-Kissimmee-Sanford, FL","Osceola County, FL - Orlando-Kissimmee-Sanford, FL",82353.0,4.35,102,365432.0,84000,4.44,1988.0,14.21,17,28.059027,-81.139312
+12069,Lake County,FL,"Orlando-Kissimmee-Sanford, FL","Lake County, FL - Orlando-Kissimmee-Sanford, FL",82353.0,4.34,102,364872.0,84000,4.43,1951.0,15.47,16,28.764113,-81.712282
+39151,Stark County,OH,"Canton-Massillon, OH","Stark County, OH - Canton-Massillon, OH",92308.0,2.52,91,211662.0,84000,2.29,1141.0,-2.04,0,40.814131,-81.365667
+12021,Collier County,FL,"Naples-Marco Island, FL","Collier County, FL - Naples-Marco Island, FL",82353.0,6.64,102,557991.0,84000,6.78,2607.0,9.99,18,26.118786,-81.400955
+26161,Washtenaw County,MI,"Ann Arbor, MI","Washtenaw County, MI - Ann Arbor, MI",87234.0,5.04,94,413402.0,82000,4.74,1917.0,2.09,2,42.252217,-83.843423
+42077,Lehigh County,PA,"Allentown-Bethlehem-Easton, PA-NJ","Lehigh County, PA - Allentown-Bethlehem-Easton, PA-NJ",91837.0,3.97,98,357421.0,90000,3.89,1820.0,4.36,1,40.614241,-75.590627
+12083,Marion County,FL,"Ocala, FL","Marion County, FL - Ocala, FL",82353.0,3.26,102,273967.0,84000,3.33,1593.0,13.44,19,29.202805,-82.0431
+48039,Brazoria County,TX,"Houston-The Woodlands-Sugar Land, TX","Brazoria County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,3.54,97,325894.0,92000,3.44,1794.0,8.71,9,29.167817,-95.434647
+48027,Bell County,TX,"Killeen-Temple, TX","Bell County, TX - Killeen-Temple, TX",94845.0,2.75,97,252652.0,92000,2.66,1321.0,6.45,3,31.037009,-97.479635
+47065,Hamilton County,TN,"Chattanooga, TN-GA","Hamilton County, TN - Chattanooga, TN-GA",89130.0,4.31,92,353360.0,82000,3.96,1515.0,4.36,9,35.159186,-85.202296
+27003,Anoka County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Anoka County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.16,98,374305.0,90000,4.08,1699.0,1.53,0,45.27411,-93.242723
+51041,Chesterfield County,VA,"Richmond, VA","Chesterfield County, VA - Richmond, VA",94118.0,4.26,102,408522.0,96000,4.34,1839.0,7.14,5,37.378434,-77.585847
+49011,Davis County,UT,"Ogden-Clearfield, UT","Davis County, UT - Ogden-Clearfield, UT",85714.0,6.69,98,561701.0,84000,6.55,1763.0,11.33,4,41.037559,-112.201943
+42129,Westmoreland County,PA,"Pittsburgh, PA","Westmoreland County, PA - Pittsburgh, PA",91837.0,2.3,98,207262.0,90000,2.26,1022.0,-2.6,1,40.311068,-79.466688
+08069,Larimer County,CO,"Fort Collins, CO","Larimer County, CO - Fort Collins, CO",92233.0,5.91,103,561024.0,95000,6.08,1973.0,7.09,4,40.658093,-105.486764
+48355,Nueces County,TX,"Corpus Christi, TX","Nueces County, TX - Corpus Christi, TX",94845.0,2.47,97,227209.0,92000,2.4,1420.0,1.57,7,27.739975,-97.516301
+08035,Douglas County,CO,"Denver-Aurora-Lakewood, CO","Douglas County, CO - Denver-Aurora-Lakewood, CO",92233.0,7.62,103,724216.0,95000,7.85,2219.0,10.37,1,39.325414,-104.925987
+48167,Galveston County,TX,"Houston-The Woodlands-Sugar Land, TX","Galveston County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,3.46,97,318104.0,92000,3.35,1618.0,7.97,8,29.233927,-94.888197
+45051,Horry County,SC,"Myrtle Beach-Conway-North Myrtle Beach, SC-NC","Horry County, SC - Myrtle Beach-Conway-North Myrtle Beach, SC-NC",83333.0,3.94,96,315412.0,80000,3.78,1709.0,12.31,18,33.909269,-78.976675
+41047,Marion County,OR,"Salem, OR","Marion County, OR - Salem, OR",86275.0,5.06,102,445559.0,88000,5.16,1615.0,6.92,5,44.900898,-122.57626
+34035,Somerset County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Somerset County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,6.22,111,652838.0,105000,6.9,2618.0,3.37,4,40.565527,-74.619938
+18057,Hamilton County,IN,"Indianapolis-Carmel-Anderson, IN","Hamilton County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,5.94,91,462995.0,78000,5.4,1845.0,7.7,3,40.053513,-86.021709
+36087,Rockland County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Rockland County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,6.1,108,732007.0,120000,6.59,2989.0,3.27,5,41.154628,-74.024662
+47149,Rutherford County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Rutherford County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,5.09,92,417322.0,82000,4.68,1715.0,10.97,4,35.843369,-86.417213
+37051,Cumberland County,NC,"Fayetteville, NC","Cumberland County, NC - Fayetteville, NC",94737.0,2.56,95,230685.0,90000,2.44,1382.0,3.52,10,35.050192,-78.828719
+51087,Henrico County,VA,"Richmond, VA","Henrico County, VA - Richmond, VA",94118.0,4.16,102,399060.0,96000,4.24,1773.0,5.69,3,37.43752,-77.300333
+24027,Howard County,MD,"Baltimore-Columbia-Towson, MD","Howard County, MD - Baltimore-Columbia-Towson, MD",92453.0,6.49,106,636422.0,98000,6.88,2358.0,0.64,4,39.252264,-76.924406
+08013,Boulder County,CO,"Boulder, CO","Boulder County, CO - Boulder, CO",92233.0,7.75,103,735893.0,95000,7.98,2196.0,5.78,5,40.094971,-105.39771
+12111,Saint Lucie County,FL,"Port St. Lucie, FL","Saint Lucie County, FL - Port St. Lucie, FL",82353.0,4.43,102,372203.0,84000,4.52,2329.0,13.55,13,27.379814,-80.443536
+42079,Luzerne County,PA,"Scranton--Wilkes-Barre, PA","Luzerne County, PA - Scranton--Wilkes-Barre, PA",91837.0,2.42,98,217437.0,90000,2.37,1322.0,0.63,1,41.173078,-75.976053
+45083,Spartanburg County,SC,"Spartanburg, SC","Spartanburg County, SC - Spartanburg, SC",83333.0,3.44,96,275351.0,80000,3.3,1475.0,8.33,15,34.932014,-81.991624
+08123,Weld County,CO,"Greeley, CO","Weld County, CO - Greeley, CO",92233.0,5.29,103,502169.0,95000,5.44,1685.0,4.57,0,40.555961,-104.383666
+21067,Fayette County,KY,"Lexington-Fayette, KY","Fayette County, KY - Lexington-Fayette, KY",84270.0,4.41,89,330893.0,75000,3.93,1628.0,0.75,6,38.040678,-84.458272
+31109,Lancaster County,NE,"Lincoln, NE","Lancaster County, NE - Lincoln, NE",87912.0,3.73,91,298259.0,80000,3.39,1287.0,3.31,5,40.783547,-96.688658
+37063,Durham County,NC,"Durham-Chapel Hill, NC","Durham County, NC - Durham-Chapel Hill, NC",94737.0,4.49,95,404357.0,90000,4.27,1622.0,10.38,10,36.033828,-78.878125
+12033,Escambia County,FL,"Pensacola-Ferry Pass-Brent, FL","Escambia County, FL - Pensacola-Ferry Pass-Brent, FL",82353.0,3.3,102,277110.0,84000,3.36,1646.0,8.56,15,30.529998,-87.320322
+36001,Albany County,NY,"Albany-Schenectady-Troy, NY","Albany County, NY - Albany-Schenectady-Troy, NY",111111.0,2.99,108,358903.0,120000,3.23,1697.0,0.16,2,42.58824,-73.97401
+33015,Rockingham County,NH,"Boston-Cambridge-Newton, MA-NH","Rockingham County, NH - Boston-Cambridge-Newton, MA-NH",85714.0,6.92,105,622737.0,90000,7.27,2475.0,0.71,6,42.988664,-71.09908
+39093,Lorain County,OH,"Cleveland-Elyria, OH","Lorain County, OH - Cleveland-Elyria, OH",92308.0,3.02,91,253710.0,84000,2.75,1499.0,0.33,0,41.438805,-82.179722
+42095,Northampton County,PA,"Allentown-Bethlehem-Easton, PA-NJ","Northampton County, PA - Allentown-Bethlehem-Easton, PA-NJ",91837.0,4.05,98,364374.0,90000,3.97,1864.0,3.98,3,40.752791,-75.307447
+17111,McHenry County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","McHenry County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,3.72,100,357070.0,96000,3.72,1993.0,-0.1,0,42.324298,-88.452245
+48303,Lubbock County,TX,"Lubbock, TX","Lubbock County, TX - Lubbock, TX",94845.0,2.29,97,210890.0,92000,2.22,1330.0,6.39,4,33.611469,-101.819944
+29510,Saint Louis City,MO,"St. Louis, MO-IL","Saint Louis City, MO - St. Louis, MO-IL",91111.0,2.21,90,180987.0,82000,1.99,1287.0,-0.03,5,38.635699,-90.244582
+23005,Cumberland County,ME,"Portland-South Portland, ME","Cumberland County, ME - Portland-South Portland, ME",78788.0,7.14,99,557113.0,78000,7.07,2397.0,0.33,5,43.808348,-70.330375
+34015,Gloucester County,NJ,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Gloucester County, NJ - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",94595.0,3.57,111,374840.0,105000,3.96,2097.0,6.98,4,39.722875,-75.145681
+29077,Greene County,MO,"Springfield, MO","Greene County, MO - Springfield, MO",91111.0,3.1,90,254199.0,82000,2.79,1229.0,6.46,7,37.258196,-93.340641
+36027,Dutchess County,NY,"Poughkeepsie-Newburgh-Middletown, NY","Dutchess County, NY - Poughkeepsie-Newburgh-Middletown, NY",111111.0,3.97,108,476108.0,120000,4.28,2195.0,0.56,5,41.754825,-73.740014
+13051,Chatham County,GA,"Savannah, GA","Chatham County, GA - Savannah, GA",94737.0,3.83,95,344408.0,90000,3.64,1734.0,4.75,10,31.980404,-81.085184
+13063,Clayton County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Clayton County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,2.6,95,234288.0,90000,2.47,1620.0,4.27,5,33.552242,-84.412973
+26139,Ottawa County,MI,"Grand Rapids-Kentwood, MI","Ottawa County, MI - Grand Rapids-Kentwood, MI",87234.0,4.76,94,390146.0,82000,4.47,1713.0,4.62,0,43.054969,-86.219349
+02020,Anchorage Borough,AK,"Anchorage, AK","Anchorage Borough, AK - Anchorage, AK",83810.0,4.78,105,420375.0,88000,5.02,1900.0,1.75,2,61.17425,-149.284329
+40027,Cleveland County,OK,"Oklahoma City, OK","Cleveland County, OK - Oklahoma City, OK",83333.0,3.39,90,254340.0,75000,3.05,1396.0,10.38,9,35.206376,-97.323088
+45063,Lexington County,SC,"Columbia, SC","Lexington County, SC - Columbia, SC",83333.0,3.37,96,269698.0,80000,3.24,1662.0,7.97,14,33.892309,-81.272974
+12073,Leon County,FL,"Tallahassee, FL","Leon County, FL - Tallahassee, FL",82353.0,3.46,102,290239.0,84000,3.52,1473.0,6.07,18,30.45931,-84.2778
+53067,Thurston County,WA,"Olympia-Lacey-Tumwater, WA","Thurston County, WA - Olympia-Lacey-Tumwater, WA",94340.0,5.33,106,533441.0,100000,5.65,2043.0,8.72,5,46.935822,-122.830152
+26065,Ingham County,MI,"Lansing-East Lansing, MI","Ingham County, MI - Lansing-East Lansing, MI",87234.0,2.71,94,222530.0,82000,2.55,1293.0,0.73,1,42.603534,-84.373811
+17201,Winnebago County,IL,"Rockford, IL","Winnebago County, IL - Rockford, IL",96000.0,2.07,100,198717.0,96000,2.07,1293.0,-7.52,1,42.337396,-89.161205
+42043,Dauphin County,PA,"Harrisburg-Carlisle, PA","Dauphin County, PA - Harrisburg-Carlisle, PA",91837.0,3.06,98,275193.0,90000,3.0,1411.0,3.22,2,40.412565,-76.792634
+06079,San Luis Obispo County,CA,"San Luis Obispo-Paso Robles, CA","San Luis Obispo County, CA - San Luis Obispo-Paso Robles, CA",93750.0,8.63,112,906652.0,105000,9.67,2802.0,-3.16,9,35.388189,-120.448897
+05007,Benton County,AR,"Fayetteville-Springdale-Rogers, AR","Benton County, AR - Fayetteville-Springdale-Rogers, AR",80899.0,5.32,89,382786.0,72000,4.73,1607.0,16.31,6,36.337819,-94.256298
+06047,Merced County,CA,"Merced, CA","Merced County, CA - Merced, CA",93750.0,3.99,112,418689.0,105000,4.47,2059.0,2.54,6,37.194806,-120.722802
+45091,York County,SC,"Charlotte-Concord-Gastonia, NC-SC","York County, SC - Charlotte-Concord-Gastonia, NC-SC",83333.0,4.89,96,390991.0,80000,4.69,1643.0,14.71,13,34.970187,-81.183187
+12001,Alachua County,FL,"Gainesville, FL","Alachua County, FL - Gainesville, FL",82353.0,3.65,102,306389.0,84000,3.72,1640.0,5.79,19,29.67574,-82.357221
+34001,Atlantic County,NJ,"Atlantic City-Hammonton, NJ","Atlantic County, NJ - Atlantic City-Hammonton, NJ",94595.0,3.52,111,370046.0,105000,3.91,2049.0,0.77,5,39.469355,-74.633759
+53035,Kitsap County,WA,"Bremerton-Silverdale-Port Orchard, WA","Kitsap County, WA - Bremerton-Silverdale-Port Orchard, WA",94340.0,5.82,106,582469.0,100000,6.17,2052.0,4.57,0,47.639687,-122.649636
+06087,Santa Cruz County,CA,"Santa Cruz-Watsonville, CA","Santa Cruz County, CA - Santa Cruz-Watsonville, CA",93750.0,10.94,112,1148735.0,105000,12.25,3469.0,-6.45,10,37.012347,-122.007789
+18141,Saint Joseph County,IN,"South Bend-Mishawaka, IN-MI","Saint Joseph County, IN - South Bend-Mishawaka, IN-MI",85714.0,2.84,91,221677.0,78000,2.59,1258.0,-3.73,3,41.617723,-86.288048
+42049,Erie County,PA,"Erie, PA","Erie County, PA - Erie, PA",91837.0,2.4,98,215677.0,90000,2.35,1126.0,-2.28,0,42.117952,-80.096386
+09011,New London County,CT,"Norwich-New London, CT","New London County, CT - Norwich-New London, CT",104762.0,3.72,105,409354.0,110000,3.91,2099.0,-4.09,7,,
+24021,Frederick County,MD,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Frederick County, MD - Washington-Arlington-Alexandria, DC-VA-MD-WV",92453.0,5.16,106,506134.0,98000,5.47,2179.0,1.9,3,39.470176,-77.397636
+55009,Brown County,WI,"Green Bay, WI","Brown County, WI - Green Bay, WI",86316.0,4.22,95,345685.0,82000,4.0,1125.0,-0.19,1,44.474024,-87.99613
+37021,Buncombe County,NC,"Asheville, NC","Buncombe County, NC - Asheville, NC",94737.0,5.13,95,462052.0,90000,4.88,1700.0,5.61,9,35.609371,-82.530423
+48479,Webb County,TX,"Laredo, TX","Webb County, TX - Laredo, TX",94845.0,2.34,97,215506.0,92000,2.27,1129.0,4.32,5,27.760799,-99.340752
+17119,Madison County,IL,"St. Louis, MO-IL","Madison County, IL - St. Louis, MO-IL",96000.0,2.01,100,192820.0,96000,2.01,1196.0,-1.5,2,38.82712,-89.900227
+12109,Saint Johns County,FL,"Jacksonville, FL","Saint Johns County, FL - Jacksonville, FL",82353.0,5.84,102,490885.0,84000,5.96,2020.0,17.83,17,29.881397,-81.388282
+27163,Washington County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Washington County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.93,98,443429.0,90000,4.83,2000.0,2.17,1,45.037929,-92.890117
+22103,Saint Tammany Parish,LA,"New Orleans-Metairie, LA","Saint Tammany Parish, LA - New Orleans-Metairie, LA",83516.0,3.73,91,283701.0,76000,3.4,1531.0,1.22,21,30.410022,-89.951962
+06041,Marin County,CA,"San Francisco-Oakland-Berkeley, CA","Marin County, CA - San Francisco-Oakland-Berkeley, CA",93750.0,14.02,112,1472002.0,105000,15.7,3865.0,-6.36,7,38.051367,-122.746396
+13057,Cherokee County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Cherokee County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,5.34,95,481023.0,90000,5.08,1997.0,7.72,6,34.244317,-84.475057
+26077,Kalamazoo County,MI,"Kalamazoo-Portage, MI","Kalamazoo County, MI - Kalamazoo-Portage, MI",87234.0,3.3,94,270463.0,82000,3.1,1287.0,0.85,1,42.246266,-85.532854
+49057,Weber County,UT,"Ogden-Clearfield, UT","Weber County, UT - Ogden-Clearfield, UT",85714.0,5.52,98,463675.0,84000,5.41,1490.0,11.51,2,41.270325,-111.876883
+17163,Saint Clair County,IL,"St. Louis, MO-IL","Saint Clair County, IL - St. Louis, MO-IL",96000.0,1.85,100,177208.0,96000,1.85,1333.0,-1.97,3,38.470198,-89.928546
+24025,Harford County,MD,"Baltimore-Columbia-Towson, MD","Harford County, MD - Baltimore-Columbia-Towson, MD",92453.0,4.25,106,416569.0,98000,4.51,1896.0,0.24,2,39.537429,-76.299789
+48309,McLennan County,TX,"Waco, TX","McLennan County, TX - Waco, TX",94845.0,2.83,97,260490.0,92000,2.75,1416.0,10.22,3,31.549596,-97.201511
+42041,Cumberland County,PA,"Harrisburg-Carlisle, PA","Cumberland County, PA - Harrisburg-Carlisle, PA",91837.0,3.85,98,346131.0,90000,3.77,1622.0,4.12,1,40.164805,-77.263442
+48245,Jefferson County,TX,"Beaumont-Port Arthur, TX","Jefferson County, TX - Beaumont-Port Arthur, TX",94845.0,1.85,97,170421.0,92000,1.8,1290.0,-2.85,7,29.854027,-94.149318
+53077,Yakima County,WA,"Yakima, WA","Yakima County, WA - Yakima, WA",94340.0,3.51,106,351420.0,100000,3.73,1362.0,0.45,16,46.456558,-120.740145
+29047,Clay County,MO,"Kansas City, MO-KS","Clay County, MO - Kansas City, MO-KS",91111.0,3.87,90,317178.0,82000,3.48,1546.0,4.23,2,39.315551,-94.421502
+51550,Chesapeake City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Chesapeake City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,4.37,102,419657.0,96000,4.46,2058.0,4.14,3,36.679376,-76.301788
+13117,Forsyth County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Forsyth County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,6.96,95,626768.0,90000,6.62,2222.0,9.38,7,34.225143,-84.127408
+05143,Washington County,AR,"Fayetteville-Springdale-Rogers, AR","Washington County, AR - Fayetteville-Springdale-Rogers, AR",80899.0,4.8,89,345829.0,72000,4.27,1532.0,12.69,6,35.978001,-94.217269
+47187,Williamson County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Williamson County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,11.16,92,915398.0,82000,10.27,2122.0,12.28,4,35.894845,-86.897888
+22055,Lafayette Parish,LA,"Lafayette, LA","Lafayette Parish, LA - Lafayette, LA",83516.0,3.08,91,233818.0,76000,2.8,1399.0,3.02,20,30.206507,-92.06417
+22017,Caddo Parish,LA,"Shreveport-Bossier City, LA","Caddo Parish, LA - Shreveport-Bossier City, LA",83516.0,1.96,91,148999.0,76000,1.78,1118.0,-1.54,16,32.580106,-93.88497
+39165,Warren County,OH,"Cincinnati, OH-KY-IN","Warren County, OH - Cincinnati, OH-KY-IN",92308.0,4.84,91,406205.0,84000,4.4,1949.0,5.29,0,39.425663,-84.16994
+51710,Norfolk City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Norfolk City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,3.23,102,310221.0,96000,3.3,1749.0,1.77,3,36.923015,-76.244641
+13151,Henry County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Henry County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.59,95,323443.0,90000,3.41,1852.0,7.21,6,33.452947,-84.154021
+37179,Union County,NC,"Charlotte-Concord-Gastonia, NC-SC","Union County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,5.04,95,453358.0,90000,4.79,2075.0,11.56,9,34.99182,-80.530426
+51013,Arlington County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Arlington County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,8.61,102,826966.0,96000,8.79,2680.0,5.44,3,38.878337,-77.100703
+36091,Saratoga County,NY,"Albany-Schenectady-Troy, NY","Saratoga County, NY - Albany-Schenectady-Troy, NY",111111.0,3.73,108,447848.0,120000,4.03,1846.0,1.32,3,43.106135,-73.855387
+48209,Hays County,TX,"Austin-Round Rock-Georgetown, TX","Hays County, TX - Austin-Round Rock-Georgetown, TX",94845.0,4.15,97,382049.0,92000,4.03,1546.0,24.71,6,30.061225,-98.029267
+10005,Sussex County,DE,"Salisbury, MD-DE","Sussex County, DE - Salisbury, MD-DE",92000.0,5.28,100,486126.0,92000,5.28,2357.0,8.55,2,38.673227,-75.337024
+04025,Yavapai County,AZ,"Prescott Valley-Prescott, AZ","Yavapai County, AZ - Prescott Valley-Prescott, AZ",84314.0,5.87,102,504780.0,86000,5.99,1883.0,8.34,5,34.631071,-112.577225
+39085,Lake County,OH,"Cleveland-Elyria, OH","Lake County, OH - Cleveland-Elyria, OH",92308.0,2.89,91,243068.0,84000,2.63,1422.0,-0.99,0,41.778142,-81.19733
+36065,Oneida County,NY,"Utica-Rome, NY","Oneida County, NY - Utica-Rome, NY",111111.0,1.89,108,226493.0,120000,2.04,1441.0,-1.82,4,43.242727,-75.434282
+48423,Smith County,TX,"Tyler, TX","Smith County, TX - Tyler, TX",94845.0,2.93,97,269537.0,92000,2.84,1313.0,8.9,7,32.375105,-95.268939
+48041,Brazos County,TX,"College Station-Bryan, TX","Brazos County, TX - College Station-Bryan, TX",94845.0,3.4,97,312844.0,92000,3.3,1514.0,14.44,4,30.656713,-96.302394
+28049,Hinds County,MS,"Jackson, MS","Hinds County, MS - Jackson, MS",80460.0,1.82,87,127064.0,70000,1.58,1286.0,-3.76,9,32.267788,-90.466016
+01101,Montgomery County,AL,"Montgomery, AL","Montgomery County, AL - Montgomery, AL",88636.0,2.09,88,163250.0,78000,1.84,1330.0,2.18,5,32.202881,-86.204461
+39099,Mahoning County,OH,"Youngstown-Warren-Boardman, OH-PA","Mahoning County, OH - Youngstown-Warren-Boardman, OH-PA",92308.0,2.03,91,170430.0,84000,1.85,1157.0,-4.42,1,41.01088,-80.770396
+19113,Linn County,IA,"Cedar Rapids, IA","Linn County, IA - Cedar Rapids, IA",84444.0,3.1,90,235930.0,76000,2.79,1262.0,-2.56,2,42.077951,-91.597674
+25001,Barnstable County,MA,"Barnstable Town, MA","Barnstable County, MA - Barnstable Town, MA",96330.0,7.16,109,752252.0,105000,7.81,2578.0,-3.37,3,41.706123,-70.164823
+16027,Canyon County,ID,"Boise City, ID","Canyon County, ID - Boise City, ID",80851.0,5.47,94,415938.0,76000,5.14,1703.0,14.96,1,43.625795,-116.709058
+01003,Baldwin County,AL,"Daphne-Fairhope-Foley, AL","Baldwin County, AL - Daphne-Fairhope-Foley, AL",88636.0,4.75,88,370244.0,78000,4.18,1701.0,10.02,8,30.659218,-87.746067
+37071,Gaston County,NC,"Charlotte-Concord-Gastonia, NC-SC","Gaston County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,3.32,95,299045.0,90000,3.16,1633.0,9.46,8,35.292834,-81.177364
+29099,Jefferson County,MO,"St. Louis, MO-IL","Jefferson County, MO - St. Louis, MO-IL",91111.0,3.51,90,287886.0,82000,3.16,1582.0,2.65,6,38.257629,-90.54368
+51760,Richmond City,VA,"Richmond, VA","Richmond City, VA - Richmond, VA",94118.0,3.82,102,366928.0,96000,3.9,1604.0,5.8,3,37.531399,-77.476009
+37129,New Hanover County,NC,"Wilmington, NC","New Hanover County, NC - Wilmington, NC",94737.0,4.98,95,448290.0,90000,4.73,1719.0,12.17,13,34.183445,-77.864204
+53073,Whatcom County,WA,"Bellingham, WA","Whatcom County, WA - Bellingham, WA",94340.0,6.16,106,616007.0,100000,6.53,1951.0,2.94,9,48.842653,-121.836432
+01125,Tuscaloosa County,AL,"Tuscaloosa, AL","Tuscaloosa County, AL - Tuscaloosa, AL",88636.0,2.94,88,229079.0,78000,2.58,1679.0,3.9,5,33.29022,-87.522783
+45015,Berkeley County,SC,"Charleston-North Charleston, SC","Berkeley County, SC - Charleston-North Charleston, SC",83333.0,4.67,96,373912.0,80000,4.49,1972.0,16.35,19,33.2077,-79.953655
+41029,Jackson County,OR,"Medford, OR","Jackson County, OR - Medford, OR",86275.0,4.96,102,436076.0,88000,5.05,1848.0,2.23,8,42.411621,-122.675611
+37025,Cabarrus County,NC,"Charlotte-Concord-Gastonia, NC-SC","Cabarrus County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,4.29,95,385785.0,90000,4.07,1794.0,12.79,9,35.388346,-80.552728
+01117,Shelby County,AL,"Birmingham-Hoover, AL","Shelby County, AL - Birmingham-Hoover, AL",88636.0,4.57,88,356648.0,78000,4.02,1730.0,6.65,6,33.266893,-86.661007
+35013,Dona Ana County,NM,"Las Cruces, NM","Dona Ana County, NM - Las Cruces, NM",80851.0,3.78,94,287076.0,76000,3.55,1472.0,6.99,1,32.349919,-106.834968
+06007,Butte County,CA,"Chico, CA","Butte County, CA - Chico, CA",93750.0,3.83,112,402494.0,105000,4.29,1549.0,-9.9,19,39.665336,-121.603209
+06113,Yolo County,CA,"Sacramento-Roseville-Folsom, CA","Yolo County, CA - Sacramento-Roseville-Folsom, CA",93750.0,5.95,112,624544.0,105000,6.66,2291.0,1.63,9,38.679609,-121.90275
+12019,Clay County,FL,"Jacksonville, FL","Clay County, FL - Jacksonville, FL",82353.0,4.0,102,335848.0,84000,4.08,1805.0,9.97,19,29.986584,-81.865036
+47125,Montgomery County,TN,"Clarksville, TN-KY","Montgomery County, TN - Clarksville, TN-KY",89130.0,3.9,92,319785.0,82000,3.59,1371.0,6.46,8,36.500354,-87.380887
+42069,Lackawanna County,PA,"Scranton--Wilkes-Barre, PA","Lackawanna County, PA - Scranton--Wilkes-Barre, PA",91837.0,2.51,98,226241.0,90000,2.46,1415.0,-0.02,1,41.436636,-75.608768
+36063,Niagara County,NY,"Buffalo-Cheektowaga, NY","Niagara County, NY - Buffalo-Cheektowaga, NY",111111.0,2.04,108,244325.0,120000,2.2,1177.0,-0.69,3,43.272672,-78.812943
+04015,Mohave County,AZ,"Lake Havasu City-Kingman, AZ","Mohave County, AZ - Lake Havasu City-Kingman, AZ",84314.0,4.04,102,347728.0,86000,4.12,1540.0,10.5,1,35.717705,-113.749689
+39041,Delaware County,OH,"Columbus, OH","Delaware County, OH - Columbus, OH",92308.0,6.19,91,519962.0,84000,5.63,1656.0,6.91,1,40.278941,-83.007462
+37101,Johnston County,NC,"Raleigh-Cary, NC","Johnston County, NC - Raleigh-Cary, NC",94737.0,3.81,95,342650.0,90000,3.62,1754.0,16.19,10,35.513419,-78.367348
+23031,York County,ME,"Portland-South Portland, ME","York County, ME - Portland-South Portland, ME",78788.0,6.7,99,522251.0,78000,6.63,2152.0,0.06,8,43.426019,-70.668425
+12091,Okaloosa County,FL,"Crestview-Fort Walton Beach-Destin, FL","Okaloosa County, FL - Crestview-Fort Walton Beach-Destin, FL",82353.0,4.16,102,349538.0,84000,4.24,1957.0,11.06,15,30.614325,-86.59108
+42125,Washington County,PA,"Pittsburgh, PA","Washington County, PA - Pittsburgh, PA",91837.0,2.64,98,237567.0,90000,2.59,1270.0,-1.83,0,40.200005,-80.252132
+39025,Clermont County,OH,"Cincinnati, OH-KY-IN","Clermont County, OH - Cincinnati, OH-KY-IN",92308.0,3.88,91,325636.0,84000,3.53,1492.0,3.48,1,39.052054,-84.149485
+28047,Harrison County,MS,"Gulfport-Biloxi, MS","Harrison County, MS - Gulfport-Biloxi, MS",80460.0,3.18,87,222513.0,70000,2.77,1433.0,3.27,12,30.416536,-89.083376
+17019,Champaign County,IL,"Champaign-Urbana, IL","Champaign County, IL - Champaign-Urbana, IL",96000.0,2.41,100,231505.0,96000,2.41,1389.0,3.13,0,40.138985,-88.196975
+18039,Elkhart County,IN,"Elkhart-Goshen, IN","Elkhart County, IN - Elkhart-Goshen, IN",85714.0,3.31,91,258348.0,78000,3.01,1182.0,-6.43,2,41.600693,-85.863986
+53005,Benton County,WA,"Kennewick-Richland, WA","Benton County, WA - Kennewick-Richland, WA",94340.0,4.49,106,449025.0,100000,4.76,1691.0,7.71,3,46.228125,-119.516659
+13215,Muscogee County,GA,"Columbus, GA-AL","Muscogee County, GA - Columbus, GA-AL",94737.0,2.08,95,187424.0,90000,1.98,1341.0,-4.02,7,32.510191,-84.874946
+04027,Yuma County,AZ,"Yuma, AZ","Yuma County, AZ - Yuma, AZ",84314.0,3.25,102,279235.0,86000,3.31,1424.0,9.17,0,32.773942,-113.910905
+45007,Anderson County,SC,"Greenville-Anderson, SC","Anderson County, SC - Greenville-Anderson, SC",83333.0,3.58,96,286490.0,80000,3.44,1387.0,7.28,15,34.521235,-82.638603
+39155,Trumbull County,OH,"Youngstown-Warren-Boardman, OH-PA","Trumbull County, OH - Youngstown-Warren-Boardman, OH-PA",92308.0,1.95,91,163900.0,84000,1.78,969.0,-3.83,0,41.306374,-80.7704
+13139,Hall County,GA,"Gainesville, GA","Hall County, GA - Gainesville, GA",94737.0,4.36,95,392440.0,90000,4.14,1701.0,9.69,7,34.317569,-83.8185
+37133,Onslow County,NC,"Jacksonville, NC","Onslow County, NC - Jacksonville, NC",94737.0,3.19,95,287160.0,90000,3.03,1577.0,10.76,13,34.763109,-77.499469
+27137,Saint Louis County,MN,"Duluth, MN-WI","Saint Louis County, MN - Duluth, MN-WI",91837.0,2.73,98,245445.0,90000,2.67,1373.0,-1.13,6,47.578635,-92.514585
+36007,Broome County,NY,"Binghamton, NY","Broome County, NY - Binghamton, NY",111111.0,1.56,108,187759.0,120000,1.69,1640.0,-2.66,4,42.161977,-75.830283
+55101,Racine County,WI,"Racine, WI","Racine County, WI - Racine, WI",86316.0,3.68,95,301775.0,82000,3.5,1460.0,0.66,2,42.780392,-87.771599
+17167,Sangamon County,IL,"Springfield, IL","Sangamon County, IL - Springfield, IL",96000.0,1.98,100,189912.0,96000,1.98,1220.0,-4.27,1,39.756886,-89.662435
+41017,Deschutes County,OR,"Bend, OR","Deschutes County, OR - Bend, OR",86275.0,7.66,102,673808.0,88000,7.81,2218.0,11.46,8,43.915118,-121.225575
+46099,Minnehaha County,SD,"Sioux Falls, SD","Minnehaha County, SD - Sioux Falls, SD",87640.0,4.15,89,324086.0,78000,3.7,1229.0,7.95,4,43.667472,-96.795726
+26093,Livingston County,MI,"Detroit-Warren-Dearborn, MI","Livingston County, MI - Detroit-Warren-Dearborn, MI",87234.0,4.85,94,397479.0,82000,4.56,1933.0,2.27,1,42.602532,-83.911718
+47165,Sumner County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Sumner County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,5.42,92,444647.0,82000,4.99,1700.0,10.9,7,36.472423,-86.458405
+42019,Butler County,PA,"Pittsburgh, PA","Butler County, PA - Pittsburgh, PA",91837.0,3.56,98,320668.0,90000,3.49,1842.0,-0.84,0,40.913847,-79.918978
+12053,Hernando County,FL,"Tampa-St. Petersburg-Clearwater, FL","Hernando County, FL - Tampa-St. Petersburg-Clearwater, FL",82353.0,3.69,102,309814.0,84000,3.76,1809.0,13.19,20,28.555995,-82.525969
+06017,El Dorado County,CA,"Sacramento-Roseville-Folsom, CA","El Dorado County, CA - Sacramento-Roseville-Folsom, CA",93750.0,6.26,112,656930.0,105000,7.01,2498.0,2.56,12,38.785612,-120.534225
+26145,Saginaw County,MI,"Saginaw, MI","Saginaw County, MI - Saginaw, MI",87234.0,2.06,94,168962.0,82000,1.94,1055.0,-3.76,2,43.328267,-84.05541
+55087,Outagamie County,WI,"Appleton, WI","Outagamie County, WI - Appleton, WI",86316.0,4.06,95,333050.0,82000,3.86,1224.0,2.52,3,44.418226,-88.464988
+31153,Sarpy County,NE,"Omaha-Council Bluffs, NE-IA","Sarpy County, NE - Omaha-Council Bluffs, NE-IA",87912.0,4.45,91,356203.0,80000,4.05,1489.0,4.48,7,41.115064,-96.109125
+48139,Ellis County,TX,"Dallas-Fort Worth-Arlington, TX","Ellis County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,4.08,97,375350.0,92000,3.96,1837.0,17.71,6,32.346878,-96.79694
+18157,Tippecanoe County,IN,"Lafayette-West Lafayette, IN","Tippecanoe County, IN - Lafayette-West Lafayette, IN",85714.0,3.79,91,295646.0,78000,3.45,1500.0,0.91,1,40.389133,-86.893554
+45013,Beaufort County,SC,"Hilton Head Island-Bluffton, SC","Beaufort County, SC - Hilton Head Island-Bluffton, SC",83333.0,6.78,96,542736.0,80000,6.51,1990.0,7.85,17,32.358112,-80.689422
+09005,Litchfield County,CT,"Torrington, CT","Litchfield County, CT - Torrington, CT",104762.0,3.77,105,415071.0,110000,3.96,1882.0,-2.07,6,,
+12015,Charlotte County,FL,"Punta Gorda, FL","Charlotte County, FL - Punta Gorda, FL",82353.0,3.58,102,300856.0,84000,3.65,1851.0,12.44,16,26.906358,-82.00363
+12113,Santa Rosa County,FL,"Pensacola-Ferry Pass-Brent, FL","Santa Rosa County, FL - Pensacola-Ferry Pass-Brent, FL",82353.0,4.13,102,347276.0,84000,4.22,1975.0,12.19,17,30.675348,-87.018919
+37097,Iredell County,NC,"Charlotte-Concord-Gastonia, NC-SC","Iredell County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,4.28,95,385330.0,90000,4.07,1733.0,12.05,10,35.806251,-80.874524
+28033,DeSoto County,MS,"Memphis, TN-MS-AR","DeSoto County, MS - Memphis, TN-MS-AR",80460.0,4.24,87,297090.0,70000,3.69,1671.0,2.29,5,34.874922,-89.991211
+51700,Newport News City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Newport News City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,3.03,102,291169.0,96000,3.09,1592.0,2.55,4,37.076136,-76.52198
+38017,Cass County,ND,"Fargo, ND-MN","Cass County, ND - Fargo, ND-MN",86957.0,4.14,92,331033.0,80000,3.81,1107.0,7.57,4,46.927003,-97.252375
+17143,Peoria County,IL,"Peoria, IL","Peoria County, IL - Peoria, IL",96000.0,1.65,100,158016.0,96000,1.65,1201.0,-5.02,0,40.785972,-89.766993
+29019,Boone County,MO,"Columbia, MO","Boone County, MO - Columbia, MO",91111.0,3.98,90,325999.0,82000,3.58,1463.0,3.59,4,38.989861,-92.310202
+54039,Kanawha County,WV,"Charleston, WV","Kanawha County, WV - Charleston, WV",80899.0,2.09,89,150242.0,72000,1.86,1238.0,0.04,8,38.328068,-81.523516
+06089,Shasta County,CA,"Redding, CA","Shasta County, CA - Redding, CA",93750.0,3.56,112,373342.0,105000,3.98,1652.0,-0.14,11,40.760514,-122.043556
+36111,Ulster County,NY,"Kingston, NY","Ulster County, NY - Kingston, NY",111111.0,3.6,108,432245.0,120000,3.89,2015.0,-1.35,4,41.947212,-74.265458
+12005,Bay County,FL,"Panama City, FL","Bay County, FL - Panama City, FL",82353.0,4.03,102,338501.0,84000,4.11,1735.0,3.59,19,30.15914,-85.534395
+10001,Kent County,DE,"Dover, DE","Kent County, DE - Dover, DE",92000.0,4.0,100,367679.0,92000,4.0,1775.0,4.15,2,39.097088,-75.502982
+06025,Imperial County,CA,"El Centro, CA","Imperial County, CA - El Centro, CA",93750.0,3.56,112,373322.0,105000,3.98,1803.0,4.99,3,33.040814,-115.3554
+18163,Vanderburgh County,IN,"Evansville, IN-KY","Vanderburgh County, IN - Evansville, IN-KY",85714.0,2.51,91,196063.0,78000,2.29,1058.0,-3.37,3,38.02007,-87.586166
+20177,Shawnee County,KS,"Topeka, KS","Shawnee County, KS - Topeka, KS",86667.0,2.63,90,204818.0,78000,2.36,1251.0,2.4,1,39.041805,-95.755664
+39089,Licking County,OH,"Columbus, OH","Licking County, OH - Columbus, OH",92308.0,3.97,91,333387.0,84000,3.61,1811.0,3.92,2,40.091505,-82.483435
+48251,Johnson County,TX,"Dallas-Fort Worth-Arlington, TX","Johnson County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,3.71,97,341732.0,92000,3.6,1585.0,14.21,3,32.379654,-97.364906
+49053,Washington County,UT,"St. George, UT","Washington County, UT - St. George, UT",85714.0,6.36,98,533821.0,84000,6.23,1848.0,22.86,3,37.262531,-113.4878
+26121,Muskegon County,MI,"Muskegon, MI","Muskegon County, MI - Muskegon, MI",87234.0,3.02,94,247390.0,82000,2.84,1288.0,1.69,1,43.428739,-86.420908
+19163,Scott County,IA,"Davenport-Moline-Rock Island, IA-IL","Scott County, IA - Davenport-Moline-Rock Island, IA-IL",84444.0,3.19,90,242364.0,76000,2.87,1041.0,-1.63,4,41.642079,-90.622289
+18127,Porter County,IN,"Chicago-Naperville-Elgin, IL-IN-WI","Porter County, IN - Chicago-Naperville-Elgin, IL-IN-WI",85714.0,4.2,91,327392.0,78000,3.82,1473.0,-1.44,4,41.509914,-87.071313
+01081,Lee County,AL,"Auburn-Opelika, AL","Lee County, AL - Auburn-Opelika, AL",88636.0,4.39,88,342124.0,78000,3.86,1595.0,8.33,5,32.604064,-85.353048
+24013,Carroll County,MD,"Baltimore-Columbia-Towson, MD","Carroll County, MD - Baltimore-Columbia-Towson, MD",92453.0,5.03,106,492470.0,98000,5.33,1840.0,-0.36,2,39.563328,-77.01533
+18063,Hendricks County,IN,"Indianapolis-Carmel-Anderson, IN","Hendricks County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,4.38,91,341425.0,78000,3.98,1799.0,7.14,2,39.768963,-86.509908
+17113,McLean County,IL,"Bloomington, IL","McLean County, IL - Bloomington, IL",96000.0,2.67,100,256267.0,96000,2.67,1292.0,1.72,0,40.494559,-88.844539
+55139,Winnebago County,WI,"Oshkosh-Neenah, WI","Winnebago County, WI - Oshkosh-Neenah, WI",86316.0,3.6,95,294886.0,82000,3.42,1278.0,1.08,2,44.085707,-88.668149
+37147,Pitt County,NC,"Greenville, NC","Pitt County, NC - Greenville, NC",94737.0,2.68,95,241160.0,90000,2.55,1465.0,1.65,12,35.59249,-77.372739
+48187,Guadalupe County,TX,"San Antonio-New Braunfels, TX","Guadalupe County, TX - San Antonio-New Braunfels, TX",94845.0,3.26,97,299868.0,92000,3.16,1657.0,9.94,7,29.582671,-97.948995
+44003,Kent County,RI,"Providence-Warwick, RI-MA","Kent County, RI - Providence-Warwick, RI-MA",90196.0,4.68,102,430922.0,92000,4.78,2192.0,1.84,5,41.675118,-71.580282
+55059,Kenosha County,WI,"Chicago-Naperville-Elgin, IL-IN-WI","Kenosha County, WI - Chicago-Naperville-Elgin, IL-IN-WI",86316.0,3.94,95,322757.0,82000,3.74,1687.0,2.27,2,42.587526,-87.879996
+20209,Wyandotte County,KS,"Kansas City, MO-KS","Wyandotte County, KS - Kansas City, MO-KS",86667.0,2.66,90,207693.0,78000,2.4,1322.0,3.21,6,39.115384,-94.763087
+16055,Kootenai County,ID,"Coeur d'Alene, ID","Kootenai County, ID - Coeur d'Alene, ID",80851.0,7.86,94,597464.0,76000,7.39,1825.0,12.06,7,47.67596,-116.695861
+21117,Kenton County,KY,"Cincinnati, OH-KY-IN","Kenton County, KY - Cincinnati, OH-KY-IN",84270.0,3.79,89,284562.0,75000,3.38,1483.0,-0.7,5,38.930503,-84.533438
+42007,Beaver County,PA,"Pittsburgh, PA","Beaver County, PA - Pittsburgh, PA",91837.0,2.21,98,198504.0,90000,2.16,1122.0,-2.89,0,40.68414,-80.350721
+42089,Monroe County,PA,"East Stroudsburg, PA","Monroe County, PA - East Stroudsburg, PA",91837.0,3.44,98,309259.0,90000,3.37,1918.0,0.06,0,41.05624,-75.329065
+45003,Aiken County,SC,"Augusta-Richmond County, GA-SC","Aiken County, SC - Augusta-Richmond County, GA-SC",83333.0,2.89,96,231191.0,80000,2.77,1445.0,2.61,15,33.550013,-81.632983
+37057,Davidson County,NC,"Winston-Salem, NC","Davidson County, NC - Winston-Salem, NC",94737.0,3.02,95,271997.0,90000,2.87,1471.0,3.13,11,35.795131,-80.207107
+50007,Chittenden County,VT,"Burlington-South Burlington, VT","Chittenden County, VT - Burlington-South Burlington, VT",78431.0,6.44,102,515549.0,80000,6.57,2651.0,0.62,12,44.463766,-73.067086
+39057,Greene County,OH,"Dayton-Kettering, OH","Greene County, OH - Dayton-Kettering, OH",92308.0,3.56,91,298646.0,84000,3.24,1610.0,-0.08,1,39.687479,-83.894894
+48329,Midland County,TX,"Midland, TX","Midland County, TX - Midland, TX",94845.0,3.57,97,328268.0,92000,3.46,1570.0,9.02,2,31.814269,-102.002454
+24017,Charles County,MD,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Charles County, MD - Washington-Arlington-Alexandria, DC-VA-MD-WV",92453.0,4.63,106,453323.0,98000,4.9,2464.0,-0.02,2,38.472854,-77.015428
+15009,Maui County,HI,"Kahului-Wailuku-Lahaina, HI","Maui County, HI - Kahului-Wailuku-Lahaina, HI",70796.0,12.53,113,1002271.0,80000,14.16,3208.0,-5.89,17,20.855931,-156.60155
+09007,Middlesex County,CT,"Hartford-East Hartford-Middletown, CT","Middlesex County, CT - Hartford-East Hartford-Middletown, CT",104762.0,4.05,105,445756.0,110000,4.25,2123.0,-1.05,5,,
+30111,Yellowstone County,MT,"Billings, MT","Yellowstone County, MT - Billings, MT",77895.0,5.34,95,394981.0,74000,5.07,1392.0,7.72,4,45.936987,-108.276656
+55105,Rock County,WI,"Janesville-Beloit, WI","Rock County, WI - Janesville-Beloit, WI",86316.0,3.46,95,283771.0,82000,3.29,1292.0,3.86,1,42.66988,-89.075284
+39133,Portage County,OH,"Akron, OH","Portage County, OH - Akron, OH",92308.0,3.24,91,271921.0,84000,2.95,1573.0,-0.48,0,41.16897,-81.196962
+25015,Hampshire County,MA,"Springfield, MA","Hampshire County, MA - Springfield, MA",96330.0,4.21,109,441850.0,105000,4.59,2419.0,-3.56,1,42.33946,-72.663692
+48135,Ector County,TX,"Odessa, TX","Ector County, TX - Odessa, TX",94845.0,2.7,97,248263.0,92000,2.62,1580.0,0.74,2,31.865301,-102.542507
+13153,Houston County,GA,"Warner Robins, GA","Houston County, GA - Warner Robins, GA",94737.0,2.8,95,252438.0,90000,2.66,1513.0,2.14,6,32.458147,-83.662309
+45035,Dorchester County,SC,"Charleston-North Charleston, SC","Dorchester County, SC - Charleston-North Charleston, SC",83333.0,4.36,96,348408.0,80000,4.18,1768.0,12.42,17,33.082186,-80.404697
+36083,Rensselaer County,NY,"Albany-Schenectady-Troy, NY","Rensselaer County, NY - Albany-Schenectady-Troy, NY",111111.0,2.58,108,309720.0,120000,2.79,1521.0,0.42,2,42.710421,-73.513845
+27109,Olmsted County,MN,"Rochester, MN","Olmsted County, MN - Rochester, MN",91837.0,3.87,98,348703.0,90000,3.8,1603.0,4.82,1,43.999688,-92.410155
+26075,Jackson County,MI,"Jackson, MI","Jackson County, MI - Jackson, MI",87234.0,2.7,94,221407.0,82000,2.54,1185.0,0.76,0,42.248474,-84.420868
+22073,Ouachita Parish,LA,"Monroe, LA","Ouachita Parish, LA - Monroe, LA",83516.0,2.33,91,177257.0,76000,2.12,1202.0,-0.27,18,32.480932,-92.151581
+26147,Saint Clair County,MI,"Detroit-Warren-Dearborn, MI","Saint Clair County, MI - Detroit-Warren-Dearborn, MI",87234.0,3.08,94,252184.0,82000,2.89,1082.0,1.68,0,42.928803,-82.668913
+18081,Johnson County,IN,"Indianapolis-Carmel-Anderson, IN","Johnson County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,4.0,91,312206.0,78000,3.64,1597.0,6.11,2,39.496092,-86.094264
+37035,Catawba County,NC,"Hickory-Lenoir-Morganton, NC","Catawba County, NC - Hickory-Lenoir-Morganton, NC",94737.0,3.24,95,291781.0,90000,3.08,1638.0,2.71,7,35.661883,-81.214906
+42027,Centre County,PA,"State College, PA","Centre County, PA - State College, PA",91837.0,3.85,98,346140.0,90000,3.77,1947.0,-0.18,1,40.909322,-77.847667
+51510,Alexandria City,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Alexandria City, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,7.13,102,684385.0,96000,7.27,2243.0,3.12,3,38.819251,-77.08367
+12061,Indian River County,FL,"Sebastian-Vero Beach, FL","Indian River County, FL - Sebastian-Vero Beach, FL",82353.0,4.33,102,364072.0,84000,4.42,2128.0,9.11,13,27.700528,-80.574789
+12085,Martin County,FL,"Port St. Lucie, FL","Martin County, FL - Port St. Lucie, FL",82353.0,5.3,102,444978.0,84000,5.4,2263.0,8.48,13,27.083604,-80.398201
+27145,Stearns County,MN,"St. Cloud, MN","Stearns County, MN - St. Cloud, MN",91837.0,3.48,98,312787.0,90000,3.41,1259.0,0.34,1,45.555233,-94.610483
+39045,Fairfield County,OH,"Columbus, OH","Fairfield County, OH - Columbus, OH",92308.0,4.31,91,361897.0,84000,3.92,1562.0,5.24,0,39.747694,-82.626685
+36093,Schenectady County,NY,"Albany-Schenectady-Troy, NY","Schenectady County, NY - Albany-Schenectady-Troy, NY",111111.0,2.47,108,296729.0,120000,2.67,1499.0,1.31,2,42.817552,-74.043559
+13021,Bibb County,GA,"Macon-Bibb County, GA","Bibb County, GA - Macon-Bibb County, GA",94737.0,1.89,95,169931.0,90000,1.79,1211.0,-5.97,5,32.80899,-83.69406
+06039,Madera County,CA,"Madera, CA","Madera County, CA - Madera, CA",93750.0,4.01,112,421318.0,105000,4.49,2135.0,4.4,8,37.209821,-119.749802
+48091,Comal County,TX,"San Antonio-New Braunfels, TX","Comal County, TX - San Antonio-New Braunfels, TX",94845.0,4.75,97,437340.0,92000,4.61,1555.0,17.07,7,29.812377,-98.258129
+28121,Rankin County,MS,"Jackson, MS","Rankin County, MS - Jackson, MS",80460.0,3.79,87,265466.0,70000,3.3,1669.0,1.45,7,32.267123,-89.946063
+42055,Franklin County,PA,"Chambersburg-Waynesboro, PA","Franklin County, PA - Chambersburg-Waynesboro, PA",91837.0,3.18,98,286091.0,90000,3.12,1335.0,0.0,1,39.926772,-77.724521
+34011,Cumberland County,NJ,"Vineland-Bridgeton, NJ","Cumberland County, NJ - Vineland-Bridgeton, NJ",94595.0,2.61,111,273983.0,105000,2.9,1649.0,4.42,4,39.328434,-75.121628
+08077,Mesa County,CO,"Grand Junction, CO","Mesa County, CO - Grand Junction, CO",92233.0,4.52,103,429083.0,95000,4.65,1730.0,2.47,1,39.019524,-108.460571
+13073,Columbia County,GA,"Augusta-Richmond County, GA-SC","Columbia County, GA - Augusta-Richmond County, GA-SC",94737.0,3.67,95,330011.0,90000,3.48,1767.0,0.54,6,33.552075,-82.249608
+26021,Berrien County,MI,"Niles, MI","Berrien County, MI - Niles, MI",87234.0,3.28,94,268602.0,82000,3.08,1403.0,1.35,0,41.791382,-86.742543
+51179,Stafford County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Stafford County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,5.7,102,547606.0,96000,5.82,2360.0,9.06,4,38.423084,-77.458048
+26115,Monroe County,MI,"Monroe, MI","Monroe County, MI - Monroe, MI",87234.0,3.17,94,260191.0,82000,2.98,1277.0,1.92,1,41.916097,-83.487106
+24043,Washington County,MD,"Hagerstown-Martinsburg, MD-WV","Washington County, MD - Hagerstown-Martinsburg, MD-WV",92453.0,3.36,106,329332.0,98000,3.56,1442.0,-3.0,3,39.603621,-77.814671
+35049,Santa Fe County,NM,"Santa Fe, NM","Santa Fe County, NM - Santa Fe, NM",80851.0,7.27,94,552731.0,76000,6.84,1953.0,-1.17,0,35.514531,-105.963972
+33013,Merrimack County,NH,"Concord, NH","Merrimack County, NH - Concord, NH",85714.0,5.37,105,482901.0,90000,5.63,2062.0,-1.43,1,43.299579,-71.680041
+23019,Penobscot County,ME,"Bangor, ME","Penobscot County, ME - Bangor, ME",78788.0,3.5,99,273150.0,78000,3.47,1512.0,-3.05,3,45.409284,-68.666616
+12017,Citrus County,FL,"Homosassa Springs, FL","Citrus County, FL - Homosassa Springs, FL",82353.0,3.22,102,270888.0,84000,3.29,1755.0,6.84,22,28.850293,-82.595551
+06031,Kings County,CA,"Hanford-Corcoran, CA","Kings County, CA - Hanford-Corcoran, CA",93750.0,3.44,112,360843.0,105000,3.85,1937.0,0.91,4,36.072478,-119.81553
+19103,Johnson County,IA,"Iowa City, IA","Johnson County, IA - Iowa City, IA",84444.0,4.02,90,305821.0,76000,3.62,1760.0,-0.53,1,41.670668,-91.590529
+40017,Canadian County,OK,"Oklahoma City, OK","Canadian County, OK - Oklahoma City, OK",83333.0,3.63,90,272437.0,75000,3.27,1572.0,15.18,8,35.543354,-97.979889
+09013,Tolland County,CT,"Hartford-East Hartford-Middletown, CT","Tolland County, CT - Hartford-East Hartford-Middletown, CT",104762.0,3.59,105,395190.0,110000,3.77,2032.0,-1.97,4,,
+27139,Scott County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Scott County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.94,98,444525.0,90000,4.84,1822.0,2.05,1,44.651811,-93.533733
+35043,Sandoval County,NM,"Albuquerque, NM","Sandoval County, NM - Albuquerque, NM",80851.0,4.92,94,374248.0,76000,4.63,1879.0,7.02,2,35.685091,-106.883119
+37135,Orange County,NC,"Durham-Chapel Hill, NC","Orange County, NC - Durham-Chapel Hill, NC",94737.0,5.67,95,510153.0,90000,5.38,1685.0,9.09,11,36.062525,-79.120033
+37159,Rowan County,NC,"Charlotte-Concord-Gastonia, NC-SC","Rowan County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,3.08,95,277064.0,90000,2.92,1434.0,8.56,10,35.641355,-80.521721
+34037,Sussex County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Sussex County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,4.18,111,438669.0,105000,4.64,2291.0,3.55,4,41.137461,-74.691914
+13077,Coweta County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Coweta County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,4.4,95,396253.0,90000,4.18,1814.0,6.7,6,33.352897,-84.762138
+04005,Coconino County,AZ,"Flagstaff, AZ","Coconino County, AZ - Flagstaff, AZ",84314.0,7.36,102,632734.0,86000,7.5,2128.0,3.03,5,35.829692,-111.773728
+48367,Parker County,TX,"Dallas-Fort Worth-Arlington, TX","Parker County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,4.82,97,443597.0,92000,4.68,1583.0,16.57,6,32.777096,-97.805905
+47189,Wilson County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Wilson County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,6.14,92,503112.0,82000,5.64,1812.0,11.84,7,36.149431,-86.291181
+17161,Rock Island County,IL,"Davenport-Moline-Rock Island, IA-IL","Rock Island County, IL - Davenport-Moline-Rock Island, IA-IL",96000.0,1.62,100,155551.0,96000,1.62,950.0,-6.2,1,41.468421,-90.572125
+37151,Randolph County,NC,"Greensboro-High Point, NC","Randolph County, NC - Greensboro-High Point, NC",94737.0,2.78,95,249778.0,90000,2.64,1085.0,0.65,11,35.709915,-79.806215
+13097,Douglas County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Douglas County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.42,95,307430.0,90000,3.25,1769.0,5.11,7,33.701242,-84.767314
+42107,Schuylkill County,PA,"Pottsville, PA","Schuylkill County, PA - Pottsville, PA",91837.0,1.76,98,158035.0,90000,1.72,1147.0,0.16,3,40.703682,-76.217788
+28059,Jackson County,MS,"Gulfport-Biloxi, MS","Jackson County, MS - Gulfport-Biloxi, MS",80460.0,3.0,87,209663.0,70000,2.61,1350.0,2.84,12,30.456005,-88.625101
+42075,Lebanon County,PA,"Lebanon, PA","Lebanon County, PA - Lebanon, PA",91837.0,3.47,98,312285.0,90000,3.4,1454.0,5.38,1,40.371448,-76.464819
+48441,Taylor County,TX,"Abilene, TX","Taylor County, TX - Abilene, TX",94845.0,2.3,97,211519.0,92000,2.23,1995.0,8.17,3,32.297126,-99.89043
+22063,Livingston Parish,LA,"Baton Rouge, LA","Livingston Parish, LA - Baton Rouge, LA",83516.0,3.27,91,248868.0,76000,2.98,1551.0,5.01,22,30.440419,-90.727474
+18105,Monroe County,IN,"Bloomington, IN","Monroe County, IN - Bloomington, IN",85714.0,3.98,91,310192.0,78000,3.62,1748.0,1.78,2,39.160729,-86.52331
+48257,Kaufman County,TX,"Dallas-Fort Worth-Arlington, TX","Kaufman County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,3.28,97,302010.0,92000,3.18,1958.0,22.81,5,32.598944,-96.288377
+27171,Wright County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Wright County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.36,98,392609.0,90000,4.28,1845.0,2.54,0,45.174921,-93.966482
+48381,Randall County,TX,"Amarillo, TX","Randall County, TX - Amarillo, TX",94845.0,2.79,97,256755.0,92000,2.71,1446.0,7.83,3,34.962529,-101.895547
+06055,Napa County,CA,"Napa, CA","Napa County, CA - Napa, CA",93750.0,8.49,112,891416.0,105000,9.51,2906.0,-3.03,19,38.5071,-122.325904
+51177,Spotsylvania County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Spotsylvania County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,4.77,102,458038.0,96000,4.87,2070.0,7.55,4,38.182431,-77.657226
+55073,Marathon County,WI,"Wausau-Weston, WI","Marathon County, WI - Wausau-Weston, WI",86316.0,3.19,95,261462.0,82000,3.03,975.0,-1.88,1,44.898036,-89.757823
+45041,Florence County,SC,"Florence, SC","Florence County, SC - Florence, SC",83333.0,2.49,96,199584.0,80000,2.4,1574.0,4.85,16,34.028535,-79.710233
+06023,Humboldt County,CA,"Eureka-Arcata, CA","Humboldt County, CA - Eureka-Arcata, CA",93750.0,4.1,112,430312.0,105000,4.59,1638.0,-5.12,7,40.706655,-123.926176
+51650,Hampton City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Hampton City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,2.88,102,276851.0,96000,2.94,1691.0,3.17,4,37.047961,-76.297293
+55131,Washington County,WI,"Milwaukee-Waukesha, WI","Washington County, WI - Milwaukee-Waukesha, WI",86316.0,5.05,95,414165.0,82000,4.8,1272.0,-0.27,2,43.391156,-88.232917
+39023,Clark County,OH,"Springfield, OH","Clark County, OH - Springfield, OH",92308.0,2.37,91,198674.0,84000,2.15,1199.0,0.68,0,39.917032,-83.783676
+21015,Boone County,KY,"Cincinnati, OH-KY-IN","Boone County, KY - Cincinnati, OH-KY-IN",84270.0,4.61,89,345773.0,75000,4.1,1614.0,1.04,3,38.9589,-84.736371
+26025,Calhoun County,MI,"Battle Creek, MI","Calhoun County, MI - Battle Creek, MI",87234.0,2.22,94,181717.0,82000,2.08,1146.0,-2.23,0,42.24299,-85.012385
+48181,Grayson County,TX,"Sherman-Denison, TX","Grayson County, TX - Sherman-Denison, TX",94845.0,3.18,97,292810.0,92000,3.09,1358.0,10.12,3,33.624548,-96.675777
+42021,Cambria County,PA,"Johnstown, PA","Cambria County, PA - Johnstown, PA",91837.0,1.2,98,107919.0,90000,1.18,886.0,-4.93,1,40.510209,-78.710488
+47009,Blount County,TN,"Knoxville, TN","Blount County, TN - Knoxville, TN",89130.0,4.74,92,388503.0,82000,4.36,1803.0,5.64,7,35.688185,-83.922973
+37019,Brunswick County,NC,"Myrtle Beach-Conway-North Myrtle Beach, SC-NC","Brunswick County, NC - Myrtle Beach-Conway-North Myrtle Beach, SC-NC",94737.0,4.51,95,406104.0,90000,4.29,1765.0,14.22,15,34.038754,-78.227765
+37085,Harnett County,NC,"Fayetteville, NC","Harnett County, NC - Fayetteville, NC",94737.0,3.26,95,293698.0,90000,3.1,1887.0,7.75,10,35.36866,-78.871665
+21227,Warren County,KY,"Bowling Green, KY","Warren County, KY - Bowling Green, KY",84270.0,3.88,89,291053.0,75000,3.45,1226.0,2.4,10,36.995634,-86.423579
+17179,Tazewell County,IL,"Peoria, IL","Tazewell County, IL - Peoria, IL",96000.0,1.88,100,180194.0,96000,1.88,986.0,-4.59,0,40.508074,-89.51626
+47179,Washington County,TN,"Johnson City, TN","Washington County, TN - Johnson City, TN",89130.0,3.69,92,302357.0,82000,3.39,1536.0,2.69,7,36.295665,-82.495037
+39173,Wood County,OH,"Toledo, OH","Wood County, OH - Toledo, OH",92308.0,2.82,91,236524.0,84000,2.56,1585.0,-0.75,0,41.360183,-83.622682
+22105,Tangipahoa Parish,LA,"Hammond, LA","Tangipahoa Parish, LA - Hammond, LA",83516.0,2.89,91,219422.0,76000,2.63,1315.0,6.28,21,30.621348,-90.40649
+49005,Cache County,UT,"Logan, UT-ID","Cache County, UT - Logan, UT-ID",85714.0,5.61,98,471032.0,84000,5.5,1441.0,12.38,1,41.734118,-111.745394
+19013,Black Hawk County,IA,"Waterloo-Cedar Falls, IA","Black Hawk County, IA - Waterloo-Cedar Falls, IA",84444.0,2.45,90,186102.0,76000,2.2,1019.0,-3.73,1,42.471132,-92.3076
+17093,Kendall County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","Kendall County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,4.04,100,387482.0,96000,4.04,2374.0,3.13,0,41.58814,-88.430626
+33017,Strafford County,NH,"Boston-Cambridge-Newton, MA-NH","Strafford County, NH - Boston-Cambridge-Newton, MA-NH",85714.0,5.58,105,502206.0,90000,5.86,2155.0,-1.89,2,43.293272,-71.035589
+22079,Rapides Parish,LA,"Alexandria, LA","Rapides Parish, LA - Alexandria, LA",83516.0,2.13,91,161774.0,76000,1.94,1023.0,0.21,22,31.193204,-92.535953
+18095,Madison County,IN,"Indianapolis-Carmel-Anderson, IN","Madison County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,2.36,91,184411.0,78000,2.15,1113.0,3.21,4,40.166203,-85.722454
+44009,Washington County,RI,"Providence-Warwick, RI-MA","Washington County, RI - Providence-Warwick, RI-MA",90196.0,7.22,102,664124.0,92000,7.36,2460.0,0.49,6,41.396792,-71.620282
+45077,Pickens County,SC,"Greenville-Anderson, SC","Pickens County, SC - Greenville-Anderson, SC",83333.0,3.8,96,303826.0,80000,3.65,1477.0,7.98,19,34.885368,-82.723377
+48485,Wichita County,TX,"Wichita Falls, TX","Wichita County, TX - Wichita Falls, TX",94845.0,1.83,97,168566.0,92000,1.78,1325.0,-0.7,4,33.988212,-98.70801
+42051,Fayette County,PA,"Pittsburgh, PA","Fayette County, PA - Pittsburgh, PA",91837.0,1.59,98,143044.0,90000,1.56,923.0,-3.24,1,39.918911,-79.640253
+25003,Berkshire County,MA,"Pittsfield, MA","Berkshire County, MA - Pittsfield, MA",96330.0,3.63,109,381283.0,105000,3.96,1757.0,-5.55,1,42.371493,-73.217928
+34019,Hunterdon County,NJ,"New York-Newark-Jersey City, NY-NJ-PA","Hunterdon County, NJ - New York-Newark-Jersey City, NY-NJ-PA",94595.0,5.92,111,621794.0,105000,6.57,2598.0,4.27,3,40.565283,-74.911969
+53057,Skagit County,WA,"Mount Vernon-Anacortes, WA","Skagit County, WA - Mount Vernon-Anacortes, WA",94340.0,5.85,106,585492.0,100000,6.21,2185.0,1.79,9,48.493292,-121.81577
+13059,Clarke County,GA,"Athens-Clarke County, GA","Clarke County, GA - Athens-Clarke County, GA",94737.0,3.68,95,331116.0,90000,3.5,1758.0,-1.77,6,33.952185,-83.367152
+36013,Chautauqua County,NY,"Jamestown-Dunkirk-Fredonia, NY","Chautauqua County, NY - Jamestown-Dunkirk-Fredonia, NY",111111.0,1.41,108,169249.0,120000,1.52,1078.0,-4.22,2,42.304216,-79.407595
+22015,Bossier Parish,LA,"Shreveport-Bossier City, LA","Bossier Parish, LA - Shreveport-Bossier City, LA",83516.0,3.16,91,240022.0,76000,2.87,1505.0,0.81,16,32.698481,-93.626561
+05131,Sebastian County,AR,"Fort Smith, AR-OK","Sebastian County, AR - Fort Smith, AR-OK",80899.0,2.77,89,199179.0,72000,2.46,1086.0,-0.94,7,35.196981,-94.274989
+12119,Sumter County,FL,"The Villages, FL","Sumter County, FL - The Villages, FL",82353.0,4.63,102,388809.0,84000,4.72,1723.0,26.57,18,28.713277,-82.069555
+41043,Linn County,OR,"Albany-Lebanon, OR","Linn County, OR - Albany-Lebanon, OR",86275.0,4.66,102,409782.0,88000,4.75,1635.0,4.43,8,44.488898,-122.537208
+22005,Ascension Parish,LA,"Baton Rouge, LA","Ascension Parish, LA - Baton Rouge, LA",83516.0,4.0,91,304134.0,76000,3.64,1714.0,5.19,21,30.206444,-90.912502
+04003,Cochise County,AZ,"Sierra Vista-Douglas, AZ","Cochise County, AZ - Sierra Vista-Douglas, AZ",84314.0,3.07,102,263703.0,86000,3.13,1278.0,4.28,1,31.840129,-109.775163
+39139,Richland County,OH,"Mansfield, OH","Richland County, OH - Mansfield, OH",92308.0,2.24,91,188440.0,84000,2.04,894.0,-4.0,1,40.774159,-82.542781
+48183,Gregg County,TX,"Longview, TX","Gregg County, TX - Longview, TX",94845.0,2.37,97,218033.0,92000,2.3,1117.0,1.82,5,32.486401,-94.816277
+23011,Kennebec County,ME,"Augusta-Waterville, ME","Kennebec County, ME - Augusta-Waterville, ME",78788.0,4.01,99,312839.0,78000,3.97,1497.0,-0.01,4,44.417012,-69.765764
+05045,Faulkner County,AR,"Little Rock-North Little Rock-Conway, AR","Faulkner County, AR - Little Rock-North Little Rock-Conway, AR",80899.0,3.48,89,250376.0,72000,3.09,1323.0,4.87,8,35.146548,-92.336928
+42013,Blair County,PA,"Altoona, PA","Blair County, PA - Altoona, PA",91837.0,1.89,98,170421.0,90000,1.86,1004.0,-0.86,1,40.498683,-78.309597
+35045,San Juan County,NM,"Farmington, NM","San Juan County, NM - Farmington, NM",80851.0,3.47,94,263747.0,76000,3.26,1399.0,-1.41,1,36.511624,-108.324578
+01103,Morgan County,AL,"Decatur, AL","Morgan County, AL - Decatur, AL",88636.0,2.96,88,230892.0,78000,2.6,1108.0,8.75,6,34.454484,-86.846402
+05125,Saline County,AR,"Little Rock-North Little Rock-Conway, AR","Saline County, AR - Little Rock-North Little Rock-Conway, AR",80899.0,3.44,89,247655.0,72000,3.06,1561.0,5.39,5,34.648525,-92.674463
+29097,Jasper County,MO,"Joplin, MO","Jasper County, MO - Joplin, MO",91111.0,2.58,90,211657.0,82000,2.32,1226.0,1.81,5,37.205197,-94.337259
+16019,Bonneville County,ID,"Idaho Falls, ID","Bonneville County, ID - Idaho Falls, ID",80851.0,5.29,94,402194.0,76000,4.97,1440.0,17.32,1,43.395171,-111.621878
+40031,Comanche County,OK,"Lawton, OK","Comanche County, OK - Lawton, OK",83333.0,2.03,90,152315.0,75000,1.83,1126.0,1.22,7,34.66263,-98.476612
+54003,Berkeley County,WV,"Hagerstown-Martinsburg, MD-WV","Berkeley County, WV - Hagerstown-Martinsburg, MD-WV",80899.0,4.41,89,317443.0,72000,3.92,1757.0,2.52,1,39.447938,-78.037753
+55063,La Crosse County,WI,"La Crosse-Onalaska, WI-MN","La Crosse County, WI - La Crosse-Onalaska, WI-MN",86316.0,3.97,95,325846.0,82000,3.78,1356.0,0.24,4,43.908222,-91.111758
+18019,Clark County,IN,"Louisville/Jefferson County, KY-IN","Clark County, IN - Louisville/Jefferson County, KY-IN",85714.0,3.37,91,262512.0,78000,3.06,1312.0,2.11,3,38.476217,-85.711122
+26005,Allegan County,MI,"Holland, MI","Allegan County, MI - Holland, MI",87234.0,4.15,94,340104.0,82000,3.9,1659.0,4.15,1,42.421251,-86.261403
+48451,Tom Green County,TX,"San Angelo, TX","Tom Green County, TX - San Angelo, TX",94845.0,2.61,97,239772.0,92000,2.53,1319.0,3.81,4,31.397591,-100.464168
+48375,Potter County,TX,"Amarillo, TX","Potter County, TX - Amarillo, TX",94845.0,1.6,97,147491.0,92000,1.56,1133.0,1.84,3,35.398675,-101.893804
+20045,Douglas County,KS,"Lawrence, KS","Douglas County, KS - Lawrence, KS",86667.0,4.29,90,334308.0,78000,3.86,1563.0,1.7,2,38.896417,-95.290947
+13045,Carroll County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Carroll County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.19,95,286881.0,90000,3.03,1627.0,6.17,7,33.582237,-85.080527
+36075,Oswego County,NY,"Syracuse, NY","Oswego County, NY - Syracuse, NY",111111.0,1.6,108,192592.0,120000,1.73,1384.0,-0.7,4,43.461443,-76.209262
+37191,Wayne County,NC,"Goldsboro, NC","Wayne County, NC - Goldsboro, NC",94737.0,2.02,95,182158.0,90000,1.92,1519.0,0.04,12,35.35419,-78.00867
+13113,Fayette County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Fayette County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,5.8,95,521819.0,90000,5.51,2264.0,5.36,6,33.412717,-84.493941
+36045,Jefferson County,NY,"Watertown-Fort Drum, NY","Jefferson County, NY - Watertown-Fort Drum, NY",111111.0,1.82,108,218181.0,120000,1.96,1496.0,-1.32,4,43.996389,-76.052968
+55117,Sheboygan County,WI,"Sheboygan, WI","Sheboygan County, WI - Sheboygan, WI",86316.0,3.83,95,313727.0,82000,3.63,1344.0,-0.0,0,43.738713,-87.731531
+13185,Lowndes County,GA,"Valdosta, GA","Lowndes County, GA - Valdosta, GA",94737.0,2.51,95,225763.0,90000,2.38,1309.0,-2.59,9,30.833145,-83.268995
+30063,Missoula County,MT,"Missoula, MT","Missoula County, MT - Missoula, MT",77895.0,7.77,95,574774.0,74000,7.38,1622.0,8.82,5,47.027263,-113.892691
+09015,Windham County,CT,"Worcester, MA-CT","Windham County, CT - Worcester, MA-CT",104762.0,3.3,105,363011.0,110000,3.47,1678.0,-1.8,4,,
+01015,Calhoun County,AL,"Anniston-Oxford, AL","Calhoun County, AL - Anniston-Oxford, AL",88636.0,2.15,88,167578.0,78000,1.89,965.0,-0.85,6,33.770516,-85.827909
+30031,Gallatin County,MT,"Bozeman, MT","Gallatin County, MT - Bozeman, MT",77895.0,9.42,95,697449.0,74000,8.95,2201.0,18.82,1,45.518054,-111.163921
+37089,Henderson County,NC,"Asheville, NC","Henderson County, NC - Asheville, NC",94737.0,4.75,95,427312.0,90000,4.51,1823.0,5.32,8,35.336427,-82.479583
+42081,Lycoming County,PA,"Williamsport, PA","Lycoming County, PA - Williamsport, PA",91837.0,2.56,98,230712.0,90000,2.51,1087.0,-3.0,3,41.343882,-77.055262
+12035,Flagler County,FL,"Deltona-Daytona Beach-Ormond Beach, FL","Flagler County, FL - Deltona-Daytona Beach-Ormond Beach, FL",82353.0,4.12,102,346364.0,84000,4.21,1881.0,11.67,17,29.474891,-81.286253
+24037,Saint Marys County,MD,"California-Lexington Park, MD","Saint Marys County, MD - California-Lexington Park, MD",92453.0,4.36,106,427355.0,98000,4.62,2029.0,4.78,2,38.223077,-76.534487
+18035,Delaware County,IN,"Muncie, IN","Delaware County, IN - Muncie, IN",85714.0,2.1,91,163737.0,78000,1.91,1043.0,-5.23,3,40.227543,-85.399262
+18091,La Porte County,IN,"Michigan City-La Porte, IN","La Porte County, IN - Michigan City-La Porte, IN",85714.0,3.2,91,249941.0,78000,2.92,1202.0,-0.79,4,41.549013,-86.744739
+36069,Ontario County,NY,"Rochester, NY","Ontario County, NY - Rochester, NY",111111.0,2.59,108,310848.0,120000,2.8,1799.0,-0.25,2,42.856357,-77.303497
+51003,Albemarle County,VA,"Charlottesville, VA","Albemarle County, VA - Charlottesville, VA",94118.0,5.8,102,556859.0,96000,5.92,1941.0,6.06,5,38.024184,-78.553506
+13217,Newton County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Newton County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.26,95,293060.0,90000,3.09,1835.0,6.68,8,33.552751,-83.85136
+42085,Mercer County,PA,"Youngstown-Warren-Boardman, OH-PA","Mercer County, PA - Youngstown-Warren-Boardman, OH-PA",91837.0,1.99,98,179475.0,90000,1.95,979.0,-4.38,0,41.300014,-80.252786
+41019,Douglas County,OR,"Roseburg, OR","Douglas County, OR - Roseburg, OR",86275.0,3.88,102,341480.0,88000,3.96,1326.0,2.39,9,43.286328,-123.154476
+23001,Androscoggin County,ME,"Lewiston-Auburn, ME","Androscoggin County, ME - Lewiston-Auburn, ME",78788.0,4.16,99,324852.0,78000,4.12,1589.0,-3.26,3,44.167681,-70.207435
+21093,Hardin County,KY,"Elizabethtown-Fort Knox, KY","Hardin County, KY - Elizabethtown-Fort Knox, KY",84270.0,3.29,89,246830.0,75000,2.93,1277.0,-3.05,7,37.695836,-85.963183
+22109,Terrebonne Parish,LA,"Houma-Thibodaux, LA","Terrebonne Parish, LA - Houma-Thibodaux, LA",83516.0,2.37,91,180161.0,76000,2.16,1331.0,-1.07,23,29.33413,-90.843674
+17099,La Salle County,IL,"Ottawa, IL","La Salle County, IL - Ottawa, IL",96000.0,1.97,100,189097.0,96000,1.97,1169.0,-8.78,0,41.343341,-88.885931
+05031,Craighead County,AR,"Jonesboro, AR","Craighead County, AR - Jonesboro, AR",80899.0,2.96,89,212837.0,72000,2.63,1246.0,6.22,7,35.827729,-90.631421
+53015,Cowlitz County,WA,"Longview, WA","Cowlitz County, WA - Longview, WA",94340.0,4.21,106,421278.0,100000,4.47,1417.0,5.18,5,46.196785,-122.67846
+34041,Warren County,NJ,"Allentown-Bethlehem-Easton, PA-NJ","Warren County, NJ - Allentown-Bethlehem-Easton, PA-NJ",94595.0,3.98,111,417395.0,105000,4.41,2012.0,4.82,5,40.853491,-75.009498
+51085,Hanover County,VA,"Richmond, VA","Hanover County, VA - Richmond, VA",94118.0,4.71,102,452115.0,96000,4.8,2126.0,5.21,4,37.760215,-77.491317
+26045,Eaton County,MI,"Lansing-East Lansing, MI","Eaton County, MI - Lansing-East Lansing, MI",87234.0,3.12,94,256035.0,82000,2.94,1308.0,1.73,2,42.58953,-84.84645
+36089,Saint Lawrence County,NY,"Ogdensburg-Massena, NY","Saint Lawrence County, NY - Ogdensburg-Massena, NY",111111.0,1.14,108,136485.0,120000,1.23,1239.0,-1.53,5,44.488112,-75.074311
+46103,Pennington County,SD,"Rapid City, SD","Pennington County, SD - Rapid City, SD",87640.0,4.64,89,361643.0,78000,4.13,1453.0,8.33,6,44.002349,-102.823801
+28089,Madison County,MS,"Jackson, MS","Madison County, MS - Jackson, MS",80460.0,4.8,87,335959.0,70000,4.18,1676.0,1.15,7,32.63437,-90.03416
+17091,Kankakee County,IL,"Kankakee, IL","Kankakee County, IL - Kankakee, IL",96000.0,2.23,100,214268.0,96000,2.23,1327.0,-7.21,0,41.13951,-87.861117
+13015,Bartow County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Bartow County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.6,95,323750.0,90000,3.42,1734.0,6.05,5,34.240917,-84.838188
+39109,Miami County,OH,"Dayton-Kettering, OH","Miami County, OH - Dayton-Kettering, OH",92308.0,3.15,91,264346.0,84000,2.86,1340.0,-0.07,2,40.053326,-84.228413
+47011,Bradley County,TN,"Cleveland, TN","Bradley County, TN - Cleveland, TN",89130.0,3.85,92,315467.0,82000,3.54,1409.0,-0.54,4,35.153914,-84.859414
+41071,Yamhill County,OR,"Portland-Vancouver-Hillsboro, OR-WA","Yamhill County, OR - Portland-Vancouver-Hillsboro, OR-WA",86275.0,5.82,102,512162.0,88000,5.94,1915.0,3.93,6,45.247827,-123.316399
+29037,Cass County,MO,"Kansas City, MO-KS","Cass County, MO - Kansas City, MO-KS",91111.0,4.13,90,338531.0,82000,3.72,1675.0,2.69,0,38.646474,-94.354547
+04017,Navajo County,AZ,"Show Low, AZ","Navajo County, AZ - Show Low, AZ",84314.0,4.58,102,393795.0,86000,4.67,1745.0,4.8,1,35.390785,-110.321025
+18167,Vigo County,IN,"Terre Haute, IN","Vigo County, IN - Terre Haute, IN",85714.0,2.05,91,159760.0,78000,1.86,997.0,-6.82,1,39.430874,-87.390989
+01069,Houston County,AL,"Dothan, AL","Houston County, AL - Dothan, AL",88636.0,2.55,88,198686.0,78000,2.24,1214.0,6.57,8,31.158183,-85.296411
+55127,Walworth County,WI,"Whitewater, WI","Walworth County, WI - Whitewater, WI",86316.0,4.86,95,398794.0,82000,4.62,1786.0,1.31,0,42.66811,-88.541731
+27019,Carver County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Carver County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,5.39,98,485164.0,90000,5.28,1982.0,2.52,1,44.821321,-93.800093
+54061,Monongalia County,WV,"Morgantown, WV","Monongalia County, WV - Morgantown, WV",80899.0,3.58,89,258090.0,72000,3.19,1384.0,3.52,4,39.633645,-80.059074
+36109,Tompkins County,NY,"Ithaca, NY","Tompkins County, NY - Ithaca, NY",111111.0,2.85,108,341435.0,120000,3.07,1987.0,-3.01,1,42.453006,-76.473483
+45085,Sumter County,SC,"Sumter, SC","Sumter County, SC - Sumter, SC",83333.0,2.63,96,210133.0,80000,2.52,1472.0,-3.48,15,33.91614,-80.382376
+48397,Rockwall County,TX,"Dallas-Fort Worth-Arlington, TX","Rockwall County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,4.58,97,421329.0,92000,4.44,1868.0,20.28,4,32.90028,-96.412049
+55035,Eau Claire County,WI,"Eau Claire, WI","Eau Claire County, WI - Eau Claire, WI",86316.0,3.85,95,315788.0,82000,3.66,1117.0,2.67,0,44.726355,-91.286414
+29165,Platte County,MO,"Kansas City, MO-KS","Platte County, MO - Kansas City, MO-KS",91111.0,4.75,90,389754.0,82000,4.28,1603.0,4.75,3,39.37869,-94.761476
+19193,Woodbury County,IA,"Sioux City, IA-NE-SD","Woodbury County, IA - Sioux City, IA-NE-SD",84444.0,2.68,90,203894.0,76000,2.41,1252.0,0.15,4,42.39322,-96.053296
+17115,Macon County,IL,"Decatur, IL","Macon County, IL - Decatur, IL",96000.0,1.25,100,119765.0,96000,1.25,1059.0,-10.31,1,39.860237,-88.961529
+26017,Bay County,MI,"Bay City, MI","Bay County, MI - Bay City, MI",87234.0,2.16,94,177215.0,82000,2.03,1018.0,-1.3,1,43.699711,-83.978701
+55039,Fond du Lac County,WI,"Fond du Lac, WI","Fond du Lac County, WI - Fond du Lac, WI",86316.0,3.44,95,281914.0,82000,3.27,1128.0,-1.76,1,43.754722,-88.493284
+42001,Adams County,PA,"Gettysburg, PA","Adams County, PA - Gettysburg, PA",91837.0,3.66,98,329496.0,90000,3.59,1373.0,-0.6,1,39.869437,-77.21775
+01055,Etowah County,AL,"Gadsden, AL","Etowah County, AL - Gadsden, AL",88636.0,2.3,88,179560.0,78000,2.03,1072.0,-8.57,5,34.047641,-86.034263
+30029,Flathead County,MT,"Kalispell, MT","Flathead County, MT - Kalispell, MT",77895.0,8.71,95,644649.0,74000,8.28,2025.0,12.88,2,48.295422,-114.052059
+24015,Cecil County,MD,"Philadelphia-Camden-Wilmington, PA-NJ-DE-MD","Cecil County, MD - Philadelphia-Camden-Wilmington, PA-NJ-DE-MD",92453.0,3.87,106,378842.0,98000,4.1,1852.0,4.1,2,39.562354,-75.941585
+24045,Wicomico County,MD,"Salisbury, MD-DE","Wicomico County, MD - Salisbury, MD-DE",92453.0,2.77,106,271696.0,98000,2.94,1626.0,3.4,1,38.367369,-75.632086
+13313,Whitfield County,GA,"Dalton, GA","Whitfield County, GA - Dalton, GA",94737.0,2.75,95,247462.0,90000,2.61,1451.0,-2.63,5,34.801726,-84.968541
+21059,Daviess County,KY,"Owensboro, KY","Daviess County, KY - Owensboro, KY",84270.0,2.83,89,212180.0,75000,2.52,1252.0,-6.38,7,37.731671,-87.087139
+39003,Allen County,OH,"Lima, OH","Allen County, OH - Lima, OH",92308.0,2.21,91,185880.0,84000,2.01,1208.0,-1.86,0,40.771627,-84.106103
+39029,Columbiana County,OH,"Salem, OH","Columbiana County, OH - Salem, OH",92308.0,1.84,91,154969.0,84000,1.68,,-4.34,2,40.770073,-80.778455
+06057,Nevada County,CA,"Truckee-Grass Valley, CA","Nevada County, CA - Truckee-Grass Valley, CA",93750.0,5.83,112,612446.0,105000,6.53,2912.0,0.14,10,39.297508,-120.771343
+37049,Craven County,NC,"New Bern, NC","Craven County, NC - New Bern, NC",94737.0,3.03,95,273121.0,90000,2.88,1589.0,5.47,12,35.116829,-77.08132
+12055,Highlands County,FL,"Sebring-Avon Park, FL","Highlands County, FL - Sebring-Avon Park, FL",82353.0,2.77,102,232748.0,84000,2.83,1517.0,4.02,12,27.34108,-81.342353
+17037,DeKalb County,IL,"Chicago-Naperville-Elgin, IL-IN-WI","DeKalb County, IL - Chicago-Naperville-Elgin, IL-IN-WI",96000.0,2.98,100,286166.0,96000,2.98,1400.0,-2.37,0,41.894615,-88.768922
+56021,Laramie County,WY,"Cheyenne, WY","Laramie County, WY - Cheyenne, WY",80000.0,5.05,95,383535.0,76000,4.79,1529.0,2.0,1,41.29283,-104.660395
+05051,Garland County,AR,"Hot Springs, AR","Garland County, AR - Hot Springs, AR",80899.0,3.38,89,243007.0,72000,3.0,1236.0,2.86,5,34.578852,-93.146932
+51770,Roanoke City,VA,"Roanoke, VA","Roanoke City, VA - Roanoke, VA",94118.0,2.31,102,221853.0,96000,2.36,1280.0,2.61,4,37.278458,-79.958174
+26091,Lenawee County,MI,"Adrian, MI","Lenawee County, MI - Adrian, MI",87234.0,2.87,94,235251.0,82000,2.7,1007.0,-1.51,0,41.896022,-84.074356
+51121,Montgomery County,VA,"Blacksburg-Christiansburg, VA","Montgomery County, VA - Blacksburg-Christiansburg, VA",94118.0,3.55,102,341001.0,96000,3.62,1757.0,7.54,6,37.175538,-80.387794
+06101,Sutter County,CA,"Yuba City, CA","Sutter County, CA - Yuba City, CA",93750.0,4.18,112,438855.0,105000,4.68,1976.0,4.08,6,39.03619,-121.70394
+47119,Maury County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Maury County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,4.91,92,402336.0,82000,4.51,1645.0,12.07,7,35.615696,-87.077763
+37045,Cleveland County,NC,"Shelby, NC","Cleveland County, NC - Shelby, NC",94737.0,2.41,95,216565.0,90000,2.29,1165.0,5.76,8,35.33463,-81.557114
+48231,Hunt County,TX,"Dallas-Fort Worth-Arlington, TX","Hunt County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,3.01,97,277175.0,92000,2.92,1541.0,13.83,2,33.123308,-96.08423
+19061,Dubuque County,IA,"Dubuque, IA","Dubuque County, IA - Dubuque, IA",84444.0,3.56,90,270676.0,76000,3.21,1063.0,-0.86,3,42.463481,-90.878771
+37125,Moore County,NC,"Pinehurst-Southern Pines, NC","Moore County, NC - Pinehurst-Southern Pines, NC",94737.0,4.57,95,411302.0,90000,4.34,1861.0,6.83,11,35.308273,-79.492723
+47113,Madison County,TN,"Jackson, TN","Madison County, TN - Jackson, TN",89130.0,2.73,92,224045.0,82000,2.51,1419.0,0.39,7,35.606056,-88.833424
+13115,Floyd County,GA,"Rome, GA","Floyd County, GA - Rome, GA",94737.0,2.58,95,232426.0,90000,2.45,1267.0,6.15,5,34.26369,-85.213685
+19169,Story County,IA,"Ames, IA","Story County, IA - Ames, IA",84444.0,3.79,90,287992.0,76000,3.41,1245.0,1.25,4,42.037538,-93.466093
+47155,Sevier County,TN,"Sevierville, TN","Sevier County, TN - Sevierville, TN",89130.0,4.92,92,403643.0,82000,4.53,1730.0,5.82,9,35.787822,-83.5249
+36079,Putnam County,NY,"New York-Newark-Jersey City, NY-NJ-PA","Putnam County, NY - New York-Newark-Jersey City, NY-NJ-PA",111111.0,4.57,108,548302.0,120000,4.93,2693.0,0.51,5,41.427907,-73.743861
+38015,Burleigh County,ND,"Bismarck, ND","Burleigh County, ND - Bismarck, ND",86957.0,4.49,92,359586.0,80000,4.14,1258.0,4.2,1,46.978829,-100.469533
+53025,Grant County,WA,"Moses Lake, WA","Grant County, WA - Moses Lake, WA",94340.0,3.61,106,360634.0,100000,3.82,1458.0,5.3,4,47.213633,-119.467788
+39007,Ashtabula County,OH,"Ashtabula, OH","Ashtabula County, OH - Ashtabula, OH",92308.0,2.06,91,173152.0,84000,1.88,1155.0,-2.75,0,41.906637,-80.745592
+22057,Lafourche Parish,LA,"Houma-Thibodaux, LA","Lafourche Parish, LA - Houma-Thibodaux, LA",83516.0,2.45,91,186459.0,76000,2.23,1201.0,-0.61,23,29.491992,-90.394849
+51740,Portsmouth City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Portsmouth City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,2.72,102,260861.0,96000,2.77,1642.0,2.8,3,36.859339,-76.356973
+01095,Marshall County,AL,"Albertville, AL","Marshall County, AL - Albertville, AL",88636.0,3.03,88,236605.0,78000,2.67,1425.0,7.98,5,34.309564,-86.321668
+02090,Fairbanks North Star Borough,AK,"Fairbanks, AK","Fairbanks North Star Borough, AK - Fairbanks, AK",83810.0,3.36,105,296091.0,88000,3.53,1839.0,0.75,5,64.670454,-146.496061
+19049,Dallas County,IA,"Des Moines-West Des Moines, IA","Dallas County, IA - Des Moines-West Des Moines, IA",84444.0,4.66,90,354531.0,76000,4.2,1563.0,10.63,5,41.68532,-94.040706
+51161,Roanoke County,VA,"Roanoke, VA","Roanoke County, VA - Roanoke, VA",94118.0,3.49,102,334841.0,96000,3.56,1586.0,3.99,4,37.330792,-80.191237
+27141,Sherburne County,MN,"Minneapolis-St. Paul-Bloomington, MN-WI","Sherburne County, MN - Minneapolis-St. Paul-Bloomington, MN-WI",91837.0,4.28,98,385451.0,90000,4.2,1590.0,2.59,0,45.453166,-93.769164
+34009,Cape May County,NJ,"Ocean City, NJ","Cape May County, NJ - Ocean City, NJ",94595.0,7.24,111,759723.0,105000,8.03,1983.0,3.58,5,39.085841,-74.846354
+13297,Walton County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Walton County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,4.3,95,387200.0,90000,4.09,1980.0,6.89,5,33.783887,-83.731829
+39055,Geauga County,OH,"Cleveland-Elyria, OH","Geauga County, OH - Cleveland-Elyria, OH",92308.0,4.41,91,370206.0,84000,4.01,2049.0,-1.51,0,41.499322,-81.173505
+53021,Franklin County,WA,"Kennewick-Richland, WA","Franklin County, WA - Kennewick-Richland, WA",94340.0,4.2,106,419553.0,100000,4.45,1705.0,4.28,3,46.537502,-118.903891
+48021,Bastrop County,TX,"Austin-Round Rock-Georgetown, TX","Bastrop County, TX - Austin-Round Rock-Georgetown, TX",94845.0,3.99,97,367239.0,92000,3.87,1697.0,20.84,9,30.100772,-97.310639
+41003,Benton County,OR,"Corvallis, OR","Benton County, OR - Corvallis, OR",86275.0,6.38,102,561232.0,88000,6.51,1811.0,3.23,3,44.493882,-123.424664
+45057,Lancaster County,SC,"Charlotte-Concord-Gastonia, NC-SC","Lancaster County, SC - Charlotte-Concord-Gastonia, NC-SC",83333.0,4.85,96,387850.0,80000,4.65,1742.0,14.8,15,34.686818,-80.703688
+40131,Rogers County,OK,"Tulsa, OK","Rogers County, OK - Tulsa, OK",83333.0,3.7,90,277478.0,75000,3.33,1431.0,6.7,7,36.377794,-95.601383
+37127,Nash County,NC,"Rocky Mount, NC","Nash County, NC - Rocky Mount, NC",94737.0,2.62,95,235471.0,90000,2.49,1391.0,-1.0,10,35.965945,-77.987555
+54011,Cabell County,WV,"Huntington-Ashland, WV-KY-OH","Cabell County, WV - Huntington-Ashland, WV-KY-OH",80899.0,2.27,89,163774.0,72000,2.02,1087.0,1.01,8,38.419578,-82.243397
+26055,Grand Traverse County,MI,"Traverse City, MI","Grand Traverse County, MI - Traverse City, MI",87234.0,5.0,94,410214.0,82000,4.7,1845.0,4.64,1,44.718688,-85.553848
+36101,Steuben County,NY,"Corning, NY","Steuben County, NY - Corning, NY",111111.0,1.35,108,162495.0,120000,1.46,1274.0,-4.45,2,42.266725,-77.385525
+01077,Lauderdale County,AL,"Florence-Muscle Shoals, AL","Lauderdale County, AL - Florence-Muscle Shoals, AL",88636.0,2.79,88,217786.0,78000,2.46,1182.0,2.75,4,34.904168,-87.651108
+19155,Pottawattamie County,IA,"Omaha-Council Bluffs, NE-IA","Pottawattamie County, IA - Omaha-Council Bluffs, NE-IA",84444.0,3.12,90,236933.0,76000,2.81,1327.0,-1.23,4,41.340184,-95.544905
+51800,Suffolk City,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","Suffolk City, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,4.0,102,384015.0,96000,4.08,2036.0,5.36,3,36.697157,-76.634781
+39157,Tuscarawas County,OH,"New Philadelphia-Dover, OH","Tuscarawas County, OH - New Philadelphia-Dover, OH",92308.0,2.48,91,208721.0,84000,2.26,984.0,1.12,0,40.44744,-81.471166
+13247,Rockdale County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Rockdale County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.39,95,304763.0,90000,3.22,1653.0,3.6,5,33.652081,-84.02637
+48037,Bowie County,TX,"Texarkana, TX-AR","Bowie County, TX - Texarkana, TX-AR",94845.0,2.01,97,185016.0,92000,1.95,1314.0,-0.86,6,33.446065,-94.422393
+21037,Campbell County,KY,"Cincinnati, OH-KY-IN","Campbell County, KY - Cincinnati, OH-KY-IN",84270.0,3.89,89,291679.0,75000,3.46,1504.0,-0.9,6,38.946981,-84.379583
+55109,Saint Croix County,WI,"Minneapolis-St. Paul-Bloomington, MN-WI","Saint Croix County, WI - Minneapolis-St. Paul-Bloomington, MN-WI",86316.0,5.02,95,411598.0,82000,4.77,1747.0,-0.22,0,45.028959,-92.447284
+24009,Calvert County,MD,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Calvert County, MD - Washington-Arlington-Alexandria, DC-VA-MD-WV",92453.0,4.91,106,481045.0,98000,5.2,2302.0,-0.64,3,38.522719,-76.529762
+21151,Madison County,KY,"Richmond-Berea, KY","Madison County, KY - Richmond-Berea, KY",84270.0,3.74,89,280191.0,75000,3.32,1069.0,-0.16,10,37.725511,-84.278362
+42097,Northumberland County,PA,"Sunbury, PA","Northumberland County, PA - Sunbury, PA",91837.0,1.88,98,169220.0,90000,1.84,971.0,-0.66,0,40.851524,-76.709877
+06045,Mendocino County,CA,"Ukiah, CA","Mendocino County, CA - Ukiah, CA",93750.0,4.77,112,500530.0,105000,5.34,1903.0,-5.96,13,39.432388,-123.442881
+36117,Wayne County,NY,"Rochester, NY","Wayne County, NY - Rochester, NY",111111.0,2.01,108,240671.0,120000,2.17,1392.0,-1.76,1,43.218114,-77.049402
+33009,Grafton County,NH,"Lebanon, NH-VT","Grafton County, NH - Lebanon, NH-VT",85714.0,4.68,105,421225.0,90000,4.91,2345.0,-2.9,9,43.926439,-71.842424
+55089,Ozaukee County,WI,"Milwaukee-Waukesha, WI","Ozaukee County, WI - Milwaukee-Waukesha, WI",86316.0,5.94,95,486992.0,82000,5.64,1866.0,0.31,1,43.501807,-87.847551
+37157,Rockingham County,NC,"Greensboro-High Point, NC","Rockingham County, NC - Greensboro-High Point, NC",94737.0,2.16,95,194259.0,90000,2.05,1111.0,0.51,10,36.381806,-79.782754
+01115,Saint Clair County,AL,"Birmingham-Hoover, AL","Saint Clair County, AL - Birmingham-Hoover, AL",88636.0,3.44,88,268378.0,78000,3.03,1663.0,6.18,6,33.719491,-86.311327
+51069,Frederick County,VA,"Winchester, VA-WV","Frederick County, VA - Winchester, VA-WV",94118.0,4.47,102,429563.0,96000,4.56,1985.0,12.32,3,39.20366,-78.263829
+48291,Liberty County,TX,"Houston-The Woodlands-Sugar Land, TX","Liberty County, TX - Houston-The Woodlands-Sugar Land, TX",94845.0,2.62,97,240711.0,92000,2.54,1586.0,12.02,11,30.158508,-94.844061
+55027,Dodge County,WI,"Beaver Dam, WI","Dodge County, WI - Beaver Dam, WI",86316.0,3.79,95,310805.0,82000,3.6,1234.0,0.95,0,43.429628,-88.701939
+16083,Twin Falls County,ID,"Twin Falls, ID","Twin Falls County, ID - Twin Falls, ID",80851.0,4.97,94,377508.0,76000,4.67,1545.0,8.18,1,42.352309,-114.665639
+26087,Lapeer County,MI,"Detroit-Warren-Dearborn, MI","Lapeer County, MI - Detroit-Warren-Dearborn, MI",87234.0,3.48,94,285711.0,82000,3.28,1423.0,1.42,0,43.088633,-83.224325
+12089,Nassau County,FL,"Jacksonville, FL","Nassau County, FL - Jacksonville, FL",82353.0,5.72,102,480222.0,84000,5.83,2144.0,13.54,19,30.605963,-81.765087
+29043,Christian County,MO,"Springfield, MO","Christian County, MO - Springfield, MO",91111.0,3.84,90,315000.0,82000,3.46,1526.0,9.52,4,36.969739,-93.187614
+41033,Josephine County,OR,"Grants Pass, OR","Josephine County, OR - Grants Pass, OR",86275.0,4.43,102,389934.0,88000,4.52,1595.0,1.47,10,42.386983,-123.57162
+01051,Elmore County,AL,"Montgomery, AL","Elmore County, AL - Montgomery, AL",88636.0,3.41,88,266217.0,78000,3.0,1465.0,2.98,8,32.597229,-86.142735
+01043,Cullman County,AL,"Cullman, AL","Cullman County, AL - Cullman, AL",88636.0,3.19,88,248932.0,78000,2.81,1419.0,4.6,7,34.131923,-86.869267
+13095,Dougherty County,GA,"Albany, GA","Dougherty County, GA - Albany, GA",94737.0,1.39,95,124806.0,90000,1.32,978.0,-5.83,8,31.532588,-84.20904
+48005,Angelina County,TX,"Lufkin, TX","Angelina County, TX - Lufkin, TX",94845.0,2.15,97,198114.0,92000,2.09,1321.0,-2.06,6,31.251896,-94.611134
+16005,Bannock County,ID,"Pocatello, ID","Bannock County, ID - Pocatello, ID",80851.0,4.68,94,355803.0,76000,4.4,1079.0,5.05,0,42.692921,-112.228982
+41053,Polk County,OR,"Salem, OR","Polk County, OR - Salem, OR",86275.0,5.46,102,480752.0,88000,5.57,1769.0,9.04,3,44.900372,-123.39864
+39119,Muskingum County,OH,"Zanesville, OH","Muskingum County, OH - Zanesville, OH",92308.0,2.43,91,204253.0,84000,2.21,1051.0,5.45,4,39.966046,-81.943506
+42073,Lawrence County,PA,"New Castle, PA","Lawrence County, PA - New Castle, PA",91837.0,1.72,98,155232.0,90000,1.69,946.0,-4.17,0,40.992735,-80.334446
+53029,Island County,WA,"Oak Harbor, WA","Island County, WA - Oak Harbor, WA",94340.0,6.4,106,639691.0,100000,6.78,2100.0,7.65,9,48.158554,-122.670649
+37109,Lincoln County,NC,"Charlotte-Concord-Gastonia, NC-SC","Lincoln County, NC - Charlotte-Concord-Gastonia, NC-SC",94737.0,4.46,95,401676.0,90000,4.24,1682.0,13.19,7,35.488491,-81.226893
+29021,Buchanan County,MO,"St. Joseph, MO-KS","Buchanan County, MO - St. Joseph, MO-KS",91111.0,2.29,90,187729.0,82000,2.06,1002.0,-4.05,4,39.660369,-94.808173
+44005,Newport County,RI,"Providence-Warwick, RI-MA","Newport County, RI - Providence-Warwick, RI-MA",90196.0,8.29,102,762849.0,92000,8.46,3069.0,0.5,4,41.501045,-71.283063
+48361,Orange County,TX,"Beaumont-Port Arthur, TX","Orange County, TX - Beaumont-Port Arthur, TX",94845.0,1.98,97,182059.0,92000,1.92,1284.0,-1.75,9,30.122323,-93.8941
+45075,Orangeburg County,SC,"Orangeburg, SC","Orangeburg County, SC - Orangeburg, SC",83333.0,1.94,96,155592.0,80000,1.87,1180.0,0.74,19,33.436135,-80.802913
+55055,Jefferson County,WI,"Watertown-Fort Atkinson, WI","Jefferson County, WI - Watertown-Fort Atkinson, WI",86316.0,4.36,95,357370.0,82000,4.14,1315.0,0.22,1,43.013804,-88.773985
+54107,Wood County,WV,"Parkersburg-Vienna, WV","Wood County, WV - Parkersburg-Vienna, WV",80899.0,2.38,89,171191.0,72000,2.12,1063.0,1.56,5,39.211602,-81.516234
+42039,Crawford County,PA,"Meadville, PA","Crawford County, PA - Meadville, PA",91837.0,1.78,98,160516.0,90000,1.75,896.0,-2.76,0,41.687876,-80.107795
+36015,Chemung County,NY,"Elmira, NY","Chemung County, NY - Elmira, NY",111111.0,1.27,108,152337.0,120000,1.37,1143.0,-3.6,1,42.148697,-76.752471
+13127,Glynn County,GA,"Brunswick, GA","Glynn County, GA - Brunswick, GA",94737.0,3.97,95,357652.0,90000,3.78,1676.0,2.53,10,31.21271,-81.49645
+30013,Cascade County,MT,"Great Falls, MT","Cascade County, MT - Great Falls, MT",77895.0,4.52,95,334537.0,74000,4.29,1428.0,4.06,0,47.316575,-111.350262
+42063,Indiana County,PA,"Indiana, PA","Indiana County, PA - Indiana, PA",91837.0,1.79,98,160814.0,90000,1.75,1913.0,-5.48,1,40.651432,-79.087545
+26111,Midland County,MI,"Midland, MI","Midland County, MI - Midland, MI",87234.0,2.89,94,236684.0,82000,2.71,1382.0,0.17,3,43.648203,-84.379414
+28081,Lee County,MS,"Tupelo, MS","Lee County, MS - Tupelo, MS",80460.0,2.84,87,199083.0,70000,2.47,1374.0,-2.88,7,34.29237,-88.682439
+18067,Howard County,IN,"Kokomo, IN","Howard County, IN - Kokomo, IN",85714.0,2.41,91,187660.0,78000,2.19,1094.0,-10.91,2,40.483537,-86.114118
+51165,Rockingham County,VA,"Harrisonburg, VA","Rockingham County, VA - Harrisonburg, VA",94118.0,3.75,102,359692.0,96000,3.82,1806.0,6.9,3,38.507612,-78.885329
+22097,Saint Landry Parish,LA,"Opelousas, LA","Saint Landry Parish, LA - Opelousas, LA",83516.0,1.68,91,127936.0,76000,1.53,858.0,1.22,21,30.583441,-91.989274
+13013,Barrow County,GA,"Atlanta-Sandy Springs-Alpharetta, GA","Barrow County, GA - Atlanta-Sandy Springs-Alpharetta, GA",94737.0,3.95,95,355362.0,90000,3.75,2077.0,9.27,6,33.992009,-83.712303
+01121,Talladega County,AL,"Talladega-Sylacauga, AL","Talladega County, AL - Talladega-Sylacauga, AL",88636.0,2.29,88,178625.0,78000,2.02,1147.0,4.45,5,33.369314,-86.17593
+40119,Payne County,OK,"Stillwater, OK","Payne County, OK - Stillwater, OK",83333.0,3.18,90,238409.0,75000,2.86,1261.0,5.69,9,36.079225,-96.975255
+48213,Henderson County,TX,"Athens, TX","Henderson County, TX - Athens, TX",94845.0,2.9,97,266413.0,92000,2.81,1408.0,10.66,7,32.211633,-95.853418
+18005,Bartholomew County,IN,"Columbus, IN","Bartholomew County, IN - Columbus, IN",85714.0,3.47,91,270351.0,78000,3.15,1380.0,-2.82,3,39.205843,-85.897999
+21029,Bullitt County,KY,"Louisville/Jefferson County, KY-IN","Bullitt County, KY - Louisville/Jefferson County, KY-IN",84270.0,3.92,89,293864.0,75000,3.49,1665.0,-0.76,12,37.969945,-85.702635
+48099,Coryell County,TX,"Killeen-Temple, TX","Coryell County, TX - Killeen-Temple, TX",94845.0,2.43,97,223397.0,92000,2.36,1160.0,4.97,6,31.391177,-97.798022
+20103,Leavenworth County,KS,"Kansas City, MO-KS","Leavenworth County, KS - Kansas City, MO-KS",86667.0,4.4,90,343334.0,78000,3.96,1246.0,4.28,2,39.189511,-95.038977
+53041,Lewis County,WA,"Centralia, WA","Lewis County, WA - Centralia, WA",94340.0,4.31,106,431023.0,100000,4.57,1456.0,3.28,11,46.580071,-122.377444
+55071,Manitowoc County,WI,"Manitowoc, WI","Manitowoc County, WI - Manitowoc, WI",86316.0,3.07,95,251437.0,82000,2.91,1110.0,-1.34,1,44.156137,-87.577352
+29031,Cape Girardeau County,MO,"Cape Girardeau, MO-IL","Cape Girardeau County, MO - Cape Girardeau, MO-IL",91111.0,2.96,90,242927.0,82000,2.67,1008.0,1.13,7,37.384141,-89.685658
+37027,Caldwell County,NC,"Hickory-Lenoir-Morganton, NC","Caldwell County, NC - Hickory-Lenoir-Morganton, NC",94737.0,2.61,95,234686.0,90000,2.48,1340.0,1.85,8,35.966396,-81.51254
+42033,Clearfield County,PA,"DuBois, PA","Clearfield County, PA - DuBois, PA",91837.0,1.48,98,133240.0,90000,1.45,968.0,-1.26,1,41.006862,-78.477724
+40145,Wagoner County,OK,"Tulsa, OK","Wagoner County, OK - Tulsa, OK",83333.0,3.72,90,278694.0,75000,3.34,1636.0,8.91,8,35.963388,-95.514201
+06115,Yuba County,CA,"Yuba City, CA","Yuba County, CA - Yuba City, CA",93750.0,4.0,112,419985.0,105000,4.48,2114.0,8.77,10,39.27013,-121.344259
+18085,Kosciusko County,IN,"Warsaw, IN","Kosciusko County, IN - Warsaw, IN",85714.0,3.56,91,277793.0,78000,3.24,1444.0,-5.92,3,41.244293,-85.861575
+36019,Clinton County,NY,"Plattsburgh, NY","Clinton County, NY - Plattsburgh, NY",111111.0,1.82,108,218152.0,120000,1.96,1279.0,-2.57,2,44.752712,-73.705643
+13031,Bulloch County,GA,"Statesboro, GA","Bulloch County, GA - Statesboro, GA",94737.0,3.14,95,282191.0,90000,2.98,1435.0,5.89,13,32.394481,-81.741441
+41059,Umatilla County,OR,"Hermiston-Pendleton, OR","Umatilla County, OR - Hermiston-Pendleton, OR",86275.0,3.5,102,308279.0,88000,3.57,1536.0,7.32,6,45.5912,-118.73388
+56025,Natrona County,WY,"Casper, WY","Natrona County, WY - Casper, WY",80000.0,4.03,95,306514.0,76000,3.83,1429.0,1.99,2,42.977645,-106.768219
+18043,Floyd County,IN,"Louisville/Jefferson County, KY-IN","Floyd County, IN - Louisville/Jefferson County, KY-IN",85714.0,3.64,91,284117.0,78000,3.31,1211.0,1.94,3,38.318081,-85.911847
+51019,Bedford County,VA,"Lynchburg, VA","Bedford County, VA - Lynchburg, VA",94118.0,3.59,102,344678.0,96000,3.66,1534.0,1.48,6,37.312257,-79.527223
+47141,Putnam County,TN,"Cookeville, TN","Putnam County, TN - Cookeville, TN",89130.0,3.77,92,308892.0,82000,3.47,1512.0,2.2,8,36.14094,-85.49618
+26037,Clinton County,MI,"Lansing-East Lansing, MI","Clinton County, MI - Lansing-East Lansing, MI",87234.0,3.77,94,308822.0,82000,3.54,1607.0,2.2,0,42.950455,-84.591695
+51680,Lynchburg City,VA,"Lynchburg, VA","Lynchburg City, VA - Lynchburg, VA",94118.0,2.57,102,246671.0,96000,2.62,1270.0,-0.59,2,37.399016,-79.195458
+37195,Wilson County,NC,"Wilson, NC","Wilson County, NC - Wilson, NC",94737.0,2.43,95,218373.0,90000,2.31,1497.0,-1.0,11,35.700357,-77.921598
+18059,Hancock County,IN,"Indianapolis-Carmel-Anderson, IN","Hancock County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,4.19,91,326964.0,78000,3.81,1755.0,7.51,3,39.822529,-85.77315
+53007,Chelan County,WA,"Wenatchee, WA","Chelan County, WA - Wenatchee, WA",94340.0,5.38,106,538087.0,100000,5.7,1704.0,-1.68,16,47.860974,-120.619041
+36105,Sullivan County,NY,non-metro,"Sullivan County, NY - non-metro",111111.0,2.55,108,305894.0,120000,2.75,1802.0,6.05,4,41.719993,-74.771577
+45073,Oconee County,SC,"Seneca, SC","Oconee County, SC - Seneca, SC",83333.0,3.58,96,286652.0,80000,3.44,1439.0,5.85,16,34.748766,-83.06154
+51095,James City County,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","James City County, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,5.01,102,481405.0,96000,5.11,2160.0,3.89,3,37.324837,-76.777888
+28035,Forrest County,MS,"Hattiesburg, MS","Forrest County, MS - Hattiesburg, MS",80460.0,2.65,87,185804.0,70000,2.31,1258.0,1.58,11,31.18858,-89.259447
+29051,Cole County,MO,"Jefferson City, MO","Cole County, MO - Jefferson City, MO",91111.0,3.37,90,275992.0,82000,3.03,1005.0,3.16,5,38.503233,-92.280027
+36009,Cattaraugus County,NY,"Olean, NY","Cattaraugus County, NY - Olean, NY",111111.0,1.3,108,156184.0,120000,1.41,1001.0,-3.84,1,42.239099,-78.662332
+39141,Ross County,OH,"Chillicothe, OH","Ross County, OH - Chillicothe, OH",92308.0,2.36,91,198355.0,84000,2.15,1026.0,2.52,1,39.323895,-83.059538
+51015,Augusta County,VA,"Staunton, VA","Augusta County, VA - Staunton, VA",94118.0,3.69,102,354170.0,96000,3.76,1637.0,7.12,2,38.17259,-79.140975
+05145,White County,AR,"Searcy, AR","White County, AR - Searcy, AR",80899.0,2.81,89,202033.0,72000,2.5,1064.0,2.02,6,35.255118,-91.753034
+53009,Clallam County,WA,"Port Angeles, WA","Clallam County, WA - Port Angeles, WA",94340.0,4.97,106,497008.0,100000,5.27,2179.0,5.53,11,48.110903,-123.88986
+47001,Anderson County,TN,"Knoxville, TN","Anderson County, TN - Knoxville, TN",89130.0,3.72,92,305375.0,82000,3.43,1621.0,4.47,5,36.116731,-84.195418
+36011,Cayuga County,NY,"Auburn, NY","Cayuga County, NY - Auburn, NY",111111.0,1.84,108,220987.0,120000,1.99,1428.0,-2.17,2,43.008546,-76.574587
+48471,Walker County,TX,"Huntsville, TX","Walker County, TX - Huntsville, TX",94845.0,2.96,97,271875.0,92000,2.87,1353.0,1.98,12,30.743163,-95.569825
+33005,Cheshire County,NH,"Keene, NH","Cheshire County, NH - Keene, NH",85714.0,4.25,105,382896.0,90000,4.47,1880.0,-5.35,4,42.92546,-72.248183
+35061,Valencia County,NM,"Albuquerque, NM","Valencia County, NM - Albuquerque, NM",80851.0,4.08,94,310170.0,76000,3.84,1945.0,5.29,7,34.71684,-106.806582
+39043,Erie County,OH,"Sandusky, OH","Erie County, OH - Sandusky, OH",92308.0,2.76,91,231932.0,84000,2.51,1812.0,-3.35,0,41.394143,-82.586835
+26159,Van Buren County,MI,non-metro,"Van Buren County, MI - non-metro",87234.0,3.22,94,264428.0,82000,3.03,1626.0,1.35,0,42.28215,-86.306076
+39063,Hancock County,OH,"Findlay, OH","Hancock County, OH - Findlay, OH",92308.0,2.77,91,232498.0,84000,2.52,1348.0,-3.19,1,41.000217,-83.665947
+37037,Chatham County,NC,"Durham-Chapel Hill, NC","Chatham County, NC - Durham-Chapel Hill, NC",94737.0,6.1,95,549061.0,90000,5.8,1867.0,10.63,12,35.704994,-79.251454
+17183,Vermilion County,IL,"Danville, IL","Vermilion County, IL - Danville, IL",96000.0,1.02,100,97910.0,96000,1.02,886.0,-3.53,1,40.186755,-87.726778
+54081,Raleigh County,WV,"Beckley, WV","Raleigh County, WV - Beckley, WV",80899.0,2.1,89,151234.0,72000,1.87,1069.0,1.95,3,37.762469,-81.264672
+53027,Grays Harbor County,WA,"Aberdeen, WA","Grays Harbor County, WA - Aberdeen, WA",94340.0,3.24,106,323544.0,100000,3.43,1487.0,2.31,9,47.112084,-123.826725
+39145,Scioto County,OH,"Portsmouth, OH","Scioto County, OH - Portsmouth, OH",92308.0,1.64,91,137766.0,84000,1.49,,3.64,2,38.814889,-82.998675
+42111,Somerset County,PA,"Somerset, PA","Somerset County, PA - Somerset, PA",91837.0,1.88,98,169107.0,90000,1.84,,-2.87,1,39.981297,-79.028486
+55141,Wood County,WI,"Wisconsin Rapids-Marshfield, WI","Wood County, WI - Wisconsin Rapids-Marshfield, WI",86316.0,2.68,95,219666.0,82000,2.54,1108.0,-5.18,1,44.461413,-90.038825
+13157,Jackson County,GA,"Jefferson, GA","Jackson County, GA - Jefferson, GA",94737.0,4.53,95,407912.0,90000,4.31,2138.0,36.22,7,34.130905,-83.562557
+05085,Lonoke County,AR,"Little Rock-North Little Rock-Conway, AR","Lonoke County, AR - Little Rock-North Little Rock-Conway, AR",80899.0,3.09,89,222801.0,72000,2.75,1351.0,3.14,6,34.755114,-91.894132
+28075,Lauderdale County,MS,"Meridian, MS","Lauderdale County, MS - Meridian, MS",80460.0,1.73,87,121103.0,70000,1.51,1291.0,-6.67,6,32.404017,-88.660451
+12131,Walton County,FL,"Crestview-Fort Walton Beach-Destin, FL","Walton County, FL - Crestview-Fort Walton Beach-Destin, FL",82353.0,7.74,102,650391.0,84000,7.9,2020.0,15.63,16,30.571247,-86.162798
+15007,Kauai County,HI,"Kapaa, HI","Kauai County, HI - Kapaa, HI",70796.0,12.6,113,1008213.0,80000,14.24,4456.0,-1.95,9,22.012038,-159.705965
+12107,Putnam County,FL,"Palatka, FL","Putnam County, FL - Palatka, FL",82353.0,2.55,102,213927.0,84000,2.6,1370.0,7.32,20,29.593897,-81.732039
+38035,Grand Forks County,ND,"Grand Forks, ND-MN","Grand Forks County, ND - Grand Forks, ND-MN",86957.0,3.53,92,282382.0,80000,3.25,1153.0,-1.08,7,47.926003,-97.450851
+35031,McKinley County,NM,"Gallup, NM","McKinley County, NM - Gallup, NM",80851.0,2.86,94,217699.0,76000,2.69,,-3.16,0,35.584062,-108.253294
+35025,Lea County,NM,"Hobbs, NM","Lea County, NM - Hobbs, NM",80851.0,2.59,94,197042.0,76000,2.44,1469.0,0.98,0,32.795687,-103.413271
+20161,Riley County,KS,"Manhattan, KS","Riley County, KS - Manhattan, KS",86667.0,3.45,90,268779.0,78000,3.1,1296.0,-0.73,5,39.29121,-96.727488
+51061,Fauquier County,VA,"Washington-Arlington-Alexandria, DC-VA-MD-WV","Fauquier County, VA - Washington-Arlington-Alexandria, DC-VA-MD-WV",94118.0,6.77,102,649932.0,96000,6.91,2286.0,5.14,4,38.744096,-77.8215
+21047,Christian County,KY,"Clarksville, TN-KY","Christian County, KY - Clarksville, TN-KY",84270.0,2.69,89,202109.0,75000,2.4,1152.0,0.46,10,36.892059,-87.492986
+08014,Broomfield County,CO,"Denver-Aurora-Lakewood, CO","Broomfield County, CO - Denver-Aurora-Lakewood, CO",92233.0,6.72,103,638175.0,95000,6.92,2115.0,9.37,0,39.953877,-105.050898
+40125,Pottawatomie County,OK,"Shawnee, OK","Pottawatomie County, OK - Shawnee, OK",83333.0,2.55,90,191381.0,75000,2.3,1080.0,5.24,11,35.211391,-96.957004
+47147,Robertson County,TN,"Nashville-Davidson--Murfreesboro--Franklin, TN","Robertson County, TN - Nashville-Davidson--Murfreesboro--Franklin, TN",89130.0,4.54,92,372353.0,82000,4.18,1711.0,7.94,6,36.524385,-86.872594
+40037,Creek County,OK,"Tulsa, OK","Creek County, OK - Tulsa, OK",83333.0,2.82,90,211778.0,75000,2.54,1256.0,4.98,10,35.907398,-96.380177
+51199,York County,VA,"Virginia Beach-Norfolk-Newport News, VA-NC","York County, VA - Virginia Beach-Norfolk-Newport News, VA-NC",94118.0,4.8,102,461030.0,96000,4.9,2050.0,4.33,2,37.220914,-76.395533
+01049,De Kalb County,AL,"Fort Payne, AL","De Kalb County, AL - Fort Payne, AL",88636.0,2.63,88,205416.0,78000,2.32,,2.9,6,34.460915,-85.804021
+37171,Surry County,NC,"Mount Airy, NC","Surry County, NC - Mount Airy, NC",94737.0,2.57,95,231432.0,90000,2.44,1222.0,-0.33,10,36.415416,-80.686463
+18109,Morgan County,IN,"Indianapolis-Carmel-Anderson, IN","Morgan County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,3.79,91,295830.0,78000,3.45,1575.0,4.09,5,39.482646,-86.447457
+49045,Tooele County,UT,"Salt Lake City, UT","Tooele County, UT - Salt Lake City, UT",85714.0,5.75,98,482746.0,84000,5.63,1741.0,17.1,2,40.467753,-113.123979
+25011,Franklin County,MA,"Springfield, MA","Franklin County, MA - Springfield, MA",96330.0,3.43,109,359798.0,105000,3.74,2099.0,-3.85,1,42.584504,-72.591792
+22045,Iberia Parish,LA,"Lafayette, LA","Iberia Parish, LA - Lafayette, LA",83516.0,1.83,91,139043.0,76000,1.66,1290.0,-1.12,21,29.606013,-91.842706
+55097,Portage County,WI,"Stevens Point, WI","Portage County, WI - Stevens Point, WI",86316.0,3.72,95,305445.0,82000,3.54,1409.0,-3.36,1,44.476246,-89.49807
+30049,Lewis and Clark County,MT,"Helena, MT","Lewis and Clark County, MT - Helena, MT",77895.0,6.19,95,458218.0,74000,5.88,1648.0,8.99,4,47.122105,-112.38289
+18011,Boone County,IN,"Indianapolis-Carmel-Anderson, IN","Boone County, IN - Indianapolis-Carmel-Anderson, IN",85714.0,5.29,91,412950.0,78000,4.82,1923.0,6.76,2,40.050892,-86.469014
+38101,Ward County,ND,"Minot, ND","Ward County, ND - Minot, ND",86957.0,3.47,92,277648.0,80000,3.19,1254.0,-0.04,1,48.216686,-101.540537
+13285,Troup County,GA,"LaGrange, GA-AL","Troup County, GA - LaGrange, GA-AL",94737.0,2.6,95,233875.0,90000,2.47,1359.0,3.82,7,33.034482,-85.02836
+12023,Columbia County,FL,"Lake City, FL","Columbia County, FL - Lake City, FL",82353.0,3.17,102,265909.0,84000,3.23,1499.0,2.92,19,30.221651,-82.623371
+41035,Klamath County,OR,"Klamath Falls, OR","Klamath County, OR - Klamath Falls, OR",86275.0,3.49,102,306857.0,88000,3.56,1295.0,3.25,8,42.683761,-121.646168
+24001,Allegany County,MD,"Cumberland, MD-WV","Allegany County, MD - Cumberland, MD-WV",92453.0,1.54,106,151079.0,98000,1.63,1020.0,-3.17,2,39.612313,-78.703104
+48203,Harrison County,TX,"Longview, TX","Harrison County, TX - Longview, TX",94845.0,2.28,97,210110.0,92000,2.22,1265.0,-4.18,8,32.547991,-94.374434
+27013,Blue Earth County,MN,"Mankato, MN","Blue Earth County, MN - Mankato, MN",91837.0,3.3,98,297212.0,90000,3.24,1274.0,1.68,4,44.03371,-94.064012
+48409,San Patricio County,TX,"Corpus Christi, TX","San Patricio County, TX - Corpus Christi, TX",94845.0,2.23,97,204900.0,92000,2.16,1451.0,1.49,7,28.011794,-97.517157
+36053,Madison County,NY,"Syracuse, NY","Madison County, NY - Syracuse, NY",111111.0,2.05,108,245716.0,120000,2.21,1334.0,-0.3,2,42.910026,-75.663575
+26155,Shiawassee County,MI,"Lansing-East Lansing, MI","Shiawassee County, MI - Lansing-East Lansing, MI",87234.0,2.52,94,206712.0,82000,2.37,950.0,0.69,0,42.951545,-84.146352
+05069,Jefferson County,AR,"Pine Bluff, AR","Jefferson County, AR - Pine Bluff, AR",80899.0,1.2,89,86665.0,72000,1.07,840.0,-8.38,9,34.277239,-91.929673
+48497,Wise County,TX,"Dallas-Fort Worth-Arlington, TX","Wise County, TX - Dallas-Fort Worth-Arlington, TX",94845.0,4.03,97,371204.0,92000,3.91,1658.0,13.15,3,33.219346,-97.652986
+37031,Carteret County,NC,"Morehead City, NC","Carteret County, NC - Morehead City, NC",94737.0,5.2,95,468256.0,90000,4.94,1827.0,5.3,13,34.858343,-76.53586
+13295,Walker County,GA,"Chattanooga, TN-GA","Walker County, GA - Chattanooga, TN-GA",94737.0,2.65,95,238461.0,90000,2.52,1372.0,3.55,5,34.735802,-85.305456
+06033,Lake County,CA,"Clearlake, CA","Lake County, CA - Clearlake, CA",93750.0,2.93,112,307593.0,105000,3.28,1736.0,-1.77,19,39.108009,-122.745217
+37069,Franklin County,NC,"Raleigh-Cary, NC","Franklin County, NC - Raleigh-Cary, NC",94737.0,4.03,95,362544.0,90000,3.83,1820.0,15.9,9,36.088241,-78.283106
+21185,Oldham County,KY,"Louisville/Jefferson County, KY-IN","Oldham County, KY - Louisville/Jefferson County, KY-IN",84270.0,5.96,89,446839.0,75000,5.3,1862.0,-1.41,5,38.400127,-85.45615
+13047,Catoosa County,GA,"Chattanooga, TN-GA","Catoosa County, GA - Chattanooga, TN-GA",94737.0,3.22,95,289823.0,90000,3.06,1586.0,3.46,5,34.900212,-85.139385
+20015,Butler County,KS,"Wichita, KS","Butler County, KS - Wichita, KS",86667.0,3.16,90,246517.0,78000,2.84,1227.0,3.47,6,37.773649,-96.83884
+21145,McCracken County,KY,"Paducah, KY-IL","McCracken County, KY - Paducah, KY-IL",84270.0,2.51,89,188461.0,75000,2.24,1173.0,3.88,10,37.054111,-88.712454
+28067,Jones County,MS,"Laurel, MS","Jones County, MS - Laurel, MS",80460.0,2.15,87,150701.0,70000,1.87,1242.0,-0.21,12,31.616601,-89.168532
+23003,Aroostook County,ME,non-metro,"Aroostook County, ME - non-metro",78788.0,2.03,99,158535.0,78000,2.01,969.0,-7.31,1,46.709193,-68.612409
+17199,Williamson County,IL,"Carbondale-Marion, IL","Williamson County, IL - Carbondale-Marion, IL",96000.0,1.62,100,155193.0,96000,1.62,988.0,-3.14,0,37.730353,-88.930018
+45059,Laurens County,SC,"Greenville-Anderson, SC","Laurens County, SC - Greenville-Anderson, SC",83333.0,2.47,96,197828.0,80000,2.37,1092.0,6.5,14,34.483676,-82.005498
+39013,Belmont County,OH,"Wheeling, WV-OH","Belmont County, OH - Wheeling, WV-OH",92308.0,1.56,91,131179.0,84000,1.42,963.0,-8.68,2,40.017692,-80.967713
+29187,Saint Francois County,MO,"Farmington, MO","Saint Francois County, MO - Farmington, MO",91111.0,2.29,90,187745.0,82000,2.06,999.0,-3.86,3,37.810707,-90.473868
+40101,Muskogee County,OK,"Muskogee, OK","Muskogee County, OK - Muskogee, OK",83333.0,2.03,90,152564.0,75000,1.83,1048.0,-1.65,11,35.617551,-95.383911
+18053,Grant County,IN,"Marion, IN","Grant County, IN - Marion, IN",85714.0,1.89,91,147763.0,78000,1.72,1003.0,-3.13,4,40.515758,-85.654946
+27131,Rice County,MN,"Faribault-Northfield, MN","Rice County, MN - Faribault-Northfield, MN",91837.0,3.85,98,346183.0,90000,3.77,1579.0,2.9,2,44.350775,-93.298513
+18177,Wayne County,IN,"Richmond, IN","Wayne County, IN - Richmond, IN",85714.0,2.15,91,167774.0,78000,1.96,901.0,-5.55,3,39.863091,-85.006735
+26067,Ionia County,MI,"Grand Rapids-Kentwood, MI","Ionia County, MI - Grand Rapids-Kentwood, MI",87234.0,3.11,94,255333.0,82000,2.93,1198.0,5.02,2,42.94465,-85.073766
+04001,Apache County,AZ,non-metro,"Apache County, AZ - non-metro",84314.0,3.65,102,313746.0,86000,3.72,,-6.17,2,35.385084,-109.490172
+26117,Montcalm County,MI,"Grand Rapids-Kentwood, MI","Montcalm County, MI - Grand Rapids-Kentwood, MI",87234.0,2.78,94,227883.0,82000,2.61,1392.0,2.46,1,43.312782,-85.149468
+26103,Marquette County,MI,"Marquette, MI","Marquette County, MI - Marquette, MI",87234.0,2.96,94,242566.0,82000,2.78,1276.0,1.19,1,46.656596,-87.584028
+37193,Wilkes County,NC,"North Wilkesboro, NC","Wilkes County, NC - North Wilkesboro, NC",94737.0,2.44,95,219659.0,90000,2.32,1412.0,-11.27,9,36.208883,-81.166095
+54033,Harrison County,WV,"Clarksburg, WV","Harrison County, WV - Clarksburg, WV",80899.0,2.01,89,144607.0,72000,1.79,1017.0,0.43,6,39.27922,-80.385837
+42005,Armstrong County,PA,"Pittsburgh, PA","Armstrong County, PA - Pittsburgh, PA",91837.0,1.72,98,154744.0,90000,1.68,881.0,-3.0,0,40.81238,-79.464129
+27035,Crow Wing County,MN,"Brainerd, MN","Crow Wing County, MN - Brainerd, MN",91837.0,3.99,98,358720.0,90000,3.91,1242.0,5.99,1,46.491653,-94.070718
+55017,Chippewa County,WI,"Eau Claire, WI","Chippewa County, WI - Eau Claire, WI",86316.0,3.84,95,315012.0,82000,3.65,1286.0,1.99,1,45.069092,-91.283505
+26073,Isabella County,MI,"Mount Pleasant, MI","Isabella County, MI - Mount Pleasant, MI",87234.0,2.67,94,218842.0,82000,2.51,1112.0,-7.65,1,43.645233,-84.839424
+36113,Warren County,NY,"Glens Falls, NY","Warren County, NY - Glens Falls, NY",111111.0,3.0,108,360491.0,120000,3.24,1497.0,-1.4,1,43.555105,-73.838139
+48427,Starr County,TX,"Rio Grande City-Roma, TX","Starr County, TX - Rio Grande City-Roma, TX",94845.0,1.51,97,139346.0,92000,1.47,,-1.29,5,26.530903,-98.740235
+06103,Tehama County,CA,"Red Bluff, CA","Tehama County, CA - Red Bluff, CA",93750.0,3.02,112,316943.0,105000,3.38,1533.0,2.2,6,40.126157,-122.232274
+55111,Sauk County,WI,"Baraboo, WI","Sauk County, WI - Baraboo, WI",86316.0,4.03,95,330694.0,82000,3.83,1280.0,-1.04,2,43.428001,-89.943318
+01127,Walker County,AL,"Jasper, AL","Walker County, AL - Jasper, AL",88636.0,1.53,88,118984.0,78000,1.34,1481.0,2.78,5,33.791558,-87.301094
+27027,Clay County,MN,"Fargo, ND-MN","Clay County, MN - Fargo, ND-MN",91837.0,3.32,98,299214.0,90000,3.26,1070.0,7.55,2,46.898377,-96.494901
+35005,Chaves County,NM,"Roswell, NM","Chaves County, NM - Roswell, NM",80851.0,2.23,94,169631.0,76000,2.1,1263.0,1.3,2,33.361604,-104.469837
