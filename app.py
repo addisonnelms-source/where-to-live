@@ -21,4 +21,5 @@ pages = [
 ]
 nav = st.navigation(pages)
 core.sidebar_weights()
+st.sidebar.toggle("Sound effects", key="sound_on", help="A short chime plays when you press 'Show my best counties'.")
 nav.run()

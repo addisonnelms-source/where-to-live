@@ -10,9 +10,11 @@ from core import BLUE_RAMP, FACTORS, FBY, FKEYS
 
 def render():
     ss = st.session_state
+    st.title("Charts")
+    if not core.require_ready():
+        return
     res = core.compute()
     ranked = res[res.eligible]
-    st.title("Charts")
     st.write("Three ways to read your ranking. All charts use your current weights.")
     active = [k for k in FKEYS if ss.points[k] > 0]
     top = ranked.head(10).copy()

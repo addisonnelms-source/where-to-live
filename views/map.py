@@ -7,9 +7,11 @@ from core import BLUE_RAMP
 
 
 def render():
+    st.title("Map of fit scores")
+    if not core.require_ready():
+        return
     res = core.compute()
     ranked = res[res.eligible].dropna(subset=["lat", "lon"])
-    st.title("Map of fit scores")
     st.write("Each dot is the centre of a ranked county. Darker blue means a better fit with your answers.")
     show = st.radio("Which counties to draw", ["All ranked counties", "Only the top 50", "Only the top 10"], horizontal=True)
     n = {"All ranked counties": len(ranked), "Only the top 50": 50, "Only the top 10": 10}[show]

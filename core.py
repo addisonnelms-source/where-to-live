@@ -4,6 +4,8 @@ Everything the pages need lives here, so the numbers on the ranking page, the
 compare page, the charts, and the methodology page all come from one function
 (compute) and cannot disagree with each other.
 """
+import io
+import wave
 from pathlib import Path
 
 import numpy as np
@@ -24,19 +26,19 @@ FACTORS = [
     dict(key="real_salary", label="Real salary", col="real_salary", direction="higher",
          unit="$ per year", axis="Real salary ($ per year)",
          what="The state salary figure in the county table divided by the state cost-of-living index (100 = no adjustment).",
-         source="Course county table (state-level salary and cost-of-living index, course database)",
+         source="FDA I course data repository (github.com/canpacheco/fda-data), student/counties.csv: state salary and cost-of-living index",
          date="pulled Oct 22, 2026", origin="County table",
          question="How much does your paycheck's real purchasing power matter?"),
     dict(key="price_to_income", label="Home price vs. salary", col="price_to_income", direction="lower",
          unit="x salary", axis="Home price ÷ salary (ratio)",
          what="Typical county home value divided by the state salary figure: how many years of salary a home costs.",
-         source="Course county table: Zillow Home Value Index, Dec 2025, divided by salary",
-         date="Dec 2025 home values", origin="County table",
+         source="FDA I course data repository (github.com/canpacheco/fda-data), student/counties.csv: Zillow Home Value Index home values divided by state salary",
+         date="home values Dec 2025; table pulled Oct 22, 2026", origin="County table",
          question="How much does it matter that homes are cheap compared with pay?"),
     dict(key="cost_of_living", label="Cost of living", col="cost_of_living", direction="lower",
          unit="index", axis="Cost of living (index, higher = pricier)",
          what="State cost-of-living index; a higher number means everyday life costs more.",
-         source="Course county table (state-level cost-of-living index, course database)",
+         source="FDA I course data repository (github.com/canpacheco/fda-data), student/counties.csv: state cost-of-living index",
          date="pulled Oct 22, 2026", origin="County table",
          question="How much does a low everyday cost of living matter?"),
     dict(key="rent", label="Rent", col="rent", direction="lower",
@@ -94,19 +96,59 @@ def haversine_miles(lat1, lon1, lat2, lon2):
 
 def init_state():
     ss = st.session_state
-    ss.setdefault("points", dict(DEFAULT_POINTS))
-    ss.setdefault("quiz_ans", dict(DEFAULT_POINTS))  # form defaults, quiz uses 0 to 4
-    ss.setdefault("slider_pts", {k: (0 if k == "family" else 5) for k in FKEYS})  # sliders use 0 to 10
+    ss.setdefault("mode", "Take the quiz")
+    ss.setdefault("points", dict(DEFAULT_POINTS))  # the points that become the weights (always in sync with the answers)
+    ss.setdefault("quiz_ans", dict(DEFAULT_POINTS))  # quiz answers, 0 to 4
+    ss.setdefault("slider_pts", {k: (0 if k == "family" else 5) for k in FKEYS})  # slider points, 0 to 10
     ss.setdefault("t_low", 55)
     ss.setdefault("t_high", 80)
     ss.setdefault("family_fips", None)
+    ss.setdefault("fam_state_sel", None)
     ss.setdefault("answered", False)
+    ss.setdefault("celebrated", False)
+    ss.setdefault("sound_on", True)
+
+
+def readiness():
+    """None if the answers can be scored; otherwise a plain sentence saying what is missing."""
+    ss = st.session_state
+    if sum(ss.points.values()) == 0:
+        return "Every factor is set to 0, so there is nothing to rank yet. Give at least one factor some importance on the first page."
+    if ss.points["family"] > 0 and not ss.family_fips:
+        return ("You said living near family matters, so choose your family's state and county on the first page. "
+                "Until then the ranking cannot measure distance.")
+    return None
+
+
+def require_ready():
+    """Pages call this first; it shows the reason and returns False when there is nothing to show."""
+    msg = readiness()
+    if msg:
+        st.warning(msg)
+    return msg is None
+
+
+@st.cache_resource(show_spinner=False)
+def chime_wav():
+    """A short, soft three-note chime (C-E-G) made in memory, so no sound file is needed."""
+    rate = 22050
+    notes = [(523.25, 0.00), (659.25, 0.12), (783.99, 0.24)]
+    t = np.arange(int(rate * 0.9)) / rate
+    y = np.zeros_like(t)
+    for f, start in notes:
+        env = np.where(t >= start, np.exp(-5 * np.clip(t - start, 0, None)), 0)
+        y += env * np.sin(2 * np.pi * f * t) * (1 - np.exp(-80 * np.clip(t - start, 0, None)))
+    y = (y / np.abs(y).max() * 0.35 * 32767).astype(np.int16)
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(y.tobytes())
+    return buf.getvalue()
 
 
 def weights_from_points(points):
     """Weight = a factor's points divided by the total points. Weights add up to 100%."""
     total = sum(points.values())
-    return {k: points[k] / total for k in points}
+    return {k: (points[k] / total if total else 0.0) for k in points}
 
 
 def percentile_scores(values, direction):
@@ -132,7 +174,7 @@ def _compute(points_t, t_low, t_high, family_fips):
     active = [k for k in FKEYS if points[k] > 0]
     for f in FACTORS:
         df["score_" + f["key"]] = percentile_scores(df[f["col"]], f["direction"])
-    df["eligible"] = df[[FBY[k]["col"] for k in active]].notna().all(axis=1)
+    df["eligible"] = df[[FBY[k]["col"] for k in active]].notna().all(axis=1) if active else False
     for k in FKEYS:
         df["part_" + k] = df["score_" + k] * weights[k]  # points this factor adds to the fit score
     df["fit"] = df[["part_" + k for k in active]].sum(axis=1).where(df.eligible)
@@ -218,6 +260,11 @@ def sidebar_weights():
         f'<div class="wrow"><span class="name">{f["label"]}</span><span class="bar"><div class="fill" '
         f'style="width:{w[f["key"]] * 100:.0f}%;background:{f["color"]}"></div></span>'
         f'<span class="pct">{w[f["key"]] * 100:.1f}%</span></div>' for f in FACTORS)
-    note = "" if st.session_state.answered else "<p style='font-size:.8rem;color:#666'>Default weights. Answer the quiz to set your own.</p>"
+    if sum(pts.values()) == 0:
+        note = "<p style='font-size:.8rem;color:#b3261e'>Every factor is 0. Raise at least one.</p>"
+    elif not st.session_state.answered:
+        note = "<p style='font-size:.8rem;color:#666'>Default weights. Answer the quiz to set your own.</p>"
+    else:
+        note = ""
     st.sidebar.markdown("<b>Your weights</b>" + rows + note, unsafe_allow_html=True)
-    st.sidebar.caption("Weights add up to 100%. Change them on the first page.")
+    st.sidebar.caption("Weights add up to 100% once any factor is above 0. Change them on the first page.")

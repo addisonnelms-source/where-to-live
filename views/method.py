@@ -10,6 +10,7 @@ def render():
     ss = st.session_state
     res = core.compute()
     ranked = res[res.eligible]
+    ready = core.readiness() is None
     w = core.weights_from_points(ss.points)
     st.title("How this works")
     st.write("This page explains the data, where each number comes from, how your answers become weights, "
@@ -33,6 +34,10 @@ def render():
     st.markdown(
         "- **Quiz:** each answer is worth points: " + ", ".join(f"{ANSWERS[a]} = {a}" for a in ANSWERS) + ".\n"
         "- **Sliders:** you give each factor 0 to 10 points directly.\n"
+        "- **Quick start buttons** only fill in the same points for you: 'Set every factor to 0' turns every answer to 0 so you can raise just the few factors you care about; "
+        "'Equal weights' gives every factor except family distance the same points; the three presets fill in a typical set of priorities. "
+        "Nothing is hidden: the points and weights always show on the first page.\n"
+        "- **Family county:** if you give family closeness any points you choose your family's state and county; distance is then measured from that county.\n"
         "- **Weight = a factor's points ÷ the total points of all factors.** The eight weights always add up to 100%. "
         "A factor with 0 points has weight 0 and does not affect the ranking at all.")
     wt = pd.DataFrame({"Factor": [FBY[k]["label"] for k in FKEYS], "Your points": [ss.points[k] for k in FKEYS],
@@ -55,6 +60,8 @@ def render():
         "Two factors depend on your answers: **comfortable weather** counts the calendar months whose ten-year average temperature falls between "
         f"your two temperatures (now {ss.t_low} to {ss.t_high} °F), and **close to family** is the straight-line distance (great-circle, in miles) "
         "between the centre points of the county and your family's county.")
+    if not ready:
+        st.info("The worked example appears once at least one factor has weight (and a family county, if family counts).")
     if len(ranked):
         top = ranked.iloc[0]
         ex = pd.DataFrame([{"Factor": FBY[k]["label"], "Value": core.fmt_value(k, top[FBY[k]["col"]]),
@@ -66,11 +73,13 @@ def render():
 
     # ---- 4. caveats ----------------------------------------------------------------------------------
     st.header("4. Caveats")
-    left = res[~res.eligible]
+    left = res[~res.eligible] if ready else res.iloc[0:0]
     st.markdown(
         f"- **Counties left out ({len(left)} of {len(res)} right now).** A county is ranked only if it has a value for every factor "
         "you gave a weight above 0. A blank value would otherwise be treated as 'best' or 'worst' by accident, so the county is left out instead. "
         "The list below changes when your weights change.\n"
+        "- **Where the salary and cost-of-living numbers come from.** They come from the course's county table (the course data repository named above). "
+        "The course file does not name the original publisher of those two state-level columns, so this site cannot either.\n"
         "- **Salary and cost of living are state-level.** Every county in a state shares the same salary and cost-of-living index, so those factors "
         "separate states, not counties inside a state. Real salary already contains the cost-of-living index, so weighting both counts cost of living twice.\n"
         "- **Percentiles are relative.** A score of 80 means better than about 80% of the counties in this table, not that the county is good in absolute terms. "

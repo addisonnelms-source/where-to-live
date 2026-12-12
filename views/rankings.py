@@ -19,9 +19,11 @@ def ranking_table(res):
 
 def render():
     ss = st.session_state
+    st.title("Rankings")
+    if not core.require_ready():
+        return
     res = core.compute()
     ranked = res[res.eligible]
-    st.title("Rankings")
     st.write("Counties ordered by fit score, the weighted average of the percentile scores of the factors you care about. "
              "A score of 100 would mean best in every factor you weighted.")
 

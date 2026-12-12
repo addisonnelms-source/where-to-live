@@ -11,8 +11,10 @@ A_COLOR, B_COLOR = "#257de0", "#f47230"
 
 def render():
     ss = st.session_state
-    res = core.compute().set_index("fips", drop=False)
     st.title("Compare two counties")
+    if not core.require_ready():
+        return
+    res = core.compute().set_index("fips", drop=False)
     st.write("Pick two counties to see every factor side by side. The better value in each row is marked with a check.")
 
     options = res.sort_values("label").fips.tolist()
