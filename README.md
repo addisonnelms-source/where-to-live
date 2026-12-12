@@ -2,6 +2,8 @@
 
 A Streamlit website that ranks 795 US counties by how well each fits what a visitor cares about, and compares any two counties side by side. Built for FINN 43203, Financial Data Analytics I (Sam M. Walton College of Business, University of Arkansas).
 
+**Live site:** https://where-to-live-addison-n.streamlit.app
+
 **Pages:** Find my county (quiz or sliders), Rankings, Compare, Charts, Map, How this works.
 
 ## How it works in one paragraph
