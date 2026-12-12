@@ -35,7 +35,8 @@ def render():
     m1, m2 = st.columns(2)
     for col, name, r in ((m1, na, ra), (m2, nb, rb)):
         v, sub = headline(r)
-        col.metric(f"{name}: fit score (0-100)", v, sub, delta_color="off", delta_arrow="off")
+        col.metric(f"{name}: fit score (0-100)", v)
+        col.caption(sub)
 
     # --- table ------------------------------------------------------------------------------
     rows = []
