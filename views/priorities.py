@@ -10,7 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import core
-from core import ANSWERS, FACTORS, FBY, FKEYS
+from core import ANSWERS, DBY, DEALBREAKERS, FACTORS, FBY, FKEYS
 
 QUIZ_MODE, SLIDER_MODE = "Take the quiz", "Use sliders"
 
@@ -81,6 +81,49 @@ def _fam_county_changed():
     ss.answered = True
 
 
+def _db_sync():
+    """Copy the dealbreaker widgets into the stores (runs before the page redraws)."""
+    ss = st.session_state
+    ss.db_on = {k: bool(ss.get("dbon_" + k, ss.db_on[k])) for k in DBY}
+    ss.db_val = {k: (int(v) if isinstance(DBY[k]["default"], int) else float(v))
+                 for k, v in ((k, ss.get("dbv_" + k, ss.db_val[k])) for k in DBY)}
+    ss.db_states = list(ss.get("dbstates", ss.db_states))
+    ss.answered = True
+
+
+def _db_clear():
+    ss = st.session_state
+    ss.db_on = {d["key"]: False for d in DEALBREAKERS}
+    ss.db_val = {d["key"]: d["default"] for d in DEALBREAKERS}
+    ss.db_states = []
+
+
+def _dealbreakers(df):
+    ss = st.session_state
+    any_on = any(ss.db_on.values()) or bool(ss.db_states)
+    with st.expander("Dealbreakers (optional): leave out any county that breaks a limit", expanded=any_on):
+        st.caption("A dealbreaker removes counties from the ranking however well they score. It never changes a weight or a "
+                   "percentile score. A county with a blank value for a limited factor is removed too, because the limit cannot be "
+                   "checked. The weather limit uses your comfortable temperatures and the family limit uses your family's county; "
+                   "their pickers appear under those questions when you switch the limit on.")
+        cols = st.columns(2)
+        for i, d in enumerate(DEALBREAKERS):
+            is_int = isinstance(d["default"], int)
+            with cols[i % 2]:
+                on = st.checkbox(d["text"], key="dbon_" + d["key"], on_change=_db_sync)
+                st.number_input(d["text"], min_value=d["min"] if is_int else float(d["min"]), max_value=d["max"] if is_int else float(d["max"]),
+                                step=d["step"] if is_int else float(d["step"]), key="dbv_" + d["key"], disabled=not on,
+                                label_visibility="collapsed", on_change=_db_sync)
+        st.multiselect("Never rank counties in these states", sorted(df.state.unique()), key="dbstates", on_change=_db_sync)
+        st.button("Clear all dealbreakers", key="db_clear", on_click=_db_clear)
+        if any_on:
+            if core.needs_family() and not ss.family_fips:
+                st.caption("Choose your family's state and county to apply the family distance limit.")
+            else:
+                res = core.compute()
+                st.caption(f"{int(res.db_ok.sum())} of {len(res)} counties pass your dealbreakers: " + "; ".join(core.dealbreaker_summary()) + ".")
+
+
 def _temperature_picker():
     st.slider("Comfortable monthly average temperature (°F)", 30, 95, key="temps", on_change=_temps_changed,
               help="Months whose ten-year average temperature falls in this range count as comfortable.")
@@ -115,6 +158,10 @@ def render():
     ss.temps = (ss.t_low, ss.t_high)
     ss.fam_state = ss.fam_state_sel
     ss.fam_county = ss.family_fips
+    for k in DBY:
+        ss["dbon_" + k] = ss.db_on[k]
+        ss["dbv_" + k] = ss.db_val[k]
+    ss.dbstates = ss.db_states
 
     st.markdown(
         '<div class="hero"><div class="hero-title">Where should a finance graduate live?</div>'
@@ -146,19 +193,21 @@ def render():
         for i, f in enumerate(FACTORS, 1):
             st.radio(f"Q{i}. {f['question']}", list(ANSWERS), horizontal=True, key="q_" + f["key"],
                      format_func=lambda a: ANSWERS[a], on_change=_sync)
-            if f["key"] == "weather" and ss.points["weather"] > 0:
+            if f["key"] == "weather" and (ss.points["weather"] > 0 or ss.db_on["weather"]):
                 _temperature_picker()
-            if f["key"] == "family" and ss.points["family"] > 0:
+            if f["key"] == "family" and core.needs_family():
                 _family_picker(df)
     else:
         st.caption("Give each factor 0 to 10 points. The weights are each factor's points divided by the total points.")
         cols = st.columns(2)
         for i, f in enumerate(FACTORS):
             cols[i % 2].slider(f["label"], 0, 10, key="s_" + f["key"], help=f["what"], on_change=_sync)
-        if ss.points["weather"] > 0:
+        if ss.points["weather"] > 0 or ss.db_on["weather"]:
             _temperature_picker()
-        if ss.points["family"] > 0:
+        if core.needs_family():
             _family_picker(df)
+
+    _dealbreakers(df)
 
     # --- celebrate (sound + balloons the first time) ----------------------------------------------------
     if st.button("Show my best counties", type="primary", key="celebrate"):

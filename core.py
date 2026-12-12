@@ -78,6 +78,20 @@ FKEYS = [f["key"] for f in FACTORS]
 FBY = {f["key"]: f for f in FACTORS}
 DEFAULT_POINTS = {k: 2 for k in FKEYS} | {"family": 0}  # family needs a county, so it starts at 0
 
+# Dealbreakers: hard limits. A county that breaks one is left out of the ranking, whatever its score.
+# op "max": the value must be at most the limit; "min": at least the limit.
+DEALBREAKERS = [
+    dict(key="rent", op="max", default=1500, step=50, min=0, max=6000, text="Rent is at most ($ per month)", short="rent at most ${:,.0f} per month"),
+    dict(key="price_to_income", op="max", default=5.0, step=0.5, min=0.0, max=20.0, text="Home price is at most this many times salary", short="home price at most {:.1f}x salary"),
+    dict(key="cost_of_living", op="max", default=100, step=1, min=80, max=120, text="Cost-of-living index is at most", short="cost of living index at most {:.0f}"),
+    dict(key="real_salary", op="min", default=85000, step=1000, min=50000, max=130000, text="Real salary is at least ($ per year)", short="real salary at least ${:,.0f} per year"),
+    dict(key="job_outlook", op="min", default=0.0, step=1.0, min=-15.0, max=40.0, text="Job growth 2018 to 2023 is at least (%)", short="job growth at least {:.1f}%"),
+    dict(key="weather", op="min", default=6, step=1, min=0, max=12, text="At least this many comfortable months (of 12)", short="at least {:.0f} comfortable months"),
+    dict(key="family", op="max", default=300, step=25, min=0, max=3000, text="Within this many miles of my family", short="within {:,.0f} miles of family"),
+    dict(key="disasters", op="max", default=10, step=1, min=0, max=40, text="At most this many federal disaster declarations since 2015", short="at most {:.0f} disaster declarations since 2015"),
+]
+DBY = {d["key"]: d for d in DEALBREAKERS}
+
 
 @st.cache_data(show_spinner=False)
 def load_data():
@@ -104,9 +118,32 @@ def init_state():
     ss.setdefault("t_high", 80)
     ss.setdefault("family_fips", None)
     ss.setdefault("fam_state_sel", None)
+    ss.setdefault("db_on", {d["key"]: False for d in DEALBREAKERS})  # which dealbreakers are switched on
+    ss.setdefault("db_val", {d["key"]: d["default"] for d in DEALBREAKERS})  # their limits
+    ss.setdefault("db_states", [])  # states the visitor never wants
     ss.setdefault("answered", False)
     ss.setdefault("celebrated", False)
     ss.setdefault("sound_on", True)
+
+
+def active_dealbreakers():
+    """The switched-on limits as a hashable tuple of (factor, op, limit)."""
+    ss = st.session_state
+    return tuple((d["key"], d["op"], float(ss.db_val[d["key"]])) for d in DEALBREAKERS if ss.db_on[d["key"]])
+
+
+def needs_family():
+    ss = st.session_state
+    return ss.points["family"] > 0 or ss.db_on["family"]
+
+
+def dealbreaker_summary():
+    """Plain-language list of the dealbreakers that are on."""
+    ss = st.session_state
+    out = [DBY[k]["short"].format(v) for k, _, v in active_dealbreakers()]
+    if ss.db_states:
+        out.append("not in " + ", ".join(sorted(ss.db_states)))
+    return out
 
 
 def readiness():
@@ -114,9 +151,11 @@ def readiness():
     ss = st.session_state
     if sum(ss.points.values()) == 0:
         return "Every factor is set to 0, so there is nothing to rank yet. Give at least one factor some importance on the first page."
-    if ss.points["family"] > 0 and not ss.family_fips:
-        return ("You said living near family matters, so choose your family's state and county on the first page. "
-                "Until then the ranking cannot measure distance.")
+    if needs_family() and not ss.family_fips:
+        return ("You said living near family matters (or set a distance-to-family dealbreaker), so choose your family's state and "
+                "county on the first page. Until then the ranking cannot measure distance.")
+    if (active_dealbreakers() or ss.db_states) and not compute().eligible.any():
+        return "Your dealbreakers remove every county. Loosen or switch off one of them on the first page."
     return None
 
 
@@ -159,7 +198,7 @@ def percentile_scores(values, direction):
 
 
 @st.cache_data(show_spinner=False)
-def _compute(points_t, t_low, t_high, family_fips):
+def _compute(points_t, t_low, t_high, family_fips, dbs=(), bad_states=()):
     points = dict(points_t)
     df = load_data().copy()
     months = df[MONTHS]
@@ -174,7 +213,23 @@ def _compute(points_t, t_low, t_high, family_fips):
     active = [k for k in FKEYS if points[k] > 0]
     for f in FACTORS:
         df["score_" + f["key"]] = percentile_scores(df[f["col"]], f["direction"])
-    df["eligible"] = df[[FBY[k]["col"] for k in active]].notna().all(axis=1) if active else False
+    has_values = df[[FBY[k]["col"] for k in active]].notna().all(axis=1) if active else pd.Series(False, index=df.index)
+    # Dealbreakers only remove counties from the ranking; they never change a percentile score or a weight.
+    ok = pd.Series(True, index=df.index)
+    fails = pd.Series("", index=df.index)
+    for k, op, limit in dbs:
+        col = FBY[k]["col"]
+        passes = ((df[col] <= limit) if op == "max" else (df[col] >= limit)).fillna(False)  # blank value fails: it cannot be checked
+        fails = fails.where(passes, fails + DBY[k]["short"].format(limit) + "; ")
+        ok &= passes
+    if bad_states:
+        in_bad = df["state"].isin(bad_states)
+        fails = fails.where(~in_bad, fails + "state is on your avoid list; ")
+        ok &= ~in_bad
+    df["values_ok"] = has_values  # has a value for every factor with weight above 0
+    df["db_ok"] = ok
+    df["db_fail"] = fails.str.rstrip("; ")
+    df["eligible"] = has_values & ok
     for k in FKEYS:
         df["part_" + k] = df["score_" + k] * weights[k]  # points this factor adds to the fit score
     df["fit"] = df[["part_" + k for k in active]].sum(axis=1).where(df.eligible)
@@ -186,7 +241,8 @@ def _compute(points_t, t_low, t_high, family_fips):
 def compute():
     """Score every county with the visitor's current answers (stored in session_state)."""
     ss = st.session_state
-    return _compute(tuple(sorted(ss.points.items())), ss.t_low, ss.t_high, ss.family_fips)
+    return _compute(tuple(sorted(ss.points.items())), ss.t_low, ss.t_high, ss.family_fips,
+                    active_dealbreakers(), tuple(sorted(ss.db_states)))
 
 
 def fmt_value(key, v):
@@ -203,6 +259,17 @@ def missing_reason(row):
     """Names the factors (with weight above 0) that are blank for a county."""
     pts = st.session_state.points
     return [FBY[k]["label"] for k in FKEYS if pts[k] > 0 and pd.isna(row[FBY[k]["col"]])]
+
+
+def exclusion_reason(row):
+    """Why a county is not ranked: blank values, or the dealbreakers it breaks."""
+    parts = []
+    blanks = missing_reason(row)
+    if blanks:
+        parts.append("blank value for " + ", ".join(blanks))
+    if not row["db_ok"]:
+        parts.append("breaks your dealbreaker: " + row["db_fail"])
+    return "; ".join(parts)
 
 
 def plot_layout(fig, height=420, legend=False):
@@ -266,5 +333,8 @@ def sidebar_weights():
         note = "<p style='font-size:.8rem;color:#666'>Default weights. Answer the quiz to set your own.</p>"
     else:
         note = ""
+    db = dealbreaker_summary()
+    if db:
+        note += f"<p style='font-size:.8rem;color:#444'><b>Dealbreakers on ({len(db)}):</b> " + "; ".join(db) + "</p>"
     st.sidebar.markdown("<b>Your weights</b>" + rows + note, unsafe_allow_html=True)
     st.sidebar.caption("Weights add up to 100% once any factor is above 0. Change them on the first page.")

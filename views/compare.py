@@ -33,7 +33,7 @@ def render():
     def headline(r):
         if r.eligible:
             return f"{r['fit']:.1f}", f"Rank {int(r['rank'])} of {int(res.eligible.sum())}"
-        return "Not ranked", "blank: " + ", ".join(core.missing_reason(r))
+        return "Not ranked", core.exclusion_reason(r)
     m1, m2 = st.columns(2)
     for col, name, r in ((m1, na, ra), (m2, nb, rb)):
         v, sub = headline(r)

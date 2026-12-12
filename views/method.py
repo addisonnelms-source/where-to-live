@@ -57,6 +57,10 @@ def render():
         "2. **Weighted average.** Fit score = Σ (weight × percentile score) over the factors with weight above 0. "
         "Because the weights add up to 100%, the fit score is also between 0 and 100.\n"
         "3. **Ranking.** Counties are sorted by fit score from highest to lowest; ties are broken alphabetically.\n\n"
+        "**Dealbreakers (optional).** You can set hard limits (for example, rent at most $1,500, or never rank counties in certain states). "
+        "A dealbreaker only removes counties from the ranking. It does not change any weight, any percentile score, or the fit score of the counties that remain, "
+        "and the percentile scores are still measured against all counties in the table. A county with a blank value for a factor you set a limit on is removed too, "
+        "because the limit cannot be checked, and a limit applies even to a factor whose weight is 0.\n\n"
         "Two factors depend on your answers: **comfortable weather** counts the calendar months whose ten-year average temperature falls between "
         f"your two temperatures (now {ss.t_low} to {ss.t_high} °F), and **close to family** is the straight-line distance (great-circle, in miles) "
         "between the centre points of the county and your family's county.")
@@ -74,10 +78,13 @@ def render():
     # ---- 4. caveats ----------------------------------------------------------------------------------
     st.header("4. Caveats")
     left = res[~res.eligible] if ready else res.iloc[0:0]
+    n_blank = int((~left.values_ok).sum()) if len(left) else 0
+    n_db = int((left.values_ok & ~left.db_ok).sum()) if len(left) else 0
     st.markdown(
-        f"- **Counties left out ({len(left)} of {len(res)} right now).** A county is ranked only if it has a value for every factor "
-        "you gave a weight above 0. A blank value would otherwise be treated as 'best' or 'worst' by accident, so the county is left out instead. "
-        "The list below changes when your weights change.\n"
+        f"- **Counties left out ({len(left)} of {len(res)} right now): {n_blank} for blank values and {n_db} by your dealbreakers.** "
+        "A county is ranked only if it has a value for every factor you gave a weight above 0 and breaks none of your dealbreakers. "
+        "A blank value would otherwise be treated as 'best' or 'worst' by accident, so the county is left out instead. "
+        "The list below changes when your weights or dealbreakers change.\n"
         "- **Where the salary and cost-of-living numbers come from.** They come from the course's county table (the course data repository named above). "
         "The course file does not name the original publisher of those two state-level columns, so this site cannot either.\n"
         "- **Salary and cost of living are state-level.** Every county in a state shares the same salary and cost-of-living index, so those factors "
@@ -95,7 +102,7 @@ def render():
         "- **This is a screening tool, not financial advice.** It ranks places on the factors listed; it does not know your job offer, your taste, or your budget.")
     with st.expander(f"Counties left out of the ranking right now ({len(left)})"):
         if left.empty:
-            st.write("None. Every county has a value for every factor you weighted.")
+            st.write("None. Every county has a value for every factor you weighted and passes your dealbreakers.")
         else:
-            lo = pd.DataFrame({"County": left["label"], "Blank for": [", ".join(core.missing_reason(r)) for _, r in left.iterrows()]})
+            lo = pd.DataFrame({"County": left["label"], "Why it is not ranked": [core.exclusion_reason(r) for _, r in left.iterrows()]})
             st.dataframe(lo, hide_index=True, width="stretch")

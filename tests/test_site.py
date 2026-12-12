@@ -130,5 +130,68 @@ for page in ["rankings", "compare", "charts", "map", "method"]:
         at2.run()
         check(f"page '{page}' handles {label} without an error", not at2.exception, [e.value for e in at2.exception])
 
+# ---- dealbreakers ---------------------------------------------------------------------------------------------------
+dpts = tuple(sorted(core.DEFAULT_POINTS.items()))
+base = core._compute(dpts, 55, 80, None)
+db = core._compute(dpts, 55, 80, None, (("rent", "max", 1200.0),), ())
+ranked_db, ranked_base = db[db.eligible], base[base.eligible]
+indep = set(d[(d.rent <= 1200)].fips) & set(ranked_base.fips)
+check("rent dealbreaker keeps exactly the counties with rent <= 1200 (independent filter)", set(ranked_db.fips) == indep, f"{len(indep)} counties")
+check("every ranked county satisfies the rent limit", (ranked_db.rent <= 1200).all())
+m = ranked_db.merge(base[["fips", "fit"] + [c for c in base.columns if c.startswith("score_")]], on="fips", suffixes=("", "_b"))
+check("dealbreakers do not change any survivor's fit score", np.allclose(m.fit, m.fit_b))
+check("dealbreakers do not change any percentile score", all(np.allclose(m["score_" + k], m["score_" + k + "_b"], equal_nan=True) for k in core.FKEYS))
+check("ranks restart at 1 and are consecutive among survivors", ranked_db["rank"].astype(int).tolist() == list(range(1, len(ranked_db) + 1)))
+check("removed counties have a reason that names the rent limit", db[(~db.db_ok) & db.values_ok].db_fail.str.contains("rent").all())
+
+zero_rent = tuple(sorted((core.DEFAULT_POINTS | {"rent": 0}).items()))
+r0 = core._compute(zero_rent, 55, 80, None, (("rent", "max", 99999.0),), ())
+nan_rent = set(d[d.rent.isna()].fips)
+check("a blank value fails a dealbreaker even when that factor's weight is 0", nan_rent and not r0[r0.fips.isin(nan_rent)].eligible.any() and r0[~r0.fips.isin(nan_rent)].eligible.sum() > 0)
+
+st_ = core._compute(dpts, 55, 80, None, (), ("CA", "TX"))
+check("avoid-list states are never ranked", not st_[st_.state.isin(["CA", "TX"]) & st_.eligible].shape[0] and st_.eligible.sum() == base[~base.state.isin(["CA", "TX"])].eligible.sum())
+
+fam = core._compute(dpts, 55, 80, "05007", (("family", "max", 100.0),), ())
+check("family distance dealbreaker works with family weight 0 (within 100 miles of Benton AR)", fam.eligible.any() and (fam[fam.eligible].family_miles <= 100).all() and "05007" in set(fam[fam.eligible].fips))
+wx = core._compute(dpts, 55, 80, None, (("weather", "min", 8.0),), ())
+check("weather dealbreaker keeps only counties with >= 8 comfortable months", wx.eligible.any() and (wx[wx.eligible].comfy_months >= 8).all())
+two = core._compute(dpts, 55, 80, None, (("rent", "max", 1500.0), ("disasters", "max", 5.0), ("job_outlook", "min", 0.0)), ())
+check("several dealbreakers all apply together", (two[two.eligible].rent <= 1500).all() and (two[two.eligible].disasters <= 5).all() and (two[two.eligible].job_outlook >= 0).all() and two.eligible.sum() < base.eligible.sum())
+
+# UI
+at = fresh()
+at.checkbox(key="dbon_rent").check().run()
+at.number_input(key="dbv_rent").set_value(1200).run()
+check("dealbreaker checkbox and limit are saved", at.session_state["db_on"]["rent"] and at.session_state["db_val"]["rent"] == 1200 and not at.exception)
+check("page tells the visitor how many counties pass", any("pass your dealbreakers" in c.value for c in at.caption), "")
+at.multiselect(key="dbstates").set_value(["TX"]).run()
+check("avoid-state list is saved", at.session_state["db_states"] == ["TX"])
+at.button(key="db_clear").click().run()
+check("'Clear all dealbreakers' switches everything off", not any(at.session_state["db_on"].values()) and at.session_state["db_states"] == [] and at.session_state["db_val"]["rent"] == 1500)
+
+at = fresh()
+at.checkbox(key="dbon_family").check().run()
+check("family dealbreaker without a family county asks for one", any("family" in w.value.lower() for w in at.warning) or any("family" in c.value.lower() for c in at.caption))
+check("family picker appears when the family dealbreaker is on", at.selectbox(key="fam_state") is not None)
+
+# over-strict limits: every page copes
+harsh = {"db_on": {d["key"]: (d["key"] == "rent") for d in core.DEALBREAKERS}, "db_val": {d["key"]: d["default"] for d in core.DEALBREAKERS} | {"rent": 0}}
+for page in ["priorities", "rankings", "compare", "charts", "map", "method"]:
+    a2 = AppTest.from_string(f"import core\ncore.init_state()\nfrom views import {page}\n{page}.render()", default_timeout=90)
+    a2.session_state["db_on"], a2.session_state["db_val"] = harsh["db_on"], harsh["db_val"]
+    a2.run()
+    check(f"page '{page}' copes when dealbreakers remove every county", not a2.exception, [e.value for e in a2.exception])
+    if page == "rankings":
+        check("rankings explains that dealbreakers removed every county", any("remove every county" in w.value for w in a2.warning))
+mild = {"db_on": {d["key"]: (d["key"] == "rent") for d in core.DEALBREAKERS}, "db_val": {d["key"]: d["default"] for d in core.DEALBREAKERS} | {"rent": 1200}}
+for page in ["rankings", "compare", "charts", "map", "method"]:
+    a3 = AppTest.from_string(f"import core\ncore.init_state()\nfrom views import {page}\n{page}.render()", default_timeout=90)
+    a3.session_state["db_on"], a3.session_state["db_val"] = mild["db_on"], mild["db_val"]
+    a3.run()
+    check(f"page '{page}' runs with a dealbreaker on", not a3.exception, [e.value for e in a3.exception])
+    if page == "rankings":
+        check("rankings shows the active dealbreaker", any("Dealbreakers on" in i.value for i in a3.info))
+
 print(f"\n{sum(ok)} of {len(ok)} checks passed")
 sys.exit(0 if all(ok) else 1)

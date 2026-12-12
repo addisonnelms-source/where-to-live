@@ -24,6 +24,9 @@ def render():
         return
     res = core.compute()
     ranked = res[res.eligible]
+    db = core.dealbreaker_summary()
+    if db:
+        st.info(f"Dealbreakers on: {'; '.join(db)}. Counties that break one are not ranked.")
     st.write("Counties ordered by fit score, the weighted average of the percentile scores of the factors you care about. "
              "A score of 100 would mean best in every factor you weighted.")
 
@@ -45,8 +48,8 @@ def render():
         cfg[f["axis"]] = st.column_config.NumberColumn(f["axis"], format=fmt, help=f["what"])
     st.dataframe(t[show], hide_index=True, width="stretch", column_config=cfg, height=min(40 + 35 * len(t), 700))
     st.caption(f"Showing {len(t)} of {len(ranked)} ranked counties. Only factors with a weight above zero are shown as columns. "
-               f"{len(res) - len(ranked)} counties are left out because they have a blank value for a factor you weighted "
-               "(see How this works for the list).")
+               f"{len(res) - len(ranked)} counties are not ranked: a blank value for a factor you weighted, or a dealbreaker "
+               "(see How this works for the list and the reason for each).")
     st.download_button("Download the full ranking (CSV)", ranking_table(ranked).to_csv(index=False).encode(),
                        "where_to_live_ranking.csv", "text/csv")
 
