@@ -164,7 +164,7 @@ def render():
     ss.dbstates = ss.db_states
 
     st.markdown(
-        '<div class="hero"><div class="hero-title">Where should a finance graduate live?</div>'
+        '<div class="hero"><div class="hero-eyebrow">★ Series 2026 · 795 counties ★</div><div class="hero-title">Where should a finance graduate live?</div>'
         "<p>Tell us what matters to you. We rank 795 US counties by how well each one fits your answers, "
         "then let you compare any two side by side.</p></div>", unsafe_allow_html=True)
     st.markdown(core.ticker_html(), unsafe_allow_html=True)
@@ -228,7 +228,7 @@ def render():
         st.warning("Every factor is 0. Raise at least one answer to get a ranking.")
     fig = go.Figure(go.Bar(
         x=[w[k] * 100 for k in FKEYS][::-1], y=[FBY[k]["label"] for k in FKEYS][::-1], orientation="h",
-        marker_color=[FBY[k]["color"] for k in FKEYS][::-1], width=0.55,
+        marker_color=core.COLORS[0], width=0.55,
         text=[f"{w[k] * 100:.1f}%" for k in FKEYS][::-1], textposition="outside", cliponaxis=False,
         hovertemplate="%{y}: %{x:.1f}% of the total weight<extra></extra>"))
     fig.update_xaxes(title="Weight (% of total, adds to 100% when any factor is above 0)",

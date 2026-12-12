@@ -6,7 +6,7 @@ import streamlit as st
 import core
 from core import FACTORS, FBY, FKEYS
 
-A_COLOR, B_COLOR = "#257de0", "#f47230"
+A_COLOR, B_COLOR = core.COLORS[0], core.COLORS[1]  # bill green and gold
 
 
 def _use_top_two():
@@ -100,7 +100,7 @@ def render():
     fig2 = go.Figure()
     for k in active:
         fig2.add_bar(y=[na, nb], x=[ra["part_" + k], rb["part_" + k]], orientation="h", name=FBY[k]["label"],
-                     marker_color=FBY[k]["color"], marker_line=dict(color="#ffffff", width=2),
+                     marker_color=FBY[k]["color"], marker_line=dict(color="#f7f4e6", width=2),
                      hovertemplate=FBY[k]["label"] + ": %{x:.1f} points<extra></extra>")
     fig2.update_layout(barmode="stack", title="What builds each county's fit score (points from each factor)")
     fig2.update_xaxes(title="Fit score points (sum of percentile score x weight)")

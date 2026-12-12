@@ -6,8 +6,8 @@ import streamlit as st
 import core
 import rentbuy as rb
 
-RENT_COLOR, BUY_COLOR = "#f47230", "#257de0"
-OWN_PARTS = ["#0f4a96", "#2370cd", "#6aabf1", "#b6d5f8"]  # one blue hue, dark to light: the parts of the cost of owning
+RENT_COLOR, BUY_COLOR = core.COLORS[1], core.COLORS[0]  # gold for rent, bill green for buying
+OWN_PARTS = ["#0b4426", "#1b7a43", "#55b676", "#b4e3bf"]  # one green hue, dark to light: the parts of the cost of owning
 
 # key, label, minimum, maximum, step, help
 SPEC = [
@@ -100,7 +100,7 @@ def render():
     # monthly cost chart
     fig = go.Figure()
     for (name, v), color in zip(r["parts"].items(), OWN_PARTS):
-        fig.add_bar(x=["Own"], y=[v], name=name, marker_color=color, marker_line=dict(color="#ffffff", width=2),
+        fig.add_bar(x=["Own"], y=[v], name=name, marker_color=color, marker_line=dict(color="#f7f4e6", width=2),
                     hovertemplate=name + ": $%{y:,.0f} per month<extra></extra>")
     fig.add_bar(x=["Rent"], y=[r["rent_monthly"]], name="Rent", marker_color=RENT_COLOR,
                 hovertemplate="Rent: $%{y:,.0f} per month<extra></extra>")
@@ -117,7 +117,7 @@ def render():
     fig2.add_vline(x=a.years, line=dict(color="#666666", width=1, dash="dot"), annotation_text="your stay",
                    annotation_position="top left")
     fig2.update_layout(title="Total cost over time")
-    fig2.update_xaxes(title="Years", dtick=5)
+    fig2.update_xaxes(title="Years", dtick=5, range=[0, rb.MAX_YEARS])
     fig2.update_yaxes(title="Dollars spent so far", tickprefix="$", tickformat=",")
     core.plot_layout(fig2, 420, legend=True).update_layout(legend=dict(orientation="h", y=-0.25))
     c1, c2 = st.columns(2)
@@ -151,7 +151,7 @@ def render():
     # ---- the mortgage rate ---------------------------------------------------------------------------------
     st.subheader("5. Mortgage rates over time")
     m = core.load_mortgage()
-    fig3 = go.Figure(go.Scatter(x=m.date, y=m.rate, mode="lines", line=dict(color="#1b7a43", width=2),
+    fig3 = go.Figure(go.Scatter(x=m.date, y=m.rate, mode="lines", line=dict(color=core.COLORS[0], width=2),
                                 hovertemplate="%{x|%b %d, %Y}: %{y:.2f}%<extra></extra>"))
     fig3.add_hline(y=a.rate, line=dict(color="#666666", width=1, dash="dot"), annotation_text="rate you are assuming", annotation_position="top left")
     fig3.update_layout(title="30-year fixed mortgage rate, weekly average")

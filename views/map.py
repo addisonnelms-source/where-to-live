@@ -20,7 +20,7 @@ def render():
                          scope="usa", hover_name="label", hover_data={"lat": False, "lon": False, "fit": ":.1f", "rank": True},
                          labels={"fit": "Fit score", "rank": "Rank"})
     fig.update_traces(marker=dict(size=9 if n <= 50 else 7, line=dict(color="#3d5245", width=0.5)))
-    fig.update_geos(showlakes=False, landcolor="#f4f4f4", subunitcolor="#cfcfcf", bgcolor="rgba(0,0,0,0)")
+    fig.update_geos(showlakes=False, landcolor="#efecd8", subunitcolor="#c9cdb3", bgcolor="rgba(0,0,0,0)")
     fig.update_layout(coloraxis_colorbar=dict(title="Fit score (0-100)"))
     core.plot_layout(fig, 560).update_layout(title="Fit score by county centre", margin=dict(l=0, r=0, t=50, b=0))
     st.plotly_chart(fig, width="stretch")

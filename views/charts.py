@@ -34,7 +34,7 @@ def render():
     fig2 = go.Figure()
     for k in active:
         fig2.add_bar(y=top["name"], x=top["part_" + k], orientation="h", name=FBY[k]["label"], marker_color=FBY[k]["color"],
-                     marker_line=dict(color="#ffffff", width=2),
+                     marker_line=dict(color="#f7f4e6", width=2),
                      hovertemplate="%{y}<br>" + FBY[k]["label"] + ": %{x:.1f} points<extra></extra>")
     fig2.update_layout(barmode="stack")
     fig2.update_yaxes(autorange="reversed")

@@ -18,7 +18,10 @@ DATA_DIR = Path(__file__).parent / "data"  # relative to this file, never a lapt
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 # Fixed colour per factor (validated categorical order), so a factor keeps its colour on every chart.
-COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+# Banknote palette, in fixed order: bill green, gold, teal, lime, copper, ink blue, treasury-seal red, violet.
+COLORS = ["#0b7a3e", "#d9a400", "#1f9fb0", "#8cc63f", "#c4671b", "#3a5fc4", "#b8323f", "#7b5ea7"]
+GOLD_DARK = "#8a6d0b"  # gold that is readable as text on cream (contrast 4.5+)
+CREAM, MINT = "#f7f4e6", "#e7efdc"
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
 # One-hue green ramp, light to dark, in even perceptual steps. Used for every "fit score" colour scale.
 GREEN_RAMP = ["#dcf3e0", "#b4e3bf", "#86cf9b", "#55b676", "#2f9a58", "#1b7a43", "#115e33", "#0b4426"]
@@ -331,49 +334,71 @@ def exclusion_reason(row):
 def plot_layout(fig, height=420, legend=False):
     fig.update_layout(
         height=height, margin=dict(l=10, r=10, t=50, b=10), plot_bgcolor="rgba(0,0,0,0)",
-        paper_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", color="#191919", size=13),
-        title=dict(font=dict(family="Fraunces, serif", size=18)), showlegend=legend,
+        paper_bgcolor="rgba(0,0,0,0)", font=dict(family="Inter, sans-serif", color="#14261b", size=13),
+        title=dict(font=dict(family="Fraunces, serif", size=18, color="#0b4426")), showlegend=legend,
         hoverlabel=dict(font_size=13),
     )
-    fig.update_xaxes(gridcolor="#e6e6e6", zeroline=False)
-    fig.update_yaxes(gridcolor="#e6e6e6", zeroline=False)
+    fig.update_xaxes(gridcolor="#dfe3cf", zeroline=False)
+    fig.update_yaxes(gridcolor="#dfe3cf", zeroline=False)
     return fig
 
 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
-:root { --green-900:#0a3d24; --green-800:#0b4426; --green-700:#115e33; --green-600:#1b7a43; --green-100:#dcf3e0;
-        --gold:#c9a227; --gold-soft:#f2c94c; --ink:#14261b; --paper:#fbfdf9; --mist:#eef6ef; }
+:root { --green-900:#0a3d24; --green-800:#0b4426; --green-700:#115e33; --green-600:#1b7a43; --bill:#2f6b3c; --gold:#c9a227; --gold-soft:#f2c94c;
+        --ink:#14261b; --cream:#f7f4e6; --mint:#e7efdc; --rule:#cfd8b8; }
 html, body, .stApp, .stApp :is(p, li, label, div, a, button, input, textarea, td, th, span):not([data-testid="stIconMaterial"]):not([class*="material"]) { font-family: 'Inter', sans-serif; }
 h1, h2, h3, .hero-title, .pick-name { font-family: 'Fraunces', serif !important; letter-spacing: -0.01em; }
-h1, h2, h3 { color: var(--green-800); }
+h1 { color: var(--green-800); border-bottom: 3px double var(--gold); padding-bottom: .35rem; }
+h2, h3 { color: var(--green-800); }
+h2::after { content: ""; display: block; width: 3.2rem; height: 3px; background: var(--gold); margin-top: .3rem; border-radius: 2px; }
 .block-container { padding-top: 2rem; max-width: 1150px; }
-section[data-testid="stSidebar"] { border-right: 3px solid var(--gold); }
+section[data-testid="stSidebar"] { border-right: 3px double var(--gold); }
+section[data-testid="stSidebar"] { background-image: repeating-linear-gradient(135deg, rgba(27,122,67,.05) 0 2px, transparent 2px 9px); }
 
-/* hero banner: deep money green with a gold rule and a dollar-sign watermark */
-.hero { background: linear-gradient(120deg, var(--green-900) 0%, var(--green-700) 58%, var(--green-600) 100%); color: #fff;
-  border-radius: 18px 18px 0 0; padding: 2rem 2.2rem; border-bottom: 4px solid var(--gold); animation: rise .7s ease both;
-  position: relative; overflow: hidden; }
-.hero::before { content: "$"; position: absolute; right: 2.2rem; top: -2.6rem; font-family: 'Fraunces', serif; font-weight: 700;
-  font-size: 15rem; line-height: 1; color: rgba(242, 201, 76, .14); pointer-events: none; animation: float 8s ease-in-out infinite; }
-.hero::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; height: 260px;
-  border-radius: 50%; border: 3px solid rgba(242, 201, 76, .22); animation: float 9s ease-in-out infinite reverse; }
+/* big numbers read like figures on a bill */
+[data-testid="stMetricValue"] { font-family: 'Fraunces', serif !important; color: var(--green-700); }
+[data-testid="stMetricLabel"] p { color: #4a5c50; text-transform: uppercase; letter-spacing: .05em; font-size: .75rem; font-weight: 600; }
+/* buttons: green with a gold edge on hover */
+.stButton > button, .stDownloadButton > button { border: 1px solid #9db58a; border-radius: 10px; transition: all .15s; }
+.stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--gold); color: var(--green-800); box-shadow: 0 0 0 2px rgba(201,162,39,.35); }
+.stButton > button[kind="primary"] { background: var(--green-600); color: #fff; border-color: var(--green-700); }
+.stButton > button[kind="primary"]:hover { background: var(--green-700); color: #fff; }
+/* notices: info boxes become money-green, success stays green; warnings keep their own colour */
+div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) { background: var(--mint); border-left: 4px solid var(--green-600); }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentInfo"]) * { color: var(--ink); }
+div[data-testid="stAlert"]:has([data-testid="stAlertContentSuccess"]) { background: #dcf0d6; border-left: 4px solid var(--green-700); }
+div[data-testid="stExpander"] details { border-color: var(--rule); background: rgba(255,255,255,.45); }
+
+/* hero banner: a banknote. Dollar-bill green, engraved ring pattern, double border, gold rule, dollar-sign watermark */
+.hero { background:
+    repeating-radial-gradient(circle at 82% 38%, rgba(255,255,255,.07) 0 2px, transparent 2px 11px),
+    linear-gradient(120deg, #1c4a2a 0%, var(--bill) 55%, #3f8350 100%);
+  color: #fff; border-radius: 16px 16px 0 0; padding: 1.5rem 2.2rem 1.9rem; border-bottom: 4px solid var(--gold);
+  animation: rise .7s ease both; position: relative; overflow: hidden; box-shadow: inset 0 0 0 3px rgba(247,244,230,.55), inset 0 0 0 7px rgba(201,162,39,.55); }
+.hero > * { position: relative; }
+.hero::before { content: "$"; position: absolute; right: 2.4rem; top: -2.2rem; font-family: 'Fraunces', serif; font-weight: 700;
+  font-size: 15rem; line-height: 1; color: rgba(247, 244, 230, .16); pointer-events: none; animation: float 8s ease-in-out infinite; }
+.hero-eyebrow { font-size: .72rem; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-soft); font-weight: 600; margin: .6rem 0 .5rem 0; }
 .hero-title { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .5rem 0; color: #fff; }
-.hero p { font-size: 1.05rem; margin: 0; max-width: 46rem; opacity: .95; position: relative; }
+.hero p { font-size: 1.05rem; margin: 0; max-width: 46rem; opacity: .96; }
 
 /* stock-ticker strip of the visitor's best matches */
-.ticker { background: #072b19; color: #e8f5ec; overflow: hidden; white-space: nowrap; border-radius: 0 0 18px 18px;
+.ticker { background: #0d2a18; color: #eaf3e2; overflow: hidden; white-space: nowrap; border-radius: 0 0 16px 16px;
   margin-bottom: 1.4rem; padding: .55rem 0; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9rem; }
 .ticker-track { display: inline-block; padding-left: 100%; animation: tick 55s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
-.ticker .up { color: #7fe3a0; font-weight: 600; } .ticker .sep { color: var(--gold-soft); padding: 0 1.2rem; }
+.ticker .up { color: #8be3a3; font-weight: 600; } .ticker .sep { color: var(--gold-soft); padding: 0 1.2rem; }
 .ticker .px { color: var(--gold-soft); font-weight: 600; }
 
-.pick { border: 1px solid #b4e3bf; border-top: 4px solid var(--gold); background: var(--mist); border-radius: 14px; padding: 1.1rem 1.3rem;
-  animation: pop .6s ease both; transition: transform .2s, box-shadow .2s; height: 100%; }
-.pick:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(17, 94, 51, .2); }
-.pick .rank { color: var(--green-700); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+/* match cards look like bills: cream paper, double green border, gold top rule */
+.pick { border: 3px double #6f9a76; border-top: 5px solid var(--gold); background: var(--cream); border-radius: 12px; padding: 1.1rem 1.3rem;
+  animation: pop .6s ease both; transition: transform .2s, box-shadow .2s; height: 100%; position: relative; overflow: hidden; }
+.pick::after { content: "$"; position: absolute; right: .6rem; bottom: -1.2rem; font-family: 'Fraunces', serif; font-weight: 700; font-size: 6rem;
+  color: rgba(27, 122, 67, .10); pointer-events: none; }
+.pick:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(17, 94, 51, .22); }
+.pick .rank { color: var(--gold-text, #8a6d0b); font-weight: 600; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
 .pick-name { font-size: 1.35rem; font-weight: 700; margin: .15rem 0; color: var(--green-900); }
 .pick .meta { color: #4a5c50; font-size: .9rem; }
 .pick .score { font-size: 2.1rem; font-weight: 600; color: var(--green-700); font-family: 'Fraunces', serif; }
@@ -382,9 +407,9 @@ section[data-testid="stSidebar"] { border-right: 3px solid var(--gold); }
 @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
 @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
-@media (prefers-reduced-motion: reduce) { .hero, .hero::before, .hero::after, .pick, .ticker-track { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hero, .hero::before, .pick, .ticker-track { animation: none !important; } }
 .wrow { display: flex; align-items: center; gap: .5rem; font-size: .85rem; margin: .2rem 0; }
-.wrow .name { width: 7.6rem; } .wrow .bar { flex: 1; background: #dfeae2; border-radius: 4px; height: 8px; }
+.wrow .name { width: 7.6rem; } .wrow .bar { flex: 1; background: #d5ddc2; border-radius: 4px; height: 8px; }
 .wrow .fill { height: 8px; border-radius: 4px; } .wrow .pct { width: 3.2rem; text-align: right; font-weight: 600; }
 </style>
 """
@@ -413,7 +438,7 @@ def sidebar_weights():
     w = weights_from_points(pts)
     rows = "".join(
         f'<div class="wrow"><span class="name">{f["label"]}</span><span class="bar"><div class="fill" '
-        f'style="width:{w[f["key"]] * 100:.0f}%;background:{f["color"]}"></div></span>'
+        f'style="width:{w[f["key"]] * 100:.0f}%;background:#1b7a43"></div></span>'
         f'<span class="pct">{w[f["key"]] * 100:.1f}%</span></div>' for f in FACTORS)
     if sum(pts.values()) == 0:
         note = "<p style='font-size:.8rem;color:#b3261e'>Every factor is 0. Raise at least one.</p>"
