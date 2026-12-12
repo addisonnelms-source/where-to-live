@@ -193,5 +193,41 @@ for page in ["rankings", "compare", "charts", "map", "method"]:
     if page == "rankings":
         check("rankings shows the active dealbreaker", any("Dealbreakers on" in i.value for i in a3.info))
 
+# ---- compare page pickers ------------------------------------------------------------------------------------------------------
+CMP = "import core\ncore.init_state()\nfrom views import compare\ncompare.render()"
+c = AppTest.from_string(CMP, default_timeout=90).run()
+top2 = base[base.eligible].fips.tolist()[:2]
+check("compare starts on the visitor's top two counties", [c.session_state["cmp_a"], c.session_state["cmp_b"]] == top2 and not c.exception)
+check("each side has a state box and a county box", all(c.selectbox(key=k) is not None for k in ["cmp_a_state", "cmp_a_county", "cmp_b_state", "cmp_b_county"]))
+c.selectbox(key="cmp_a_state").set_value("TX").run()
+best_tx = base[(base.state == "TX") & base.eligible].fips.iloc[0]
+check("choosing a state selects its best-ranked county", c.session_state["cmp_a"] == best_tx, c.session_state["cmp_a"])
+opts = c.selectbox(key="cmp_a_county").options
+tx = base[base.state == "TX"]
+check("county list has exactly the state's counties, alphabetical", len(opts) == len(tx) and opts == sorted(opts), f"{len(opts)} of {len(tx)}")
+check("every county in the list shows its rank or 'not ranked'", all(("(rank " in o) or ("not ranked" in o) for o in opts))
+bex = tx[tx.fips == "48029"].iloc[0]
+check("rank shown for a county matches the ranking (Bexar TX)", f"Bexar County (rank {int(bex['rank'])})" in opts, f"rank {bex['rank']}")
+c.selectbox(key="cmp_a_county").set_value("48201").run()
+check("choosing a county (Harris TX) sets side A", c.session_state["cmp_a"] == "48201" and not c.exception)
+c.selectbox(key="cmp_b_state").set_value("AR").run()
+c.selectbox(key="cmp_b_county").set_value("05007").run()
+check("side B set to Benton AR; table has both names", c.session_state["cmp_b"] == "05007" and any("Harris County, TX" in str(t.value.columns.tolist()) for t in c.dataframe) and any("Benton County, AR" in str(t.value.columns.tolist()) for t in c.dataframe))
+c.button[1].click().run()
+check("swap A and B", c.session_state["cmp_a"] == "05007" and c.session_state["cmp_b"] == "48201")
+c.button[0].click().run()
+check("'Use my top two matches' resets to the ranking's top two", [c.session_state["cmp_a"], c.session_state["cmp_b"]] == top2)
+c.selectbox(key="cmp_b_state").set_value(base[base.fips == top2[0]].state.iloc[0]).run()
+c.selectbox(key="cmp_b_county").set_value(top2[0]).run()
+check("same county on both sides gives a warning, not an error", any("different counties" in w.value for w in c.warning) and not c.exception)
+c = AppTest.from_string(CMP, default_timeout=90)
+c.session_state["points"] = {k: 0 for k in core.FKEYS} | {"rent": 2}
+c.session_state["db_on"] = {d["key"]: d["key"] == "rent" for d in core.DEALBREAKERS}
+c.session_state["db_val"] = {d["key"]: d["default"] for d in core.DEALBREAKERS} | {"rent": 1000}
+c.run()
+check("compare works when few counties are ranked (dealbreakers on)", not c.exception)
+c.selectbox(key="cmp_a_state").set_value("CA").run()
+check("a state with no ranked county still selects a county (not ranked)", c.session_state["cmp_a"] in set(d[d.state == "CA"].fips) and not c.exception)
+
 print(f"\n{sum(ok)} of {len(ok)} checks passed")
 sys.exit(0 if all(ok) else 1)

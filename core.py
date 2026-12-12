@@ -121,6 +121,8 @@ def init_state():
     ss.setdefault("db_on", {d["key"]: False for d in DEALBREAKERS})  # which dealbreakers are switched on
     ss.setdefault("db_val", {d["key"]: d["default"] for d in DEALBREAKERS})  # their limits
     ss.setdefault("db_states", [])  # states the visitor never wants
+    ss.setdefault("cmp_a", None)  # FIPS codes of the two counties on the Compare page
+    ss.setdefault("cmp_b", None)
     ss.setdefault("answered", False)
     ss.setdefault("celebrated", False)
     ss.setdefault("sound_on", True)

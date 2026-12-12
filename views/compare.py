@@ -9,6 +9,36 @@ from core import FACTORS, FBY, FKEYS
 A_COLOR, B_COLOR = "#257de0", "#f47230"
 
 
+def _best_in_state(state):
+    """The best-ranked county of a state (or its first county alphabetically if none is ranked)."""
+    sub = core.compute()
+    sub = sub[sub.state == state]
+    ranked = sub[sub.eligible]
+    return (ranked if len(ranked) else sub.sort_values("county")).fips.iloc[0]
+
+
+def _state_changed(slot):
+    ss = st.session_state
+    ss["cmp_" + slot] = _best_in_state(ss[f"cmp_{slot}_state"])
+
+
+def _county_changed(slot):
+    ss = st.session_state
+    ss["cmp_" + slot] = ss[f"cmp_{slot}_county"]
+
+
+def _use_top_two():
+    ranked = core.compute()
+    ranked = ranked[ranked.eligible]
+    if len(ranked) > 1:
+        st.session_state.cmp_a, st.session_state.cmp_b = ranked.fips.iloc[0], ranked.fips.iloc[1]
+
+
+def _swap():
+    ss = st.session_state
+    ss.cmp_a, ss.cmp_b = ss.cmp_b, ss.cmp_a
+
+
 def render():
     ss = st.session_state
     st.title("Compare two counties")
@@ -17,12 +47,32 @@ def render():
     res = core.compute().set_index("fips", drop=False)
     st.write("Pick two counties to see every factor side by side. The better value in each row is marked with a check.")
 
-    options = res.sort_values("label").fips.tolist()
+    # Starting point: the visitor's two best matches (they can change both counties below).
     ranked = res[res.eligible]
-    d1, d2 = (ranked.fips.iloc[0], ranked.fips.iloc[1]) if len(ranked) > 1 else (options[0], options[1])
-    c1, c2 = st.columns(2)
-    a = c1.selectbox("County A", options, index=options.index(d1), format_func=lambda x: res.loc[x, "label"], key="cmp_a")
-    b = c2.selectbox("County B", options, index=options.index(d2), format_func=lambda x: res.loc[x, "label"], key="cmp_b")
+    if ss.cmp_a not in res.index or ss.cmp_b not in res.index:
+        first, second = (ranked.fips.iloc[0], ranked.fips.iloc[1]) if len(ranked) > 1 else (res.fips.iloc[0], res.fips.iloc[1])
+        ss.cmp_a, ss.cmp_b = first, second
+
+    states = sorted(res.state.unique())
+    cols = st.columns(2)
+    for col, slot, title in ((cols[0], "a", "County A"), (cols[1], "b", "County B")):
+        fips = ss["cmp_" + slot]
+        state = res.loc[fips, "state"]
+        sub = res[res.state == state].sort_values("county")
+        names = {f: f"{r['county']} (rank {int(r['rank'])})" if r.eligible else f"{r['county']} (not ranked)" for f, r in sub.iterrows()}
+        ss[f"cmp_{slot}_state"], ss[f"cmp_{slot}_county"] = state, fips  # widgets are views of the stored choice
+        with col:
+            st.markdown(f"**{title}**")
+            c1, c2 = st.columns([1, 3])
+            c1.selectbox("State", states, key=f"cmp_{slot}_state", on_change=_state_changed, args=(slot,))
+            c2.selectbox("County (type to search)", list(names), key=f"cmp_{slot}_county", format_func=lambda f, n=names: n[f],
+                         on_change=_county_changed, args=(slot,))
+    b1, b2 = st.columns(2)
+    b1.button("Use my top two matches", on_click=_use_top_two, width="stretch")
+    b2.button("Swap A and B", on_click=_swap, width="stretch")
+    st.caption("Choosing a state picks its best-ranked county; then choose any other county from that state's list. "
+               "Each county shows its rank under your current weights.")
+    a, b = ss.cmp_a, ss.cmp_b
     if a == b:
         st.warning("Pick two different counties to compare.")
         return
