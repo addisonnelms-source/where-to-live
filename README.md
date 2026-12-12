@@ -4,7 +4,7 @@ A Streamlit website that ranks 795 US counties by how well each fits what a visi
 
 **Live site:** https://where-to-live-addison-n.streamlit.app
 
-**Pages:** Find my county (quiz or sliders with live weights, a one-click "set every factor to 0" switch, presets, optional dealbreaker limits, a state-then-county family picker, and an optional chime), Rankings, Compare, Charts, Map, How this works.
+**Pages:** Find my county (quiz or sliders with live weights, a one-click "set every factor to 0" switch, presets, optional dealbreaker limits, a state-then-county family picker, and an optional chime), Rankings, Compare (state-then-county pickers), Rent vs. buy (cost of renting vs. owning with adjustable assumptions), Charts, Map, How this works. Green money theme with a ticker of your best matches.
 
 ## How it works in one paragraph
 The visitor rates eight factors (real salary, home price vs. salary, cost of living, rent, job outlook, comfortable weather, closeness to family, disaster risk). Each rating becomes a weight (a factor's points divided by the total). Every county gets a 0 to 100 percentile score on each factor, and the **fit score** is the weighted average of those scores. The full method, every source and date, and the caveats are on the *How this works* page.
@@ -26,4 +26,4 @@ streamlit run app.py
 ```
 
 ## Sources
-Zillow Observed Rent Index (Sep 2026) and Home Value Index (Dec 2025); USDA Economic Research Service employment data (2018 to 2023); NOAA NCEI nClimDiv county temperatures (2015 to 2024); U.S. Census Bureau 2025 county gazetteer; FEMA OpenFEMA disaster declarations (2015 to Oct 2026); course county table (state salary and cost-of-living index).
+Zillow Observed Rent Index (Sep 2026) and Home Value Index (Dec 2025); USDA Economic Research Service employment data (2018 to 2023); NOAA NCEI nClimDiv county temperatures (2015 to 2024); U.S. Census Bureau 2025 county gazetteer; FEMA OpenFEMA disaster declarations (2015 to Oct 2026); course county table (state salary and cost-of-living index); FRED MORTGAGE30US 30-year mortgage rate (Rent vs. buy page only).

@@ -3,6 +3,7 @@ import pandas as pd
 import streamlit as st
 
 import core
+import rentbuy
 from core import ANSWERS, FACTORS, FBY, FKEYS
 
 
@@ -106,3 +107,35 @@ def render():
         else:
             lo = pd.DataFrame({"County": left["label"], "Why it is not ranked": [core.exclusion_reason(r) for _, r in left.iterrows()]})
             st.dataframe(lo, hide_index=True, width="stretch")
+
+    # ---- 5. rent vs. buy (extra page) -----------------------------------------------------------------------
+    st.header("5. The Rent vs. buy page")
+    rate, rate_date = core.latest_rate()
+    d = rentbuy.Assumptions(rate=rate)
+    st.write("This extra page does not affect the ranking or the fit score. It compares the cost of renting and of buying in one county.")
+    st.markdown(
+        "**Data it uses.** The county's typical home value (Zillow Home Value Index, Dec 2025, from the county table), the county's typical rent "
+        f"(Zillow Observed Rent Index, Sep 2026), and the 30-year fixed mortgage rate (Federal Reserve Bank of St. Louis, FRED series MORTGAGE30US, "
+        f"week of {rate_date:%b %d, %Y}, {rate:.2f}%).")
+    st.markdown(
+        "**How it works.** For each year from 1 to 30:\n"
+        "- **Cost of renting** = all the rent paid so far, with the rent rising by the rent-growth assumption each year.\n"
+        "- **Cost of buying** = down payment + buying costs + every mortgage payment + property tax + insurance + maintenance, "
+        "minus what the sale brings in (sale price − loan balance − selling costs), plus what the down payment and buying costs "
+        "could have earned if invested instead. Tax, insurance and maintenance are a percentage of the home's value that year, and the home's value grows at the price-growth assumption.\n"
+        "- **Monthly payment** = loan × r ÷ (1 − (1 + r)^−n), where r is the monthly rate and n the number of payments.\n"
+        "- **Break-even** = the first year in which buying has cost no more than renting. **Price-to-rent ratio** = home value ÷ (12 × monthly rent).")
+    assumptions = pd.DataFrame([
+        ("Down payment", f"{d.down_pct:.0f}% of price"), ("Mortgage rate", f"{d.rate:.2f}% (latest FRED value)"), ("Loan term", f"{d.term} years"),
+        ("Property tax", f"{d.tax_pct:.2f}% of home value per year"), ("Home insurance", f"{d.ins_pct:.2f}% of home value per year"),
+        ("Maintenance and repairs", f"{d.maint_pct:.1f}% of home value per year"), ("Buying costs", f"{d.close_pct:.1f}% of price"),
+        ("Selling costs", f"{d.sell_pct:.1f}% of sale price"), ("Home price growth", f"{d.appr_pct:.1f}% per year"),
+        ("Rent growth", f"{d.rent_growth_pct:.1f}% per year"), ("Return on cash if invested instead", f"{d.invest_pct:.1f}% per year"),
+        ("How long you stay", f"{d.years} years")], columns=["Assumption", "Starting value (you can change every one)"])
+    st.table(assumptions.set_index("Assumption"))
+    st.markdown(
+        "**Caveats.** Everything in the table above except the mortgage rate is an assumption (a common rule of thumb), not county data: real property-tax, insurance "
+        "and appreciation rates differ a lot between counties. The page ignores income-tax effects (such as the mortgage-interest deduction), mortgage insurance "
+        "on small down payments, HOA fees, and moving costs, and it does not invest the monthly difference between renting and owning. "
+        "The home value is a county-wide typical value and the rent is a typical rent across all rental homes, so one specific home or apartment will differ. "
+        "The salary share uses the state-level salary in the county table, before tax.")

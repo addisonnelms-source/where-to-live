@@ -102,10 +102,19 @@ bt = monthly[monthly.fips == BENTON][months].iloc[0].tolist()
 print(f"  Benton County monthly average temperatures (F): {bt}")
 df = df.drop(columns="has_temp")
 
-# 7. Save
+# 7. Mortgage rate for the Rent vs. Buy page: FRED weekly 30-year fixed average, 2016 onward
+m = pd.read_csv(RAW / "MORTGAGE30US_2026-10-22.csv", dtype=str)
+m.columns = ["date", "rate"]
+m["rate"] = pd.to_numeric(m["rate"], errors="coerce")  # FRED marks a missing week with "."
+m = m.dropna()
+m = m[m["date"] >= "2016-01-01"]
+m.to_csv(OUT / "mortgage_rate.csv", index=False)
+print(f"  Mortgage rate (FRED MORTGAGE30US)  {len(m)} weekly values, latest {m.date.iloc[-1]} = {m.rate.iloc[-1]}%")
+
+# 8. Save
 cols = ["fips", "county", "state", "metro", "label", "real_salary", "price_to_income",
         "cost_of_living", "home_value", "salary", "years_to_buy", "rent", "job_outlook",
         "disasters", "lat", "lon"]
 df[cols].to_csv(OUT / "county_factors.csv", index=False)
 monthly.to_csv(OUT / "county_monthly_temp.csv", index=False)
-print(f"\nSaved data/county_factors.csv ({len(df)} rows) and data/county_monthly_temp.csv ({len(monthly)} rows)")
+print(f"\nSaved data/county_factors.csv ({len(df)} rows), data/county_monthly_temp.csv ({len(monthly)} rows), data/mortgage_rate.csv ({len(m)} rows)")

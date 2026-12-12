@@ -167,6 +167,7 @@ def render():
         '<div class="hero"><div class="hero-title">Where should a finance graduate live?</div>'
         "<p>Tell us what matters to you. We rank 795 US counties by how well each one fits your answers, "
         "then let you compare any two side by side.</p></div>", unsafe_allow_html=True)
+    st.markdown(core.ticker_html(), unsafe_allow_html=True)
 
     st.subheader("1. Tell us what matters")
     st.radio("How would you like to answer?", [QUIZ_MODE, SLIDER_MODE], horizontal=True, key="mode",

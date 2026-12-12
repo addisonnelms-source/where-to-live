@@ -5,7 +5,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import core
-from core import BLUE_RAMP, FACTORS, FBY, FKEYS
+from core import FACTORS, FBY, FKEYS, GREEN_MARK, GREEN_RAMP
 
 
 def render():
@@ -22,7 +22,7 @@ def render():
 
     # 1. Top 10 fit scores
     fig = go.Figure(go.Bar(
-        x=top["fit"], y=top["name"], orientation="h", marker_color=BLUE_RAMP[4], width=0.6,
+        x=top["fit"], y=top["name"], orientation="h", marker_color=GREEN_RAMP[5], width=0.6,
         text=top["fit"].map("{:.1f}".format), textposition="outside", cliponaxis=False,
         customdata=top["rank"].astype(int), hovertemplate="%{y}<br>Rank %{customdata}, fit score %{x:.1f}<extra></extra>"))
     fig.update_yaxes(autorange="reversed")
@@ -55,11 +55,11 @@ def render():
     elif sub.empty:
         st.info("No ranked county has values for both factors. For family distance, choose a family county on the first page.")
     else:
-        fig3 = px.scatter(sub, x=FBY[xk]["col"], y=FBY[yk]["col"], color="fit", color_continuous_scale=BLUE_RAMP,
+        fig3 = px.scatter(sub, x=FBY[xk]["col"], y=FBY[yk]["col"], color="fit", color_continuous_scale=GREEN_MARK,
                           range_color=(0, 100), hover_name="label",
                           hover_data={FBY[xk]["col"]: ":,.1f", FBY[yk]["col"]: ":,.1f", "fit": ":.1f"},
                           labels={FBY[xk]["col"]: FBY[xk]["axis"], FBY[yk]["col"]: FBY[yk]["axis"], "fit": "Fit score"})
-        fig3.update_traces(marker=dict(size=9, line=dict(color="#ffffff", width=1.5)))
+        fig3.update_traces(marker=dict(size=9, line=dict(color="#3d5245", width=0.6)))
         fig3.update_layout(coloraxis_colorbar=dict(title="Fit score (0-100)"))
         core.plot_layout(fig3, 480).update_layout(title="Each dot is a ranked county, shaded by fit score")
         st.plotly_chart(fig3, width="stretch")

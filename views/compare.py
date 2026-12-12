@@ -9,24 +9,6 @@ from core import FACTORS, FBY, FKEYS
 A_COLOR, B_COLOR = "#257de0", "#f47230"
 
 
-def _best_in_state(state):
-    """The best-ranked county of a state (or its first county alphabetically if none is ranked)."""
-    sub = core.compute()
-    sub = sub[sub.state == state]
-    ranked = sub[sub.eligible]
-    return (ranked if len(ranked) else sub.sort_values("county")).fips.iloc[0]
-
-
-def _state_changed(slot):
-    ss = st.session_state
-    ss["cmp_" + slot] = _best_in_state(ss[f"cmp_{slot}_state"])
-
-
-def _county_changed(slot):
-    ss = st.session_state
-    ss["cmp_" + slot] = ss[f"cmp_{slot}_county"]
-
-
 def _use_top_two():
     ranked = core.compute()
     ranked = ranked[ranked.eligible]
@@ -53,20 +35,11 @@ def render():
         first, second = (ranked.fips.iloc[0], ranked.fips.iloc[1]) if len(ranked) > 1 else (res.fips.iloc[0], res.fips.iloc[1])
         ss.cmp_a, ss.cmp_b = first, second
 
-    states = sorted(res.state.unique())
     cols = st.columns(2)
     for col, slot, title in ((cols[0], "a", "County A"), (cols[1], "b", "County B")):
-        fips = ss["cmp_" + slot]
-        state = res.loc[fips, "state"]
-        sub = res[res.state == state].sort_values("county")
-        names = {f: f"{r['county']} (rank {int(r['rank'])})" if r.eligible else f"{r['county']} (not ranked)" for f, r in sub.iterrows()}
-        ss[f"cmp_{slot}_state"], ss[f"cmp_{slot}_county"] = state, fips  # widgets are views of the stored choice
         with col:
             st.markdown(f"**{title}**")
-            c1, c2 = st.columns([1, 3])
-            c1.selectbox("State", states, key=f"cmp_{slot}_state", on_change=_state_changed, args=(slot,))
-            c2.selectbox("County (type to search)", list(names), key=f"cmp_{slot}_county", format_func=lambda f, n=names: n[f],
-                         on_change=_county_changed, args=(slot,))
+            core.county_picker(res, "cmp_" + slot)
     b1, b2 = st.columns(2)
     b1.button("Use my top two matches", on_click=_use_top_two, width="stretch")
     b2.button("Swap A and B", on_click=_swap, width="stretch")

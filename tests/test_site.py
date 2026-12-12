@@ -9,6 +9,7 @@ from streamlit.testing.v1 import AppTest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 import core  # noqa: E402
+import rentbuy as rb  # noqa: E402
 
 ok = []
 def check(name, cond, extra=""):
@@ -229,5 +230,74 @@ check("compare works when few counties are ranked (dealbreakers on)", not c.exce
 c.selectbox(key="cmp_a_state").set_value("CA").run()
 check("a state with no ranked county still selects a county (not ranked)", c.session_state["cmp_a"] in set(d[d.state == "CA"].fips) and not c.exception)
 
+# ---- rent vs. buy model (independent arithmetic) ---------------------------------------------------------------------------------
+check("mortgage payment matches the textbook figure ($300k, 6%, 30y = $1,798.65)", abs(rb.monthly_payment(300000, 6, 30) - 1798.65) < 0.01)
+bal = 300000.0
+for _ in range(100):  # month-by-month amortisation, no formula
+    bal = bal * (1 + 0.06 / 12) - rb.monthly_payment(300000, 6, 30)
+check("loan balance formula equals month-by-month amortisation (100 payments)", abs(bal - rb.balance_after(300000, 6, 30, 100)) < 0.01)
+check("loan is fully repaid after the term", abs(rb.balance_after(300000, 6, 30, 360)) < 1e-6)
+zero = rb.Assumptions(down_pct=20, rate=0, term=30, tax_pct=0, ins_pct=0, maint_pct=0, close_pct=0, sell_pct=0, appr_pct=0, rent_growth_pct=0, invest_pct=0, years=7)
+check("with every cost at zero, owning costs nothing net", abs(rb.net_cost_buy(200000, zero, 7)) < 1e-6)
+check("maintenance only (1%, 7 years, $200k) costs exactly $14,000", abs(rb.net_cost_buy(200000, rb.Assumptions(**{**zero.__dict__, "maint_pct": 1.0}), 7) - 14000) < 1e-6)
+check("closing + selling costs only: 3% + 6% of $200k = $18,000", abs(rb.net_cost_buy(200000, rb.Assumptions(**{**zero.__dict__, "close_pct": 3.0, "sell_pct": 6.0}), 7) - 18000) < 1e-6)
+check("opportunity cost only: $40k down, 5%, 3 years", abs(rb.net_cost_buy(200000, rb.Assumptions(**{**zero.__dict__, "invest_pct": 5.0}), 3) - 40000 * (1.05 ** 3 - 1)) < 1e-6)
+check("rent over 7 years with 3% growth equals the geometric sum", abs(rb.net_cost_rent(1000, rb.Assumptions(rent_growth_pct=3.0), 7) - 12000 * (1.03 ** 7 - 1) / 0.03) < 1e-6)
+res_rb = rb.analyze(382786, 1607, rb.Assumptions(rate=7.32))
+manual = next((y for y in range(1, 31) if res_rb["buy"][y] <= res_rb["rent"][y]), None)
+check("break-even is the first year buying costs no more than renting", res_rb["breakeven"] == manual and res_rb["breakeven"] is not None, str(res_rb["breakeven"]))
+check("price-to-rent ratio = price / (12 x rent)", abs(res_rb["price_to_rent"] - 382786 / (12 * 1607)) < 1e-9)
+check("falling home prices and flat rent mean buying never breaks even in 30 years", rb.analyze(300000, 1500, rb.Assumptions(appr_pct=-5.0, rent_growth_pct=0.0, rate=7.0))["breakeven"] is None)
+edge = rb.analyze(300000, 1500, rb.Assumptions(appr_pct=-5.0, rate=7.0))
+check("break-even can land exactly on year 30 (buy $855,892 vs rent $856,357 there)", edge["breakeven"] == 30 and edge["buy"][29] > edge["rent"][29] and edge["buy"][30] <= edge["rent"][30])
+check("rising rent makes buying break even sooner", rb.analyze(300000, 1500, rb.Assumptions(rent_growth_pct=8.0))["breakeven"] < rb.analyze(300000, 1500, rb.Assumptions(rent_growth_pct=0.0))["breakeven"])
+check("mortgage data: latest FRED rate is 7.32 (week of 2026-10-22)", core.latest_rate()[0] == 7.32 and str(core.latest_rate()[1].date()) == "2026-10-22")
+
+# ---- rent vs. buy page ------------------------------------------------------------------------------------------------------------
+RBP = "import core\ncore.init_state()\nfrom views import rentbuy\nrentbuy.render()"
+r1 = AppTest.from_string(RBP, default_timeout=90).run()
+top1 = base[base.eligible].iloc[0]
+exp = rb.analyze(float(top1.home_value), float(top1.rent), rb.Assumptions(rate=7.32))
+check("rent vs buy page opens on the top-ranked county without error", r1.session_state["rb_fips"] == top1.fips and not r1.exception)
+shown = {m.label: m.value for m in r1.metric}
+check("page's rent and owning costs equal the model's numbers", shown["Rent per month"] == f"${exp['rent_monthly']:,.0f}" and shown["Own per month"] == f"${exp['owner_monthly']:,.0f}", str(shown))
+check("page's break-even equals the model's", shown["Break-even"] == (f"{exp['breakeven']} years" if exp["breakeven"] else "over 30 years"))
+r1.slider(key="rb_years").set_value(15).run()
+r1.radio(key="rb_term").set_value(15).run()
+check("changing the horizon and loan term updates the stored assumptions", r1.session_state["rb"]["years"] == 15 and r1.session_state["rb"]["term"] == 15 and not r1.exception)
+exp2 = rb.analyze(float(top1.home_value), float(top1.rent), rb.Assumptions(rate=7.32, term=15, years=15))
+check("monthly owning cost responds to the shorter loan", {m.label: m.value for m in r1.metric}["Own per month"] == f"${exp2['owner_monthly']:,.0f}")
+r1.slider(key="rb_rate").set_value(4.0).run()
+check("changing the rate flows through", r1.session_state["rb"]["rate"] == 4.0)
+r1.button[0].click().run()
+check("'Reset assumptions' restores the starting values", r1.session_state["rb"] == core.default_assumptions(), "")
+r1.selectbox(key="rb_fips_state").set_value("OH").run()
+r1.selectbox(key="rb_fips_county").set_value("39029").run()
+check("a county with no rent estimate shows a clear message, not an error", any("no rent estimate" in i.value.lower() for i in r1.info) and not r1.exception)
+tbl = [d_ for d_ in r1.dataframe]
+r1.selectbox(key="rb_fips_state").set_value("AR").run()
+r1.selectbox(key="rb_fips_county").set_value("05007").run()
+check("Benton County, AR page runs", not r1.exception and r1.session_state["rb_fips"] == "05007")
+t = r1.dataframe[0].value
+check("best-counties table: at most 25 rows, ranked order, break-even matches the model",
+      len(t) <= 25 and t["Rank"].is_monotonic_increasing and all(
+          (rb.analyze(float(d[d.fips == base[base["rank"] == rk].fips.iloc[0]].home_value.iloc[0]), float(d[d.fips == base[base["rank"] == rk].fips.iloc[0]].rent.iloc[0]), rb.Assumptions(rate=7.32))["breakeven"] or 0)
+          == (int(be) if be == be else 0) for rk, be in zip(t["Rank"].head(5), t["Break-even (years)"].head(5))))
+rz = AppTest.from_string(RBP, default_timeout=90)
+rz.session_state["points"] = {k: 0 for k in core.FKEYS}
+rz.run()
+check("rent vs buy page works when nothing is rankable (shows Benton County)", not rz.exception and rz.session_state["rb_fips"] == "05007")
+
+# ---- theme pieces --------------------------------------------------------------------------------------------------------------------
+hp = AppTest.from_string(PAGE, default_timeout=90).run()
+tick = [m.value for m in hp.markdown if 'class="ticker"' in m.value]
+check("home page shows a ticker with the top-ranked counties and scores", len(tick) == 1 and top1.county in tick[0] and f"{top1.fit:.1f}" in tick[0], "")
+hz = AppTest.from_string(PAGE, default_timeout=90)
+hz.session_state["points"] = {k: 0 for k in core.FKEYS}
+hz.run()
+tick0 = [m.value for m in hz.markdown if 'class="ticker"' in m.value]
+check("ticker falls back to plain facts when nothing can be ranked", len(tick0) == 1 and "795 counties" in tick0[0] and not hz.exception)
+full = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
+check("whole app starts without an error (navigation + theme)", not full.exception)
 print(f"\n{sum(ok)} of {len(ok)} checks passed")
 sys.exit(0 if all(ok) else 1)

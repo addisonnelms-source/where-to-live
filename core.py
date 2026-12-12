@@ -12,12 +12,17 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+import rentbuy
+
 DATA_DIR = Path(__file__).parent / "data"  # relative to this file, never a laptop path
 MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 
 # Fixed colour per factor (validated categorical order), so a factor keeps its colour on every chart.
 COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 BLUE_RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+# One-hue green ramp, light to dark, in even perceptual steps. Used for every "fit score" colour scale.
+GREEN_RAMP = ["#dcf3e0", "#b4e3bf", "#86cf9b", "#55b676", "#2f9a58", "#1b7a43", "#115e33", "#0b4426"]
+GREEN_MARK = GREEN_RAMP[1:]  # for dots on a white background, skip the palest step so low scores stay visible
 
 ANSWERS = {0: "Doesn't matter", 1: "Slightly", 2: "Moderately", 3: "Very much", 4: "Essential"}
 
@@ -101,6 +106,21 @@ def load_data():
     return d.merge(t, on="fips", how="left")
 
 
+@st.cache_data(show_spinner=False)
+def load_mortgage():
+    """Weekly 30-year fixed mortgage rate (FRED MORTGAGE30US), 2016 onward."""
+    return pd.read_csv(DATA_DIR / "mortgage_rate.csv", parse_dates=["date"])
+
+
+def latest_rate():
+    m = load_mortgage()
+    return float(m.rate.iloc[-1]), m.date.iloc[-1]
+
+
+def default_assumptions():
+    return {k: v for k, v in rentbuy.Assumptions(rate=latest_rate()[0]).__dict__.items()}
+
+
 def haversine_miles(lat1, lon1, lat2, lon2):
     """Straight-line (great-circle) distance in miles."""
     p1, p2 = np.radians(lat1), np.radians(lat2)
@@ -121,11 +141,45 @@ def init_state():
     ss.setdefault("db_on", {d["key"]: False for d in DEALBREAKERS})  # which dealbreakers are switched on
     ss.setdefault("db_val", {d["key"]: d["default"] for d in DEALBREAKERS})  # their limits
     ss.setdefault("db_states", [])  # states the visitor never wants
+    ss.setdefault("rb", default_assumptions())  # rent vs. buy assumptions
+    ss.setdefault("rb_fips", None)
     ss.setdefault("cmp_a", None)  # FIPS codes of the two counties on the Compare page
     ss.setdefault("cmp_b", None)
     ss.setdefault("answered", False)
     ss.setdefault("celebrated", False)
     ss.setdefault("sound_on", True)
+
+
+def _best_in_state(state):
+    """The best-ranked county of a state (or its first county alphabetically if none is ranked)."""
+    sub = compute()
+    sub = sub[sub.state == state]
+    ranked = sub[sub.eligible]
+    return (ranked if len(ranked) else sub.sort_values("county")).fips.iloc[0]
+
+
+def _picker_state_changed(key):
+    ss = st.session_state
+    ss[key] = _best_in_state(ss[key + "_state"])
+
+
+def _picker_county_changed(key):
+    ss = st.session_state
+    ss[key] = ss[key + "_county"]
+
+
+def county_picker(res, key):
+    """State box, then a short county box (shows each county's rank). The choice is kept in session_state[key]."""
+    ss = st.session_state
+    fips = ss[key]
+    state = res.loc[fips, "state"]
+    sub = res[res.state == state].sort_values("county")
+    names = {f: (f"{r['county']} (rank {int(r['rank'])})" if r.eligible else f"{r['county']} (not ranked)") for f, r in sub.iterrows()}
+    ss[key + "_state"], ss[key + "_county"] = state, fips  # the boxes are views of the stored choice
+    c1, c2 = st.columns([1, 3])
+    c1.selectbox("State", sorted(res.state.unique()), key=key + "_state", on_change=_picker_state_changed, args=(key,))
+    c2.selectbox("County (type to search)", list(names), key=key + "_county", format_func=lambda f, n=names: n[f],
+                 on_change=_picker_county_changed, args=(key,))
 
 
 def active_dealbreakers():
@@ -289,32 +343,64 @@ def plot_layout(fig, height=420, legend=False):
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap');
+:root { --green-900:#0a3d24; --green-800:#0b4426; --green-700:#115e33; --green-600:#1b7a43; --green-100:#dcf3e0;
+        --gold:#c9a227; --gold-soft:#f2c94c; --ink:#14261b; --paper:#fbfdf9; --mist:#eef6ef; }
 html, body, .stApp, .stApp :is(p, li, label, div, a, button, input, textarea, td, th, span):not([data-testid="stIconMaterial"]):not([class*="material"]) { font-family: 'Inter', sans-serif; }
 h1, h2, h3, .hero-title, .pick-name { font-family: 'Fraunces', serif !important; letter-spacing: -0.01em; }
+h1, h2, h3 { color: var(--green-800); }
 .block-container { padding-top: 2rem; max-width: 1150px; }
-.hero { background: linear-gradient(120deg, #0e3d7e 0%, #1757ac 55%, #338ced 100%); color: #fff;
-  border-radius: 18px; padding: 2rem 2.2rem; margin-bottom: 1.4rem; animation: rise .7s ease both;
+section[data-testid="stSidebar"] { border-right: 3px solid var(--gold); }
+
+/* hero banner: deep money green with a gold rule and a dollar-sign watermark */
+.hero { background: linear-gradient(120deg, var(--green-900) 0%, var(--green-700) 58%, var(--green-600) 100%); color: #fff;
+  border-radius: 18px 18px 0 0; padding: 2rem 2.2rem; border-bottom: 4px solid var(--gold); animation: rise .7s ease both;
   position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
-  border-radius: 50%; background: rgba(255,255,255,.08); animation: float 7s ease-in-out infinite; }
-.hero-title { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .5rem 0; }
-.hero p { font-size: 1.05rem; margin: 0; max-width: 46rem; opacity: .95; }
-.pick { border: 1px solid #cce3fd; background: #f2f7fe; border-radius: 16px; padding: 1.1rem 1.3rem;
+.hero::before { content: "$"; position: absolute; right: 2.2rem; top: -2.6rem; font-family: 'Fraunces', serif; font-weight: 700;
+  font-size: 15rem; line-height: 1; color: rgba(242, 201, 76, .14); pointer-events: none; animation: float 8s ease-in-out infinite; }
+.hero::after { content: ""; position: absolute; right: -70px; bottom: -90px; width: 260px; height: 260px;
+  border-radius: 50%; border: 3px solid rgba(242, 201, 76, .22); animation: float 9s ease-in-out infinite reverse; }
+.hero-title { font-size: 2.3rem; line-height: 1.15; margin: 0 0 .5rem 0; color: #fff; }
+.hero p { font-size: 1.05rem; margin: 0; max-width: 46rem; opacity: .95; position: relative; }
+
+/* stock-ticker strip of the visitor's best matches */
+.ticker { background: #072b19; color: #e8f5ec; overflow: hidden; white-space: nowrap; border-radius: 0 0 18px 18px;
+  margin-bottom: 1.4rem; padding: .55rem 0; font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-size: .9rem; }
+.ticker-track { display: inline-block; padding-left: 100%; animation: tick 55s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker .up { color: #7fe3a0; font-weight: 600; } .ticker .sep { color: var(--gold-soft); padding: 0 1.2rem; }
+.ticker .px { color: var(--gold-soft); font-weight: 600; }
+
+.pick { border: 1px solid #b4e3bf; border-top: 4px solid var(--gold); background: var(--mist); border-radius: 14px; padding: 1.1rem 1.3rem;
   animation: pop .6s ease both; transition: transform .2s, box-shadow .2s; height: 100%; }
-.pick:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(23,87,172,.18); }
-.pick .rank { color: #1757ac; font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
-.pick-name { font-size: 1.35rem; font-weight: 700; margin: .15rem 0; }
-.pick .meta { color: #555; font-size: .9rem; }
-.pick .score { font-size: 2.1rem; font-weight: 600; color: #1757ac; font-family: 'Fraunces', serif; }
+.pick:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(17, 94, 51, .2); }
+.pick .rank { color: var(--green-700); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; }
+.pick-name { font-size: 1.35rem; font-weight: 700; margin: .15rem 0; color: var(--green-900); }
+.pick .meta { color: #4a5c50; font-size: .9rem; }
+.pick .score { font-size: 2.1rem; font-weight: 600; color: var(--green-700); font-family: 'Fraunces', serif; }
 .pick:nth-child(2) { animation-delay: .12s; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(18px); } }
+@keyframes tick { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .hero, .hero::before, .hero::after, .pick, .ticker-track { animation: none !important; } }
 .wrow { display: flex; align-items: center; gap: .5rem; font-size: .85rem; margin: .2rem 0; }
-.wrow .name { width: 7.6rem; } .wrow .bar { flex: 1; background: #e8eef7; border-radius: 4px; height: 8px; }
+.wrow .name { width: 7.6rem; } .wrow .bar { flex: 1; background: #dfeae2; border-radius: 4px; height: 8px; }
 .wrow .fill { height: 8px; border-radius: 4px; } .wrow .pct { width: 3.2rem; text-align: right; font-weight: 600; }
 </style>
 """
+
+
+def ticker_html():
+    """A scrolling strip like a stock ticker: the visitor's best counties and their fit scores."""
+    if readiness() is None:
+        top = compute()
+        top = top[top.eligible].head(10)
+        items = [f'<span class="up">▲</span> {r["county"]}, {r["state"]} <span class="px">{r["fit"]:.1f}</span>' for _, r in top.iterrows()]
+    else:
+        items = ["795 counties", "8 factors", "5 new data sources", "Zillow", "USDA", "NOAA", "Census", "FEMA", "FRED"]
+    sep = '<span class="sep">◆</span>'
+    track = sep.join(items)
+    return f'<div class="ticker"><div class="ticker-track">{track}{sep}{track}</div></div>'
 
 
 def inject_css():
