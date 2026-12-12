@@ -109,7 +109,21 @@ check("equal weights button: 7 factors equal, family 0", len(set(v for k, v in a
 at = fresh()
 at.button(key="celebrate").click().run()
 check("'Show my best counties' (sound on) runs without an error", not at.exception and at.session_state["celebrated"])
-check("chime is a valid WAV file", core.chime_wav()[:4] == b"RIFF" and len(core.chime_wav()) > 10000)
+import io, wave  # noqa: E402
+_w = wave.open(io.BytesIO(core.cha_ching_wav()))
+_sr, _n = _w.getframerate(), _w.getnframes()
+_y = np.frombuffer(_w.readframes(_n), dtype=np.int16).astype(float)
+_spec = lambda a, b: np.abs(np.fft.rfft(_y[int(a * _sr):int(b * _sr)] * np.hanning(int(b * _sr) - int(a * _sr))))
+_f = lambda a, b: np.fft.rfftfreq(int(b * _sr) - int(a * _sr), 1 / _sr)
+_bell = _spec(0.20, 0.70)[(_f(0.20, 0.70) > 1000) & (_f(0.20, 0.70) < 2400)]
+_pitch = _f(0.20, 0.70)[(_f(0.20, 0.70) > 1000) & (_f(0.20, 0.70) < 2400)][_bell.argmax()]
+_rms = lambda a, b: float(np.sqrt(np.mean(_y[int(a * _sr):int(b * _sr)] ** 2)))
+check("cha-ching is a valid mono 16-bit WAV about 1.5 seconds long", core.cha_ching_wav()[:4] == b"RIFF" and _w.getnchannels() == 1 and _w.getsampwidth() == 2 and 1.3 < _n / _sr < 1.7, f"{_n / _sr:.2f}s")
+check("cha-ching does not clip and is not silent", 5000 < np.abs(_y).max() < 32767)
+check("the bell rings at about 1568 Hz right after the 'cha'", abs(_pitch - 1568) < 40, f"{_pitch:.0f} Hz")
+check("the 'cha' is noisy: strong high-frequency energy in the first 0.1 s", _spec(0.0, 0.1)[(_f(0.0, 0.1) > 4000)].sum() > 0.3 * _spec(0.0, 0.1).sum())
+check("the bell fades out: last 0.2 s is much quieter than the strike", _rms(1.3, 1.5) < 0.05 * _rms(0.15, 0.35))
+check("cha-ching sounds the same every time (fixed seed)", core.cha_ching_wav() == core.cha_ching_wav())
 
 # family picker
 at = fresh()
@@ -299,5 +313,15 @@ tick0 = [m.value for m in hz.markdown if 'class="ticker"' in m.value]
 check("ticker falls back to plain facts when nothing can be ranked", len(tick0) == 1 and "795 counties" in tick0[0] and not hz.exception)
 full = AppTest.from_file(str(ROOT / "app.py"), default_timeout=90).run()
 check("whole app starts without an error (navigation + theme)", not full.exception)
+check("whole app actually draws its home page (hero banner and the main button)",
+      any('class="hero"' in m.value for m in full.markdown) and any(b.label == "Show my best counties" for b in full.button))
+import py_compile, glob  # noqa: E402
+_bad = []
+for _f_ in glob.glob(str(ROOT / "*.py")) + glob.glob(str(ROOT / "views" / "*.py")):
+    try:
+        py_compile.compile(_f_, doraise=True)
+    except py_compile.PyCompileError as e:
+        _bad.append(_f_)
+check("every Python file in the project compiles", not _bad, str(_bad))
 print(f"\n{sum(ok)} of {len(ok)} checks passed")
 sys.exit(0 if all(ok) else 1)

@@ -227,19 +227,39 @@ def require_ready():
 
 
 @st.cache_resource(show_spinner=False)
-def chime_wav():
-    """A short, soft three-note chime (C-E-G) made in memory, so no sound file is needed."""
-    rate = 22050
-    notes = [(523.25, 0.00), (659.25, 0.12), (783.99, 0.24)]
-    t = np.arange(int(rate * 0.9)) / rate
-    y = np.zeros_like(t)
-    for f, start in notes:
-        env = np.where(t >= start, np.exp(-5 * np.clip(t - start, 0, None)), 0)
-        y += env * np.sin(2 * np.pi * f * t) * (1 - np.exp(-80 * np.clip(t - start, 0, None)))
-    y = (y / np.abs(y).max() * 0.35 * 32767).astype(np.int16)
+def cha_ching_wav():
+    """A cash-register 'cha-ching' made in memory (no sound file needed).
+
+    'Cha' = two quick bursts of filtered noise (the drawer mechanism) with a low thunk.
+    'Ching' = a bright bell: a handful of inharmonic partials (the ratios of a struck metal bell) that ring out.
+    """
+    rate = 44100
+    n = int(rate * 1.5)
+    t = np.arange(n) / rate
+    rng = np.random.default_rng(7)  # fixed seed: the same sound every time
+    y = np.zeros(n)
+
+    def after(start):
+        return np.clip(t - start, 0, None), (t >= start)
+
+    # cha: two ratchet clicks (noise, brightened by differencing) plus a short low thunk
+    noise = np.diff(rng.standard_normal(n + 1))
+    for start, level in ((0.00, 1.0), (0.055, 0.8)):
+        dt, on = after(start)
+        y += level * 0.55 * noise * np.exp(-70 * dt) * on * (1 - np.exp(-2000 * dt))
+    dt, on = after(0.0)
+    y += 0.5 * np.sin(2 * np.pi * 110 * t) * np.exp(-30 * dt) * on
+
+    # ching: struck bell, partial ratios of a metal bell, higher partials die away faster
+    base, start = 1568.0, 0.14
+    dt, on = after(start)
+    for ratio, amp, decay in ((1.0, 1.0, 3.2), (2.76, 0.6, 4.5), (5.4, 0.35, 7.0), (8.93, 0.18, 11.0)):
+        y += 0.8 * amp * np.sin(2 * np.pi * base * ratio * t) * np.exp(-decay * dt) * on * (1 - np.exp(-3000 * dt))
+
+    y = y / np.abs(y).max() * 0.6 * 32767
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
-        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(y.tobytes())
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(rate); w.writeframes(y.astype(np.int16).tobytes())
     return buf.getvalue()
 
 

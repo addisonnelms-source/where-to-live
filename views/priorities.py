@@ -217,7 +217,7 @@ def render():
             st.balloons()
             ss.celebrated = True
         if ss.sound_on:
-            st.audio(core.chime_wav(), format="audio/wav", autoplay=True)
+            st.audio(core.cha_ching_wav(), format="audio/wav", autoplay=True)
 
     # --- the weights the answers produced ------------------------------------------------------------------
     st.subheader("2. The weight each factor received")
